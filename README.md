@@ -1,6 +1,6 @@
 # qubism-site
 
-The web address `qubism.maekertechnologies.com`, served by Vercel. It holds whatever Qubism needs on a public web
+The web address `qubism.maekertechnologies.com`, served by Vercel. It holds whatever Qubism needs on a public web 
 address until Qubism has its own domain. The Maeker Technologies website is a separate repository and is not touched.
 
 ## What is here
