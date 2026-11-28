@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.example.qubism_voter_app",
+      "sha256_cert_fingerprints": [
+        "71:65:66:46:67:24:2B:E5:CB:74:6A:08:38:D8:39:6A:8C:31:02:3E:EC:71:08:26:00:52:31:A9:E0:A4:A0:9E"
+      ]
+    }
+  }
+]
