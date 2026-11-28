@@ -29,15 +29,14 @@
       <li><strong>Security keys created on your phone.</strong> The app creates keys in your phone's secure storage. Their public halves and your phone's attestation of them are sent to our server to prove that later requests come from the same phone. The private keys never leave your phone.</li>
       <li><strong>Your phone's security condition</strong>, such as whether it is rooted, whether a debugger is attached and whether the app was modified, and a verdict from Google Play Integrity about the app and the phone. These are used to refuse or limit voting from a phone that cannot be trusted.</li>
       <li><strong>The radio environment around your phone</strong> (nearby Wi-Fi networks and mobile network cells). Android lets an app see these only with the precise-location permission, so the app asks for it, but the app never reads your GPS position. On your phone it turns what it sees into one-way codes, and sends only those codes and their signal strengths to our server, to check that a phone is where it says it is and to detect abuse. The real network names and cell identities never leave your phone, and nothing about your location is ever shown or sent to other users. Bluetooth is not used to work out where you are.</li>
-      <li><strong>Pictures of your face</strong> during the face check before you seal a ballot. The pictures are sent to our server to be compared with the face recorded when you registered, and are not saved on your phone.</li>
+      <li><strong>Pictures of your face</strong> during the face check before you seal a ballot. The pictures are sent to our server to be compared with the face recorded when you registered. They are not saved on your phone, and our server discards them after each check, whether it passes or fails.</li>
       <li><strong>Your ballot.</strong> A ballot is encrypted on your phone before it is sent, and the system is designed so that your vote cannot be linked to you. You receive a receipt to check that your ballot was counted.</li>
-      <li><strong>Error reports</strong> about the app's own failures, without your personal details.</li>
     </ul>
     <p>Registration at a registration desk (where your identity number, face and fingerprints are recorded) is done by the desk, not by this app.</p>
     <h2>What we do not do</h2>
     <p>We do not sell your data, show advertising, or share your data with anyone for advertising.</p>
     <h2>Where it is kept and for how long</h2>
-    <p>Data from the demonstration is kept on the demonstration system only and is erased when that system is reset at the end of the demonstration.</p>
+    <p>Data from the demonstration is kept on the demonstration system only and is erased when that system is reset at the end of the demonstration. Deleting your account closes it at once; its records are erased with the rest of the demonstration data (see <a href="/delete-account">what deletion does</a>).</p>
     <h2>Your choices</h2>
     <p>You can delete your account from inside the app (see <a href="/delete-account">how to delete your account</a>). You can withdraw the app's permissions in your phone's settings; the app needs the camera for the face check and the location permission (for the network check above) to vote.</p>
     <h2>Contact</h2>
