@@ -20,7 +20,8 @@ signed with any other key is refused.
 
 | Situation | What to add |
 | --- | --- |
-| Today: the demo app, built on the demo laptop | `com.example.qubism_voter_app`, the laptop's debug key `71:65:...:A0:9E` |
+| The first demo app, built on the demo laptop | `com.example.qubism_voter_app`, the laptop's debug key `71:65:...:A0:9E` |
+| The app under its store name, signed with the upload key (2026-11-28) | `com.maekertechnologies.qubism`, upload key `1F:03:...:3E:09`, and the debug key for builds without it |
 | The app gets its store name (for example `com.maekertechnologies.qubism`) | A second entry with that package name |
 | The app is uploaded to Google Play | The **app signing key** fingerprint from Play Console (Setup, App signing) and the upload key's |
 
