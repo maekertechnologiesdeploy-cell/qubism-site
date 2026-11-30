@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "about": "The fingerprint of each Qubism server's published signing keys, kept here, apart from the server, so anyone can check that the keys a server hands out are the real ones. The fingerprint is the SHA-256 digest tally_verifier computes over the server's GET /api/signing/v1/keys/current answer (--print-anchor). The portal's Check the count compares against it.",
+  "key_sets": [
+    {
+      "api_base_url": "https://api.qubism.maekertechnologies.com",
+      "key_set_sha256": "7f0055e11cf16b04612f6f9d32302cd612121d98162fbbb642ee788993468b68",
+      "published_on": "2026-12-01"
+    }
+  ]
+}
