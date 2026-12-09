@@ -6,24 +6,15 @@
  */
 
 /*
- * Colours that differ from the shared tokens. The glows (the soft light
- * behind a hero and a closing call) are strong on the dark ground; on white
- * they would look like a stain, so the light theme turns them down. The
- * cube's seams are lighter in the light theme so the cube does not look
- * caged.
+ * Colours that differ from the shared tokens. The cube's seams are lighter
+ * in the light theme so the cube does not look caged.
  */
 :root,
 .theme-dark {
-  --page-glow-blue: rgba(47, 91, 255, 0.22);
-  --page-glow-amber: rgba(232, 163, 61, 0.08);
-  --closing-glow-blue: rgba(47, 91, 255, 0.2);
   --cube-seam: rgba(7, 12, 24, 0.9);
 }
 
-:root[data-theme='light'] {
-  --page-glow-blue: rgba(47, 91, 255, 0.13);
-  --page-glow-amber: rgba(232, 163, 61, 0.07);
-  --closing-glow-blue: rgba(47, 91, 255, 0.09);
+:root:not([data-theme='dark']) {
   --cube-seam: rgba(15, 27, 45, 0.5);
 }
 
@@ -36,9 +27,6 @@
   align-items: center;
   padding: calc(var(--header-height) + var(--space-7)) 0 var(--space-8);
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 60% 70% at 78% 45%, var(--page-glow-blue), transparent 70%),
-    radial-gradient(ellipse 40% 40% at 10% 90%, var(--page-glow-amber), transparent 70%);
 }
 
 .page-hero__inner {
@@ -143,7 +131,7 @@
   height: 34px;
   margin: -17px 0 0 -17px;
   background: var(--amber);
-  box-shadow: 6px -6px 0 var(--amber-top), 0 0 40px rgba(232, 163, 61, 0.65);
+  box-shadow: 6px -6px 0 var(--amber-top);
   animation: tail-orbit 9s linear infinite;
 }
 
@@ -215,7 +203,6 @@
 .closing {
   padding-block: var(--space-9);
   text-align: center;
-  background: radial-gradient(ellipse 50% 60% at 50% 100%, var(--closing-glow-blue), transparent 70%);
 }
 
 .closing__inner {

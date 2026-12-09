@@ -6,24 +6,16 @@
  */
 
 /*
- * The soft glows behind the reading column and the 404 page. Strong on the
- * dark ground, turned down on white so they do not look like a stain.
  * --document-backing is a see-through panel behind the reading column: the
  * page's grid lines would cross long text on a light ground, so the light
  * theme veils them there (the dark theme's grid is faint enough without).
  */
 :root,
 .theme-dark {
-  --document-glow-blue: rgba(47, 91, 255, 0.18);
-  --document-glow-amber: rgba(232, 163, 61, 0.06);
-  --missing-glow-blue: rgba(47, 91, 255, 0.16);
   --document-backing: transparent;
 }
 
-:root[data-theme='light'] {
-  --document-glow-blue: rgba(47, 91, 255, 0.11);
-  --document-glow-amber: rgba(232, 163, 61, 0.07);
-  --missing-glow-blue: rgba(47, 91, 255, 0.11);
+:root:not([data-theme='dark']) {
   --document-backing: rgba(var(--card-rgb), 0.8);
 }
 
@@ -32,9 +24,6 @@
 .document-shell {
   position: relative;
   padding: calc(var(--header-height) + var(--space-8)) var(--space-5) var(--space-9);
-  background:
-    radial-gradient(ellipse 50% 40% at 85% 0%, var(--document-glow-blue), transparent 70%),
-    radial-gradient(ellipse 30% 30% at 0% 30%, var(--document-glow-amber), transparent 70%);
 }
 
 .document {
@@ -168,7 +157,6 @@
   display: grid;
   align-items: center;
   padding: calc(var(--header-height) + var(--space-7)) 0 var(--space-8);
-  background: radial-gradient(ellipse 50% 50% at 50% 40%, var(--missing-glow-blue), transparent 70%);
 }
 
 .missing__inner {

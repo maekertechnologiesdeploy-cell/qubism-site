@@ -20,7 +20,7 @@ const REVEAL_EASING = 'cubic-bezier(0.76, 0, 0.24, 1)';
 
 /** 'light' or 'dark', as the page shows it now. */
 export function currentTheme() {
-  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
 }
 
 /** The page's ground colour in the current theme, read from the stylesheet tokens. */
@@ -35,8 +35,9 @@ function syncBrowserBarColour() {
 }
 
 function applyTheme(theme) {
-  if (theme === 'light') {
-    document.documentElement.dataset.theme = 'light';
+  // Light is the stylesheets' default, so only dark needs marking on <html>.
+  if (theme === 'dark') {
+    document.documentElement.dataset.theme = 'dark';
   } else {
     delete document.documentElement.dataset.theme;
   }

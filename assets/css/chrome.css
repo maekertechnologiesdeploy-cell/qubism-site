@@ -14,8 +14,6 @@ body::before {
   inset: 0;
   z-index: -2;
   background:
-    radial-gradient(ellipse 80% 60% at 70% 0%, var(--glow-blue), transparent 60%),
-    radial-gradient(ellipse 60% 50% at 0% 100%, var(--glow-amber), transparent 60%),
     linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 64px 64px,
     linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 64px 64px,
     var(--ground-1);
@@ -251,7 +249,7 @@ body::before {
   color: var(--amber-text);
 }
 
-/* The sun shows in the dark theme (press for light), the moon in the light one. */
+/* The moon shows in the light theme (press for dark), the sun in the dark one. */
 .theme-switch svg {
   grid-area: 1 / 1;
   width: 20px;
@@ -259,13 +257,13 @@ body::before {
   transition: transform 0.6s var(--ease-spring), opacity 0.3s;
 }
 
-.theme-switch__moon,
-[data-theme='light'] .theme-switch__sun {
+.theme-switch__sun,
+[data-theme='dark'] .theme-switch__moon {
   opacity: 0;
   transform: rotate(-90deg) scale(0.4);
 }
 
-[data-theme='light'] .theme-switch__moon {
+[data-theme='dark'] .theme-switch__sun {
   opacity: 1;
   transform: none;
 }
@@ -278,12 +276,12 @@ body::before {
 }
 
 /* Brand pictures drawn for one ground: the page shows the one that suits the theme. */
-.theme-only-light,
-[data-theme='light'] .theme-only-dark {
+.theme-only-dark,
+[data-theme='dark'] .theme-only-light {
   display: none;
 }
 
-[data-theme='light'] .theme-only-light {
+[data-theme='dark'] .theme-only-dark {
   display: block;
 }
 

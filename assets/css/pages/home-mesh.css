@@ -85,7 +85,7 @@ html:not(.js) .mesh-demo {
 
 .mesh-demo__key--signal {
   border-radius: 50%;
-  background: var(--glow-blue);
+  background: var(--wash-blue);
   box-shadow: inset 0 0 0 2px var(--blue);
 }
 
@@ -96,7 +96,7 @@ html:not(.js) .mesh-demo {
 }
 
 .mesh-map__signal-zone {
-  fill: var(--glow-blue);
+  fill: var(--wash-blue);
   stroke: var(--blue);
   stroke-width: 2;
   stroke-dasharray: 6 8;
@@ -187,7 +187,7 @@ html:not(.js) .mesh-demo {
 }
 
 .mesh-phone.has-signal .mesh-phone__screen {
-  fill: var(--glow-blue);
+  fill: var(--wash-blue);
 }
 
 .mesh-phone__bars rect {
@@ -247,7 +247,6 @@ html:not(.js) .mesh-demo {
 .mesh-vote {
   opacity: 0;
   pointer-events: none;
-  filter: drop-shadow(0 0 10px rgba(232, 163, 61, 0.9));
   transition: opacity 0.4s var(--ease-out);
 }
 

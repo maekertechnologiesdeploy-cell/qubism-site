@@ -46,7 +46,6 @@
 /* Every button wears the amber fill on hover, so its words turn dark in both themes. */
 .button:hover {
   --button-ink: var(--on-amber);
-  box-shadow: 0 14px 40px -12px rgba(232, 163, 61, 0.55);
 }
 
 .button__arrow {

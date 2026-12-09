@@ -70,7 +70,8 @@ const FRAGMENT_SHADER = /* glsl */ `
 
     vec3 shaded = vColor * (0.1 + 0.9 * frontLight) + topTint * topLight * 0.8;
     shaded += vec3(0.55, 0.65, 1.0) * edgeCloseness(vLocalPosition) * 0.32;
-    shaded += vColor * vGlow * 1.15;
+    // A gentle lift only: the owner asked for no glow, so amber cubes stay amber rather than shining yellow.
+    shaded += vColor * vGlow * 0.3;
 
     float fogAmount = smoothstep(uFogNear, uFogFar, vViewDepth);
     gl_FragColor = vec4(mix(shaded, uFogColor, fogAmount), 1.0);

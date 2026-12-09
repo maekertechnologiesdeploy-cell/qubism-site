@@ -4,19 +4,16 @@
  */
 
 /*
- * Colours that differ from the shared tokens only in the light theme:
- * the glow on the signed root while the path lights up (softer on white),
- * and the recessed panel the key picture sits on (a step down from the white
+ * A colour that differs from the shared tokens only in the light theme:
+ * the recessed panel the key picture sits on (a step down from the white
  * card, so the picture's cells have something to stand out from).
  */
 :root,
 .theme-dark {
-  --merkle-root-glow: rgba(232, 163, 61, 0.9);
   --key-picture-ground: var(--ground-0);
 }
 
-:root[data-theme='light'] {
-  --merkle-root-glow: rgba(232, 163, 61, 0.55);
+:root:not([data-theme='dark']) {
   --key-picture-ground: var(--ground-2);
 }
 
@@ -114,9 +111,9 @@
 }
 
 @keyframes merkle-root {
-  0%, 10% { fill: var(--blue); filter: none; }
-  25%, 70% { fill: var(--amber); filter: drop-shadow(0 0 14px var(--merkle-root-glow)); }
-  100% { fill: var(--blue); filter: none; }
+  0%, 10% { fill: var(--blue); }
+  25%, 70% { fill: var(--amber); }
+  100% { fill: var(--blue); }
 }
 
 /* ---------- The three checks ---------- */

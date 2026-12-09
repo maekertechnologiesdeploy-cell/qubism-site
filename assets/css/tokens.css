@@ -7,11 +7,13 @@
  * colour here is a tint or shade of those three, so nothing on the site is
  * off-brand. Component stylesheets use these names, never raw values.
  *
- * Two themes. Dark is the default; boot.js puts data-theme="light" on <html>
- * before the first paint when the visitor chose light (theme-switch.js
- * flips it). The theme colours are declared twice below, once per theme.
- * A section that shows the Earth at night carries class="theme-dark" and
- * keeps the dark colours in both themes.
+ * Two themes. Light is the default, and the one the site is designed for
+ * first; boot.js puts data-theme="dark" on <html> before the first paint
+ * when the visitor chose dark (theme-switch.js flips it). The theme colours
+ * are declared twice below: the dark set on :root (and on .theme-dark), the
+ * light set on :root:not([data-theme='dark']), which wins on the page unless
+ * dark was chosen. A section that shows the Earth at night carries
+ * class="theme-dark" and keeps the dark colours in both themes.
  */
 
 @font-face {
@@ -132,8 +134,8 @@
   --card-rgb: 11, 19, 36;
   --card-edge-rgb: 7, 12, 24;
 
-  --glow-blue: rgba(47, 91, 255, 0.16);
-  --glow-amber: rgba(232, 163, 61, 0.07);
+  /* A pale blue wash for areas a picture marks out (a signal zone, a lit screen). */
+  --wash-blue: rgba(47, 91, 255, 0.16);
   --shadow-color: rgba(0, 0, 0, 0.5);
   /* Under the phone, laptop and tablet frames. */
   --shadow-deep: rgba(0, 0, 0, 0.85);
@@ -144,7 +146,7 @@
 }
 
 /* Theme colours, light: the same names, for a pale blue-white page. */
-:root[data-theme='light'] {
+:root:not([data-theme='dark']) {
   color-scheme: light;
 
   --ground-0: #ffffff;
@@ -172,8 +174,7 @@
   --card-rgb: 255, 255, 255;
   --card-edge-rgb: 246, 248, 253;
 
-  --glow-blue: rgba(47, 91, 255, 0.12);
-  --glow-amber: rgba(232, 163, 61, 0.12);
+  --wash-blue: rgba(47, 91, 255, 0.1);
   --shadow-color: rgba(15, 27, 45, 0.14);
   --shadow-deep: rgba(15, 27, 45, 0.3);
   --grain-opacity: 0.03;
@@ -191,7 +192,7 @@
   --page-ground: #070c18;
 }
 
-:root[data-theme='light'] {
+:root:not([data-theme='dark']) {
   --page-ground: #f4f6fb;
 }
 

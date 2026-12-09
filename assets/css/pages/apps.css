@@ -19,7 +19,7 @@
   transform: rotateY(-16deg) rotateX(8deg) rotateZ(1deg);
   transform-origin: 30% 50%;
   transition: transform 1s var(--ease-out);
-  box-shadow: 40px 60px 120px -40px color-mix(in srgb, var(--blue) 45%, transparent);
+  box-shadow: 30px 40px 80px -40px var(--shadow-color);
   border-radius: var(--radius-md);
 }
 
@@ -296,7 +296,6 @@
   right: 0;
   height: 2px;
   background: var(--amber);
-  box-shadow: 0 0 16px 3px rgba(232, 163, 61, 0.7);
   animation: print-scan 2.2s var(--ease-in-out) infinite alternate;
 }
 

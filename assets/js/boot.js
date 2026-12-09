@@ -7,7 +7,7 @@
  *      elements that scripts will later reveal (without JavaScript, nothing
  *      is hidden);
  *   2. put back the visitor's light or dark choice, so a visitor who chose
- *      light never sees a flash of the dark page first.
+ *      dark never sees a flash of the light page first.
  */
 
 // The same key as THEME_STORAGE_KEY in chrome/theme-switch.js, which saves
@@ -18,13 +18,13 @@ function readSavedTheme() {
   try {
     return window.localStorage.getItem(QUBISM_THEME_STORAGE_KEY);
   } catch (error) {
-    // Storage can be switched off; the page then opens in the default (dark) theme.
+    // Storage can be switched off; the page then opens in the default (light) theme.
     return null;
   }
 }
 
 document.documentElement.classList.add('js');
 
-if (readSavedTheme() === 'light') {
-  document.documentElement.dataset.theme = 'light';
+if (readSavedTheme() === 'dark') {
+  document.documentElement.dataset.theme = 'dark';
 }

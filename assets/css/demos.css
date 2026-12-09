@@ -28,7 +28,7 @@
   --status-bad-text: var(--state-bad);
 }
 
-:root[data-theme='light'] {
+:root:not([data-theme='dark']) {
   --demo-well: var(--ground-2);
   --amber-soft-text: var(--amber-text);
   --status-good-text: #07724e;
@@ -267,7 +267,6 @@
 .council-demo__guardian[aria-pressed='true'] {
   border-color: var(--amber-text);
   background: rgba(232, 163, 61, 0.16);
-  box-shadow: 0 0 30px -4px rgba(232, 163, 61, 0.6);
   color: var(--amber-soft-text);
 }
 
@@ -285,7 +284,7 @@
 
 .council-demo.is-open .council-demo__core {
   background: var(--amber);
-  box-shadow: 6px -6px 0 var(--amber-top), 0 0 60px rgba(232, 163, 61, 0.7);
+  box-shadow: 6px -6px 0 var(--amber-top);
   transform: rotate(90deg);
 }
 
@@ -691,7 +690,6 @@
   right: 0;
   height: 3px;
   background: var(--amber);
-  box-shadow: 0 0 18px 4px rgba(232, 163, 61, 0.7);
   animation: face-scan 1.8s var(--ease-in-out) infinite alternate;
 }
 
