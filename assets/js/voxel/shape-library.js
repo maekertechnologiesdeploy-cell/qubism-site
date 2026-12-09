@@ -14,6 +14,7 @@ import {
   buildGuardianCouncil,
   buildLedgerChain,
   buildPadlock,
+  buildPhoneMesh,
   buildPhoneWithPasskey,
 } from './shapes/story-shapes.js';
 
@@ -36,6 +37,7 @@ export class ShapeLibrary {
       ['fingerprint', padWithDust(buildFingerprint(), cubeCount)],
       ['passkey', padWithDust(buildPhoneWithPasskey(), cubeCount)],
       ['padlock', padWithDust(buildPadlock(), cubeCount)],
+      ['mesh', padWithDust(buildPhoneMesh(), cubeCount)],
       ['council', padWithDust(buildGuardianCouncil(), cubeCount)],
       ['ledger', padWithDust(buildLedgerChain(), cubeCount)],
     ]);

@@ -1,6 +1,6 @@
 /*
- * Reusable pieces: buttons, chips, cards, counters and the
- * device frames the mock-up screens sit in.
+ * Reusable pieces: buttons, chips, cards and the device frames the
+ * mock-up screens sit in.
  */
 
 /* ---------- Buttons ---------- */
@@ -43,7 +43,9 @@
   transform: translateX(0);
 }
 
+/* Every button wears the amber fill on hover, so its words turn dark in both themes. */
 .button:hover {
+  --button-ink: var(--on-amber);
   box-shadow: 0 14px 40px -12px rgba(232, 163, 61, 0.55);
 }
 
@@ -60,10 +62,6 @@
   --button-ground: transparent;
   --button-ink: var(--text);
   box-shadow: inset 0 0 0 1px var(--line-strong);
-}
-
-.button--ghost:hover {
-  --button-ink: var(--ground-0);
 }
 
 .button--blue {
@@ -95,7 +93,7 @@
   padding: 6px 12px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-pill);
-  background: rgba(15, 27, 45, 0.6);
+  background: rgba(var(--card-rgb), 0.6);
   font-size: 0.82rem;
   font-weight: 500;
   color: var(--text-soft);
@@ -117,7 +115,7 @@
   border: 1px solid rgba(232, 163, 61, 0.35);
   border-radius: var(--radius-pill);
   background: rgba(232, 163, 61, 0.08);
-  color: var(--amber-top);
+  color: var(--amber-text);
   font-size: 0.85rem;
   font-weight: 600;
 }
@@ -155,7 +153,7 @@
   border-radius: var(--radius-lg);
   background:
     radial-gradient(600px circle at var(--spot-x) var(--spot-y), rgba(47, 91, 255, 0.13), transparent 45%),
-    linear-gradient(180deg, rgba(17, 28, 51, 0.75), rgba(9, 15, 29, 0.85));
+    linear-gradient(180deg, rgba(var(--card-rgb), 0.75), rgba(var(--card-edge-rgb), 0.85));
   overflow: hidden;
   isolation: isolate;
 }
@@ -185,7 +183,7 @@
   margin-bottom: var(--space-4);
   font-size: var(--fs-small);
   font-weight: 600;
-  color: var(--amber);
+  color: var(--amber-text);
 }
 
 .card h3 {
@@ -207,56 +205,13 @@
 .card--lit {
   border-color: transparent;
   background:
-    linear-gradient(180deg, rgba(17, 28, 51, 0.96), rgba(9, 15, 29, 0.98)) padding-box,
+    linear-gradient(180deg, rgba(var(--card-rgb), 0.96), rgba(var(--card-edge-rgb), 0.98)) padding-box,
     conic-gradient(from var(--border-angle), transparent 0 60%, var(--blue) 75%, var(--amber) 85%, transparent 95%) border-box;
   animation: border-turn 6s linear infinite;
 }
 
 @keyframes border-turn {
   to { --border-angle: 360deg; }
-}
-
-/* ---------- Big numbers ---------- */
-
-.figure-row {
-  display: grid;
-  gap: 1px;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--line);
-  overflow: hidden;
-}
-
-.figure {
-  padding: var(--space-7) var(--space-6);
-  background: var(--ground-1);
-}
-
-.figure__value {
-  display: block;
-  font-family: var(--font-display);
-  font-size: clamp(3.4rem, 7vw, 6rem);
-  font-weight: 300;
-  line-height: 1;
-  letter-spacing: -0.06em;
-  background: linear-gradient(180deg, #fff, var(--blue-top));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.figure__value--amber {
-  background: linear-gradient(180deg, var(--amber-top), var(--amber));
-  -webkit-background-clip: text;
-  background-clip: text;
-}
-
-.figure__label {
-  display: block;
-  margin-top: var(--space-4);
-  max-width: 24ch;
-  color: var(--text-soft);
 }
 
 /* ---------- Device frames ---------- */
@@ -277,7 +232,7 @@
   box-shadow:
     inset 0 0 0 1.5px rgba(255, 255, 255, 0.12),
     inset 0 0 0 7px #05080f,
-    0 50px 90px -30px rgba(0, 0, 0, 0.8),
+    0 50px 90px -30px var(--shadow-deep),
     0 30px 60px -40px rgba(47, 91, 255, 0.6);
 }
 
@@ -324,7 +279,7 @@
   padding: 14px 14px 18px;
   border-radius: 18px 18px 6px 6px;
   background: linear-gradient(180deg, #232d45, #0c1222);
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.1), 0 40px 80px -30px rgba(0, 0, 0, 0.85);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.1), 0 40px 80px -30px var(--shadow-deep);
 }
 
 .laptop__screen {
@@ -339,7 +294,7 @@
   margin: 0 -6%;
   border-radius: 0 0 16px 16px;
   background: linear-gradient(180deg, #3a4560, #151c2e);
-  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 20px 40px -20px var(--shadow-deep);
 }
 
 .browser {
@@ -347,7 +302,7 @@
   border-radius: var(--radius-md);
   background: var(--ground-2);
   overflow: hidden;
-  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 40px 80px -30px var(--shadow-deep);
 }
 
 .browser__bar {
@@ -383,7 +338,7 @@
   padding: 16px;
   border-radius: 28px;
   background: linear-gradient(145deg, #2a3550, #0b1120 40%, #1c2640);
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.12), inset 0 0 0 9px #05080f, 0 40px 80px -30px rgba(0, 0, 0, 0.85);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.12), inset 0 0 0 9px #05080f, 0 40px 80px -30px var(--shadow-deep);
 }
 
 .tablet__screen {

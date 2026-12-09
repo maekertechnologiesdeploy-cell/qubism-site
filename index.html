@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070c18">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -19,19 +19,22 @@
 <script src="/assets/js/boot.js"></script>
 <script type="module" src="/assets/js/site.js"></script>
 <!-- /partial:head-common -->
-<title>Qubism: every vote, sealed in mathematics</title>
-<meta name="description" content="Qubism is an election system in development at Maeker Technologies, Abuja. Ballots are encrypted on the voter's phone, added up while still encrypted, and the count can be checked by anyone.">
+<title>Qubism: vote from where you stand</title>
+<meta name="description" content="Qubism is an election system in development at Maeker Technologies, Abuja. Vote on your own phone, with no endless queues and no signal needed to cast your vote. Nobody sees your choice, and anyone can check the count.">
 <link rel="canonical" href="https://qubism.maekertechnologies.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Qubism">
-<meta property="og:title" content="Qubism: every vote, sealed in mathematics">
-<meta property="og:description" content="Ballots encrypted on the voter's phone, counted without opening a single one, and a count anyone can check. In development at Maeker Technologies, Abuja.">
+<meta property="og:title" content="Qubism: vote from where you stand">
+<meta property="og:description" content="No endless queues. No signal? Your vote still gets through. Nobody sees your choice, and everyone can check the count. In development at Maeker Technologies, Abuja.">
 <meta property="og:url" content="https://qubism.maekertechnologies.com/">
 <meta property="og:image" content="https://qubism.maekertechnologies.com/assets/media/og/qubism-og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/css/pages/home.css">
+<link rel="stylesheet" href="/assets/css/pages/home-promises.css">
+<link rel="stylesheet" href="/assets/css/pages/home-mesh.css">
+<link rel="stylesheet" href="/assets/css/pages/home-anchors.css">
 <link rel="stylesheet" href="/assets/css/demos.css">
 <script type="module" src="/assets/js/home/home.js"></script>
 </head>
@@ -52,6 +55,10 @@
       <a href="/legal">Legal</a>
     </nav>
     <div class="header-actions">
+      <button class="theme-switch" type="button" data-theme-switch aria-label="Switch to the light theme">
+        <svg class="theme-switch__sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+        <svg class="theme-switch__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+      </button>
       <a class="button button--ghost" href="mailto:maekertechnologies@gmail.com?subject=Qubism">Talk to us <span class="button__arrow" aria-hidden="true">&rarr;</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
         <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
@@ -91,10 +98,10 @@
   <section class="hero" data-voxel-shape="q-mark" data-voxel-layout="hero" aria-labelledby="hero-title">
     <div class="container hero__inner">
       <p class="status-pill" data-reveal><span class="status-pill__dot" aria-hidden="true"></span>In development in Abuja</p>
-      <h1 id="hero-title" class="hero__title" data-split>Every vote, sealed in mathematics.</h1>
-      <p class="lead hero__lead" data-reveal data-delay="0.45">Ballots are encrypted on the voter's phone, counted without being opened, and anyone can check the result.</p>
+      <h1 id="hero-title" class="hero__title" data-split>Vote from where you stand.</h1>
+      <p class="lead hero__lead" data-reveal data-delay="0.45">No endless queues. No signal? Your vote still gets through. Nobody sees your choice, and everyone can check the count.</p>
       <div class="button-row" data-reveal data-delay="0.6">
-        <a class="button" href="#journey">How it works <span class="button__arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="button" href="#promises">See how <span class="button__arrow" aria-hidden="true">&rarr;</span></a>
         <a class="button button--ghost" href="/try">Try it yourself</a>
       </div>
     </div>
@@ -105,24 +112,214 @@
   <section class="manifesto" data-voxel-shape="spiral" data-voxel-layout="center" data-voxel-dim data-word-light-area aria-label="Why Qubism">
     <div class="manifesto__sticky">
       <div class="container">
-        <p class="manifesto__text" data-word-light>Paper goes missing. Servers get broken into. Qubism is built so that nobody has to be taken at their word.</p>
+        <p class="manifesto__text" data-word-light>Hours in the sun. Ballots that go missing. Results nobody can check. Qubism is built to end all three.</p>
       </div>
     </div>
   </section>
 
-  <!-- 3. Journey: the cryptography behind each step of a vote; the cubes rebuild themselves for each. -->
+  <!-- 3. Four promises, each with a small looping picture. -->
+  <section id="promises" class="section promises" data-voxel-shape="spiral" data-voxel-layout="center" data-voxel-dim aria-labelledby="promises-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>What changes</p>
+        <h2 id="promises-title" class="section-title" data-split>Voting that fits your day.</h2>
+      </div>
+      <ul class="promise-grid">
+        <li class="promise promise--wide" data-reveal>
+          <svg class="promise-art promise-art--queue" viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+            <circle class="queue-sun" cx="286" cy="30" r="15"/>
+            <line class="promise-art__ground" x1="8" y1="132" x2="312" y2="132"/>
+            <g class="queue-booth">
+              <path d="M10 78 L44 52 L78 78 Z"/>
+              <rect x="16" y="78" width="56" height="54" rx="3"/>
+              <rect class="queue-booth__door" x="36" y="100" width="16" height="32" rx="2"/>
+            </g>
+            <g class="queue-line">
+              <g class="queue-person"><circle cx="96" cy="94" r="7"/><rect x="88" y="104" width="16" height="28" rx="7"/></g>
+              <g class="queue-person"><circle cx="120" cy="94" r="7"/><rect x="112" y="104" width="16" height="28" rx="7"/></g>
+              <g class="queue-person"><circle cx="144" cy="94" r="7"/><rect x="136" y="104" width="16" height="28" rx="7"/></g>
+              <g class="queue-person"><circle cx="168" cy="94" r="7"/><rect x="160" y="104" width="16" height="28" rx="7"/></g>
+              <g class="queue-person"><circle cx="192" cy="94" r="7"/><rect x="184" y="104" width="16" height="28" rx="7"/></g>
+              <g class="queue-person"><circle cx="216" cy="94" r="7"/><rect x="208" y="104" width="16" height="28" rx="7"/></g>
+              <g class="queue-person"><circle cx="240" cy="94" r="7"/><rect x="232" y="104" width="16" height="28" rx="7"/></g>
+            </g>
+            <g class="queue-voter">
+              <circle cx="250" cy="88" r="9"/>
+              <rect x="241" y="100" width="18" height="32" rx="8"/>
+              <rect class="queue-voter__phone" x="262" y="98" width="11" height="18" rx="2.5"/>
+              <path class="queue-voter__tick" d="M276 84 l4 4 l8 -9"/>
+            </g>
+          </svg>
+          <div class="promise__text">
+            <h3>No more endless queues.</h3>
+            <p>Vote on your own phone: at home, on the farm, at the market. Polling units stay open for anyone who wants a hand.</p>
+          </div>
+        </li>
+        <li class="promise" data-reveal data-delay="0.08">
+          <svg class="promise-art promise-art--offline" viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+            <rect class="offline-phone" x="118" y="8" width="84" height="136" rx="14"/>
+            <rect class="offline-screen" x="125" y="20" width="70" height="112" rx="7"/>
+            <g class="offline-bars">
+              <rect x="218" y="40" width="7" height="9" rx="1.5"/>
+              <rect x="228" y="33" width="7" height="16" rx="1.5"/>
+              <rect x="238" y="26" width="7" height="23" rx="1.5"/>
+              <rect x="248" y="19" width="7" height="30" rx="1.5"/>
+              <path class="offline-bars__cross" d="M222 60 l14 14 M236 60 l-14 14"/>
+            </g>
+            <g class="offline-ballot">
+              <circle cx="139" cy="44" r="5"/><rect x="149" y="41" width="34" height="6" rx="3"/>
+              <circle class="offline-ballot__chosen" cx="139" cy="64" r="5"/><rect x="149" y="61" width="28" height="6" rx="3"/>
+              <circle cx="139" cy="84" r="5"/><rect x="149" y="81" width="31" height="6" rx="3"/>
+            </g>
+            <g class="offline-lock">
+              <path class="offline-lock__shackle" d="M150 74 v-10 a10 10 0 0 1 20 0 v10"/>
+              <rect class="offline-lock__body" x="143" y="72" width="34" height="28" rx="5"/>
+            </g>
+            <g class="offline-saved">
+              <rect x="131" y="108" width="58" height="16" rx="8"/>
+              <text x="160" y="120" text-anchor="middle">Saved</text>
+            </g>
+          </svg>
+          <div class="promise__text">
+            <h3>No signal? Still vote.</h3>
+            <p>Choose and seal your vote with zero bars. It waits safely on your phone until it can travel.</p>
+          </div>
+        </li>
+        <li class="promise" data-reveal data-delay="0.16">
+          <svg class="promise-art promise-art--mesh" viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+            <g class="mesh-art__links">
+              <line x1="40" y1="112" x2="104" y2="62"/>
+              <line x1="104" y1="62" x2="168" y2="112"/>
+              <line x1="168" y1="112" x2="232" y2="62"/>
+              <line class="mesh-art__uplink" x1="232" y1="62" x2="290" y2="34"/>
+            </g>
+            <g class="mesh-art__phones">
+              <rect class="mesh-art__phone" x="31" y="98" width="18" height="28" rx="4"/>
+              <rect class="mesh-art__phone" x="95" y="48" width="18" height="28" rx="4"/>
+              <rect class="mesh-art__phone" x="159" y="98" width="18" height="28" rx="4"/>
+              <rect class="mesh-art__phone" x="223" y="48" width="18" height="28" rx="4"/>
+            </g>
+            <g class="mesh-art__tower">
+              <path d="M290 34 V66 M290 34 L280 66 M290 34 L300 66 M285 48 h10 M282 58 h16"/>
+              <circle class="mesh-art__mast-top" cx="290" cy="33" r="3.5"/>
+              <path class="mesh-art__wave" d="M278 22 a17 17 0 0 1 24 0"/>
+              <path class="mesh-art__wave mesh-art__wave--outer" d="M272 14 a26 26 0 0 1 36 0"/>
+            </g>
+            <rect class="mesh-art__vote" x="33" y="105" width="14" height="14" rx="2"/>
+          </svg>
+          <div class="promise__text">
+            <h3>Phones pass it along.</h3>
+            <p>No network nearby? Your sealed vote hops from one Qubism phone to the next until one finds signal.</p>
+          </div>
+        </li>
+        <li class="promise promise--wide" data-reveal data-delay="0.08">
+          <svg class="promise-art promise-art--secret" viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+            <circle class="secret-ring" cx="160" cy="84" r="44"/>
+            <circle class="secret-ring secret-ring--second" cx="160" cy="84" r="44"/>
+            <circle class="secret-ring secret-ring--third" cx="160" cy="84" r="44"/>
+            <g class="secret-eye">
+              <path class="secret-eye__lid" d="M44 80 q22 -20 44 0 q-22 20 -44 0 Z"/>
+              <circle class="secret-eye__pupil" cx="66" cy="80" r="6"/>
+              <path class="secret-eye__shut" d="M44 82 q22 12 44 0"/>
+            </g>
+            <g class="secret-eye secret-eye--right">
+              <path class="secret-eye__lid" d="M232 80 q22 -20 44 0 q-22 20 -44 0 Z"/>
+              <circle class="secret-eye__pupil" cx="254" cy="80" r="6"/>
+              <path class="secret-eye__shut" d="M232 82 q22 12 44 0"/>
+            </g>
+            <path class="secret-lock__shackle" d="M144 74 v-14 a16 16 0 0 1 32 0 v14"/>
+            <rect class="secret-lock__body" x="134" y="72" width="52" height="42" rx="8"/>
+            <path class="secret-lock__hole" d="M160 86 a5 5 0 1 1 0.01 0 M160 91 v9"/>
+          </svg>
+          <div class="promise__text">
+            <h3>Secret and safe.</h3>
+            <p>Locked before it leaves your hand. Nobody can read it, change it, or vote twice in your name.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. The mesh, to play with: tap a phone with no signal and watch the vote travel. -->
+  <section id="mesh" class="section mesh" data-voxel-shape="none" aria-labelledby="mesh-title">
+    <div class="container">
+      <div class="section-head mesh__head">
+        <p class="eyebrow" data-reveal>See it happen</p>
+        <h2 id="mesh-title" class="section-title" data-split>Watch a vote find its way.</h2>
+        <p class="lead" data-reveal>Tap a phone in the grey area, where there is no signal. Your sealed vote hops from phone to phone until it reaches the network.</p>
+      </div>
+      <div class="mesh-demo" data-mesh-demo data-reveal>
+        <svg class="mesh-demo__map" data-mesh-map viewBox="0 0 1000 560" role="group" aria-label="A map of phones. Phones in the grey area have no signal." focusable="false"></svg>
+        <div class="mesh-demo__panel">
+          <p class="mesh-demo__caption" data-mesh-caption aria-live="polite">Pick a phone in the grey area to send a vote.</p>
+          <div class="button-row">
+            <button class="button" type="button" data-mesh-send>Send a vote <span class="button__arrow" aria-hidden="true">&rarr;</span></button>
+            <button class="button button--ghost" type="button" data-mesh-reset>Start again</button>
+          </div>
+          <ul class="mesh-demo__legend">
+            <li><span class="mesh-demo__key mesh-demo__key--vote" aria-hidden="true"></span>Your sealed vote</li>
+            <li><span class="mesh-demo__key mesh-demo__key--witness" aria-hidden="true"></span>Nearby phones that witness it</li>
+            <li><span class="mesh-demo__key mesh-demo__key--signal" aria-hidden="true"></span>Phones with signal</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. The three anchors, as the three faces of one cube that turns to each in turn. -->
+  <section id="anchors" class="section anchors" data-voxel-shape="none" aria-labelledby="anchors-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>What we stand on</p>
+        <h2 id="anchors-title" class="section-title" data-split>Three sides of one cube.</h2>
+      </div>
+      <div class="anchors__layout">
+        <div class="anchors__stage">
+          <div class="anchor-cube" data-anchor-cube data-face="all" aria-hidden="true">
+            <div class="anchor-cube__body">
+              <div class="anchor-cube__face anchor-cube__face--privacy"><span>Privacy</span></div>
+              <div class="anchor-cube__face anchor-cube__face--security"><span>Security</span></div>
+              <div class="anchor-cube__face anchor-cube__face--transparency"><span>Transparency</span></div>
+              <div class="anchor-cube__face anchor-cube__face--back"></div>
+              <div class="anchor-cube__face anchor-cube__face--left"></div>
+              <div class="anchor-cube__face anchor-cube__face--bottom"></div>
+            </div>
+          </div>
+        </div>
+        <div class="anchors__list">
+          <article class="anchor" data-anchor="privacy" aria-labelledby="anchor-privacy">
+            <h3 id="anchor-privacy" class="anchor__title">Privacy</h3>
+            <p class="anchor__body">Nobody sees how you voted. Not the phones that carry your vote, not the officials, not us.</p>
+            <p class="anchor__figure"><span class="anchor__number" data-count-to="0">0</span><span class="anchor__label">ballots ever opened on their own</span></p>
+          </article>
+          <article class="anchor" data-anchor="security" aria-labelledby="anchor-security">
+            <h3 id="anchor-security" class="anchor__title">Security</h3>
+            <p class="anchor__body">Your vote is locked with maths, not with promises. It can't be changed, faked or cast twice.</p>
+            <p class="anchor__figure"><span class="anchor__number"><span data-count-to="3">3</span> of 5</span><span class="anchor__label">guardians must agree before the count is opened</span></p>
+          </article>
+          <article class="anchor" data-anchor="transparency" aria-labelledby="anchor-transparency">
+            <h3 id="anchor-transparency" class="anchor__title">Transparency</h3>
+            <p class="anchor__body">Every vote is listed in public. Anyone can check the count, on their own phone.</p>
+            <p class="anchor__figure"><span class="anchor__number" data-count-to="8">8</span><span class="anchor__label">checks anyone can run on the result</span></p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Journey: the six steps of a vote and the maths behind each; the cubes rebuild themselves for each. -->
   <section id="journey" class="journey" aria-labelledby="journey-title">
     <div class="container journey__head" data-voxel-shape="spiral" data-voxel-layout="center" data-voxel-dim>
-      <p class="eyebrow" data-reveal>How a vote travels</p>
-      <h2 id="journey-title" class="journey__title" data-split>Five steps. No blind trust.</h2>
+      <p class="eyebrow" data-reveal>From your hand to the count</p>
+      <h2 id="journey-title" class="journey__title" data-split>Six steps. No blind trust.</h2>
     </div>
 
     <article class="chapter" data-voxel-shape="fingerprint" data-voxel-layout="right" aria-labelledby="chapter-1">
       <div class="container chapter__inner">
         <div class="chapter__text">
           <p class="chapter__step">1 &middot; Register</p>
-          <h3 id="chapter-1" class="chapter__title" data-split>Register once, in person.</h3>
-          <p class="chapter__body" data-reveal>Your face and fingerprints are checked against everyone already registered, so nobody can register twice.</p>
+          <h3 id="chapter-1" class="chapter__title" data-split>Register once.</h3>
+          <p class="chapter__body" data-reveal>Visit a registration point one time. Your face and fingerprints make sure nobody can register twice.</p>
           <ul class="chip-list" data-reveal data-delay="0.1" aria-label="Built with"><li class="chip">Fingerprint matching</li><li class="chip">Face search</li><li class="chip">Registrar review</li></ul>
         </div>
       </div>
@@ -133,7 +330,7 @@
         <div class="chapter__text">
           <p class="chapter__step">2 &middot; Sign in</p>
           <h3 id="chapter-2" class="chapter__title" data-split>Your phone is your key.</h3>
-          <p class="chapter__body" data-reveal>No password to steal. A passkey on your phone signs you in, and the phone proves it is running the genuine app.</p>
+          <p class="chapter__body" data-reveal>No password to forget or steal. Your own phone, and only your phone, lets you in.</p>
           <ul class="chip-list" data-reveal data-delay="0.1" aria-label="Built with"><li class="chip">Passkeys (WebAuthn)</li><li class="chip">Android key attestation</li><li class="chip">Play Integrity</li></ul>
         </div>
       </div>
@@ -143,45 +340,57 @@
       <div class="container chapter__inner">
         <div class="chapter__text">
           <p class="chapter__step">3 &middot; Vote</p>
-          <h3 id="chapter-3" class="chapter__title" data-split>Sealed before it leaves your hand.</h3>
-          <p class="chapter__body" data-reveal>Your phone encrypts the ballot and proves it is valid without revealing your choice. A one-time marker stops anyone voting twice.</p>
+          <h3 id="chapter-3" class="chapter__title" data-split>Choose, then seal.</h3>
+          <p class="chapter__body" data-reveal>Pick your candidate. Your phone locks the choice in a box that only the final count can open. No signal needed.</p>
           <ul class="chip-list" data-reveal data-delay="0.1" aria-label="Built with"><li class="chip">Exponential ElGamal</li><li class="chip">Zero-knowledge proofs</li><li class="chip">BBS+ credentials</li><li class="chip">Nullifier</li></ul>
         </div>
       </div>
     </article>
 
-    <article class="chapter" data-voxel-shape="council" data-voxel-layout="right" aria-labelledby="chapter-4">
+    <article class="chapter" data-voxel-shape="mesh" data-voxel-layout="right" aria-labelledby="chapter-4">
       <div class="container chapter__inner">
         <div class="chapter__text">
-          <p class="chapter__step">4 &middot; Count</p>
-          <h3 id="chapter-4" class="chapter__title" data-split>Counted without opening a ballot.</h3>
-          <p class="chapter__body" data-reveal>The encrypted ballots are added up while still sealed. Any three of five guardians can open the total, and only the total.</p>
+          <p class="chapter__step">4 &middot; Send</p>
+          <h3 id="chapter-4" class="chapter__title" data-split>Passed along, hand to hand.</h3>
+          <p class="chapter__body" data-reveal>With signal, it goes straight away. Without it, nearby Qubism phones carry it until one gets through.</p>
+          <ul class="chip-list" data-reveal data-delay="0.1" aria-label="Built with"><li class="chip">Bluetooth and Wi&#8209;Fi Direct</li><li class="chip">Witness signatures</li><li class="chip">SHA-256 fingerprints</li></ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter" data-voxel-shape="council" data-voxel-layout="right" aria-labelledby="chapter-5">
+      <div class="container chapter__inner">
+        <div class="chapter__text">
+          <p class="chapter__step">5 &middot; Count</p>
+          <h3 id="chapter-5" class="chapter__title" data-split>Counted, never opened.</h3>
+          <p class="chapter__body" data-reveal>The votes are added up while still sealed. Only the total is opened, and only when three of five guardians agree.</p>
           <ul class="chip-list" data-reveal data-delay="0.1" aria-label="Built with"><li class="chip">Homomorphic tally</li><li class="chip">Threshold decryption</li><li class="chip">Distributed key generation</li></ul>
         </div>
       </div>
     </article>
 
-    <article class="chapter" data-voxel-shape="ledger" data-voxel-layout="right" aria-labelledby="chapter-5">
+    <article class="chapter" data-voxel-shape="ledger" data-voxel-layout="right" aria-labelledby="chapter-6">
       <div class="container chapter__inner">
         <div class="chapter__text">
-          <p class="chapter__step">5 &middot; Check</p>
-          <h3 id="chapter-5" class="chapter__title" data-split>Anyone can check the count.</h3>
-          <p class="chapter__body" data-reveal>Every ballot is listed on a signed public bulletin, and anyone can re-run the count in their own browser.</p>
+          <p class="chapter__step">6 &middot; Check</p>
+          <h3 id="chapter-6" class="chapter__title" data-split>See it for yourself.</h3>
+          <p class="chapter__body" data-reveal>Every vote is listed in public, and you get a receipt code. Anyone can redo the count on their own phone.</p>
           <ul class="chip-list" data-reveal data-delay="0.1" aria-label="Built with"><li class="chip">Signed Merkle bulletin</li><li class="chip">Append-only ledger</li><li class="chip">WebAssembly verifier</li></ul>
         </div>
       </div>
     </article>
   </section>
 
-  <!-- 4. The way to the demos, which have their own page. -->
+  <!-- 7. The way to the Try it page: the maths step by step, and the live demos. -->
   <section class="section try-band" data-voxel-shape="none" aria-labelledby="try-title">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow" data-reveal>Try it yourself</p>
         <h2 id="try-title" class="section-title" data-split>See the maths at work.</h2>
-        <p class="lead" data-reveal>Four small demos, running real cryptography in your browser.</p>
+        <p class="lead" data-reveal>The maths behind each step, drawn out simply, and small demos you can play with.</p>
       </div>
       <ul class="try-band__list" data-reveal data-delay="0.1">
+        <li><a class="try-band__link try-band__link--lead" href="/try">How the maths works, step by step <span class="button__arrow" aria-hidden="true">&rarr;</span></a></li>
         <li><a class="try-band__link" href="/try#tally-demo-title">Count votes without opening them <span class="button__arrow" aria-hidden="true">&rarr;</span></a></li>
         <li><a class="try-band__link" href="/try#council-demo-title">Five guardians, any three <span class="button__arrow" aria-hidden="true">&rarr;</span></a></li>
         <li><a class="try-band__link" href="/try#ledger-demo-title">Change one record, watch it break <span class="button__arrow" aria-hidden="true">&rarr;</span></a></li>
@@ -190,25 +399,25 @@
     </div>
   </section>
 
-  <!-- 5. The continent: NASA's Earth at night turns to Africa as the page scrolls. -->
-  <section class="continent" data-voxel-shape="none" data-globe-area aria-labelledby="continent-title">
+  <!-- 8. The continent: NASA's Earth at night turns to Africa as the page scrolls. Always night, in both themes. -->
+  <section class="continent theme-dark" data-voxel-shape="none" data-globe-area aria-labelledby="continent-title">
     <div class="continent__sticky">
       <canvas class="continent__globe" data-globe-canvas width="720" height="720" aria-hidden="true"></canvas>
       <div class="container continent__captions">
-        <p class="continent__caption" data-globe-caption data-from="0" data-to="0.34">A planet at night.</p>
-        <p class="continent__caption" data-globe-caption data-from="0.34" data-to="0.7">Every light, a town that votes.</p>
-        <h2 id="continent-title" class="continent__caption" data-globe-caption data-from="0.7" data-to="1.01">Built in Abuja, for a continent that counts.</h2>
+        <p class="continent__caption" data-globe-caption data-from="0" data-to="0.34">Africa at night.</p>
+        <p class="continent__caption" data-globe-caption data-from="0.34" data-to="0.7">Where the lights thin out, so does the signal.</p>
+        <h2 id="continent-title" class="continent__caption" data-globe-caption data-from="0.7" data-to="1.01">Built to reach every voter anyway.</h2>
       </div>
     </div>
   </section>
 
-  <!-- 6. Nigeria first: the cubes become Africa, with Nigeria raised in amber. -->
+  <!-- 9. Nigeria first: the cubes become Africa, with Nigeria raised in amber. -->
   <section class="section nigeria" data-voxel-shape="africa" data-voxel-layout="map" aria-labelledby="nigeria-title">
     <div class="container nigeria__inner">
       <div class="nigeria__text">
         <p class="eyebrow" data-reveal>Nigeria first</p>
-        <h2 id="nigeria-title" class="section-title" data-split>Designed for the way Nigeria votes.</h2>
-        <p class="lead" data-reveal>Built for everyday Android phones, patchy networks and busy polling units.</p>
+        <h2 id="nigeria-title" class="section-title" data-split>Made for the way Nigeria votes.</h2>
+        <p class="lead" data-reveal>Everyday Android phones. Patchy networks. Long days at the polling unit. Qubism is designed for all three.</p>
         <dl class="nigeria__facts" data-reveal data-delay="0.15">
           <div><dt><span data-count-to="176846">176,846</span></dt><dd>polling units</dd></div>
           <div><dt><span data-count-to="93">93</span>M+</dt><dd>registered voters</dd></div>
@@ -219,12 +428,12 @@
     </div>
   </section>
 
-  <!-- 7. The voter app: a phone walks through a vote by itself. -->
+  <!-- 10. The voter app: a phone walks through a vote by itself. -->
   <section class="section showcase" data-voxel-shape="none" aria-labelledby="showcase-title">
     <div class="container showcase__inner">
       <div class="showcase__text">
         <p class="eyebrow" data-reveal>The voter app</p>
-        <h2 id="showcase-title" class="section-title" data-split>Five screens to a sealed vote.</h2>
+        <h2 id="showcase-title" class="section-title" data-split>Five taps to a sealed vote.</h2>
 <!-- partial:voter-steps -->
         <ol class="showcase__steps">
           <li><button type="button" data-walkthrough-step="0" aria-pressed="true"><span>01</span>Make your selections</button></li>
@@ -283,20 +492,8 @@
     </div>
   </section>
 
-  <!-- 8. Three numbers. -->
-  <section class="section figures" data-voxel-shape="none" aria-labelledby="figures-title">
-    <div class="container">
-      <h2 id="figures-title" class="visually-hidden">Qubism in three numbers</h2>
-      <div class="figure-row" data-reveal>
-        <div class="figure"><span class="figure__value" data-count-to="0">0</span><span class="figure__label">ballots ever opened on their own</span></div>
-        <div class="figure"><span class="figure__value figure__value--amber"><span data-count-to="3">3</span>/5</span><span class="figure__label">guardians needed to open the count</span></div>
-        <div class="figure"><span class="figure__value" data-count-to="8">8</span><span class="figure__label">checks anyone can run on the result</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9. Night band: North and West Africa from orbit, looping. -->
-  <section class="night-band" data-voxel-shape="none" aria-labelledby="night-title">
+  <!-- 11. Night band: North and West Africa from orbit, looping. Always night, in both themes. -->
+  <section class="night-band theme-dark" data-voxel-shape="none" aria-labelledby="night-title">
     <video class="night-band__video" autoplay muted loop playsinline preload="metadata" poster="/assets/media/video/west-africa-night-poster.webp" aria-hidden="true">
       <source src="/assets/media/video/west-africa-night.webm" type="video/webm">
       <source src="/assets/media/video/west-africa-night.mp4" type="video/mp4">
@@ -306,29 +503,29 @@
     </div>
   </section>
 
-  <!-- 10. Where Qubism is today, honestly. -->
+  <!-- 12. Where Qubism is today, honestly. -->
   <section class="section status" data-voxel-shape="q-mark" data-voxel-layout="aside" aria-labelledby="status-title">
     <div class="container status__inner">
       <div class="status__text">
         <p class="eyebrow" data-reveal>Where it is today</p>
         <h2 id="status-title" class="section-title" data-split>In development.</h2>
-        <p class="lead" data-reveal>A demonstration build runs today, from registration to the public count. It is not an official election system.</p>
+        <p class="lead" data-reveal>A demonstration build runs today, from registration to the public count. It is not an official election system yet.</p>
         <div class="status__columns" data-reveal data-delay="0.1">
           <div>
             <h3>Working today</h3>
             <ul>
-              <li>Ballots sealed on the phone and counted while sealed</li>
+              <li>Votes sealed on the phone and counted while sealed</li>
               <li>Five guardians, any three to open the count</li>
               <li>Passkey sign-in and a face check</li>
-              <li>Signed bulletin, receipts and an in-browser check</li>
+              <li>A public record, receipts and a check in your browser</li>
             </ul>
           </div>
           <div>
             <h3>Still to come</h3>
             <ul>
+              <li>Field trials of phone-to-phone delivery</li>
               <li>An independent review of the cryptography</li>
               <li>Hardware security modules</li>
-              <li>Field trials on real phones and networks</li>
               <li>Hausa, Igbo, Yoruba and Pidgin</li>
             </ul>
           </div>
@@ -337,12 +534,12 @@
     </div>
   </section>
 
-  <!-- 11. The way in. -->
+  <!-- 13. The way in. -->
   <section class="section final-call" data-voxel-shape="none" aria-labelledby="final-title">
     <div class="container final-call__inner">
       <p class="eyebrow" data-reveal>Talk to us</p>
-      <h2 id="final-title" class="final-call__title" data-split>Let's make the count provable.</h2>
-      <p class="lead" data-reveal>Electoral bodies, observers and partners: we would love to show you Qubism running.</p>
+      <h2 id="final-title" class="final-call__title" data-split>Let's make every vote count.</h2>
+      <p class="lead" data-reveal>Electoral bodies, observers and partners: come and see Qubism running.</p>
       <div class="button-row final-call__buttons" data-reveal>
         <a class="button" href="mailto:maekertechnologies@gmail.com?subject=Qubism">maekertechnologies@gmail.com <span class="button__arrow" aria-hidden="true">&rarr;</span></a>
         <a class="button button--ghost" href="https://www.maekertechnologies.com/contact">Contact Maeker Technologies</a>
@@ -354,7 +551,8 @@
 <!-- partial:footer -->
 <footer class="site-footer">
   <div class="container">
-    <img class="footer-wordmark" src="/assets/brand/qubism-wordmark-dark.svg" alt="Qubism" width="1100" height="313" loading="lazy" data-reveal>
+    <img class="footer-wordmark theme-only-dark" src="/assets/brand/qubism-wordmark-dark.svg" alt="Qubism" width="1100" height="313" loading="lazy" data-reveal>
+    <img class="footer-wordmark theme-only-light" src="/assets/brand/qubism-wordmark-light.svg" alt="Qubism" width="1100" height="313" loading="lazy" data-reveal>
     <div class="footer-grid">
       <p class="footer-about">Qubism is an election system in development at Maeker Technologies in Abuja. Ballots are sealed on the voter's phone, added up while still encrypted, and the count can be checked by anyone.</p>
       <div>

@@ -8,9 +8,10 @@
  *   VoxelPointer  - the tilt towards the pointer and the push away from it
  *   this class    - the three.js scene, the frame loop, the layout
  *
- * The page talks to it through three methods: `showShape(name, layout)`,
- * `setVisible(isVisible)` and `start()`. If WebGL is unavailable the
- * constructor throws, and the caller shows a still picture instead.
+ * The page talks to it through a few methods: `start()`,
+ * `showShape(name, layout)`, `setVisible(isVisible)`, `setDimmed(isDimmed)`
+ * and `setFogColour(hex)`. If WebGL is unavailable the constructor throws,
+ * and the caller shows a still picture instead.
  */
 
 import {
@@ -28,7 +29,7 @@ import {
   WebGLRenderer,
 } from '../../vendor/three/three.module.min.js';
 import { ShapeLibrary } from './shape-library.js';
-import { createCubeMaterial } from './voxel-material.js';
+import { createCubeMaterial, setCubeFogColour } from './voxel-material.js';
 import { createCubeSample, VoxelMorph } from './voxel-morph.js';
 import { VoxelPointer } from './voxel-pointer.js';
 import { resolveLayout } from './voxel-layouts.js';
@@ -36,7 +37,6 @@ import { resolveLayout } from './voxel-layouts.js';
 const CAMERA_DISTANCE = 26;
 const CAMERA_FIELD_OF_VIEW = 34;
 const MAXIMUM_PIXEL_RATIO = 1.75;
-const PAGE_GROUND_HEX = '#070c18';
 
 /** How quickly the shape glides to a new layout; share of the gap per frame. */
 const LAYOUT_EASING = 0.045;
@@ -45,7 +45,11 @@ const LAYOUT_EASING = 0.045;
 const IDLE_BOB_HEIGHT = 0.05;
 
 export class VoxelStage {
-  constructor({ canvas, cubeCount, prefersReducedMotion }) {
+  /**
+   * `fogColourHex` is the page's ground colour (#rrggbb): distant cubes fade
+   * into it, so they melt into the page instead of floating over it.
+   */
+  constructor({ canvas, cubeCount, prefersReducedMotion, fogColourHex }) {
     this.canvas = canvas;
     this.cubeCount = cubeCount;
     this.prefersReducedMotion = prefersReducedMotion;
@@ -57,7 +61,7 @@ export class VoxelStage {
 
     this.shapeGroup = new Group();
     this.scene.add(this.shapeGroup);
-    this.mesh = createCubeMesh(cubeCount);
+    this.mesh = createCubeMesh(cubeCount, fogColourHex);
     this.shapeGroup.add(this.mesh);
 
     this.library = new ShapeLibrary({ cubeCount });
@@ -141,6 +145,12 @@ export class VoxelStage {
   /** Fades the canvas back behind long text (see .voxel-canvas.is-dimmed), or brings it forward again. */
   setDimmed(isDimmed) {
     this.canvas.classList.toggle('is-dimmed', isDimmed);
+  }
+
+  /** Fades distant cubes into a new page colour (the light and dark themes have different grounds). */
+  setFogColour(fogColourHex) {
+    setCubeFogColour(this.mesh.material, fogColourHex);
+    this.resumeFrameLoop();
   }
 
   /** A slow extra turn driven by scroll, so the shape never sits dead still. */
@@ -306,11 +316,11 @@ function createRenderer(canvas) {
   return renderer;
 }
 
-function createCubeMesh(cubeCount) {
+function createCubeMesh(cubeCount, fogColourHex) {
   const geometry = new BoxGeometry(1, 1, 1);
   geometry.setAttribute('instanceGlow', new InstancedBufferAttribute(new Float32Array(cubeCount), 1));
 
-  const material = createCubeMaterial({ fogColorHex: PAGE_GROUND_HEX, fogNear: 24, fogFar: 62 });
+  const material = createCubeMaterial({ fogColorHex: fogColourHex, fogNear: 24, fogFar: 62 });
   const mesh = new InstancedMesh(geometry, material, cubeCount);
   mesh.instanceMatrix.setUsage(DynamicDrawUsage);
   mesh.instanceColor = new InstancedBufferAttribute(new Float32Array(cubeCount * 3), 3);

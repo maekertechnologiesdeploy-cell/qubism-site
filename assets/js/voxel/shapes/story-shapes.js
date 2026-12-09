@@ -1,8 +1,9 @@
 /**
  * The shapes the home page's journey morphs through, one per chapter:
  * register (a fingerprint), sign in (a phone holding a passkey), seal (a
- * padlock), count (five guardians, any three of whom open the result) and
- * check (a chain of ledger blocks above a tally).
+ * padlock), send (phones passing the sealed vote along), count (five
+ * guardians, any three of whom open the result) and check (a chain of
+ * ledger blocks above a tally).
  *
  * Each builder works on an integer grid, then `fitToHeight` and
  * `sortForMorph` make it ready for the stage. The drawings are deliberately
@@ -173,6 +174,80 @@ export function buildGuardianCouncil() {
 
   fillBox(cubes, { from: [-3, -3, -3], to: [3, 3, 3], color: BRAND_COLORS.blue, size: 0.84 });
   return sortForMorph(fitToHeight(cubes, SHAPE_HEIGHT));
+}
+
+/**
+ * Phones passing a sealed vote along when there is no network: four phones
+ * in a zigzag, joined by dotted links (the short Bluetooth hops), the sealed
+ * vote in amber riding the middle link, and signal bars over the last phone,
+ * the one that reaches the network.
+ */
+export function buildPhoneMesh() {
+  const cubes = [];
+  const phoneCentres = [
+    [-16, -5],
+    [-5, 6],
+    [6, -5],
+    [17, 6],
+  ];
+
+  phoneCentres.forEach(([centreX, centreY]) => addPhoneFrame(cubes, { centreX, centreY }));
+
+  for (let link = 0; link < phoneCentres.length - 1; link++) {
+    addDottedLink(cubes, { from: phoneCentres[link], to: phoneCentres[link + 1] });
+  }
+
+  // The sealed vote, halfway along the middle hop.
+  fillBox(cubes, { from: [-1, -1, 1], to: [1, 1, 3], color: BRAND_COLORS.amber, glow: 0.5, size: 0.9 });
+
+  addSignalBars(cubes, { originX: 15, baseY: 13 });
+  return sortForMorph(fitToHeight(cubes, SHAPE_HEIGHT));
+}
+
+/** A small phone, 7 wide and 11 tall: a blue frame around a darker screen set one step back. */
+function addPhoneFrame(cubes, { centreX, centreY }) {
+  const halfWidth = 3;
+  const halfHeight = 5;
+  for (let x = -halfWidth; x <= halfWidth; x++) {
+    for (let y = -halfHeight; y <= halfHeight; y++) {
+      const isOnFrame = Math.abs(x) === halfWidth || Math.abs(y) === halfHeight;
+      const cube = isOnFrame
+        ? { x: centreX + x, y: centreY + y, z: 0, size: 0.86, color: BRAND_COLORS.blue }
+        : { x: centreX + x, y: centreY + y, z: -1, size: 0.8, color: BRAND_COLORS.blueGhost };
+      cubes.push(createCube(cube));
+    }
+  }
+}
+
+/** Small cubes every second step along the straight line between two phone centres, outside the phones. */
+function addDottedLink(cubes, { from, to }) {
+  const [fromX, fromY] = from;
+  const [toX, toY] = to;
+  const length = Math.hypot(toX - fromX, toY - fromY);
+  const dotSpacing = 2;
+
+  for (let distance = 0; distance <= length; distance += dotSpacing) {
+    const x = fromX + ((toX - fromX) * distance) / length;
+    const y = fromY + ((toY - fromY) * distance) / length;
+    const isInsideAPhone = distance < 5 || distance > length - 5;
+    if (!isInsideAPhone) {
+      cubes.push(createCube({ x, y, z: 0, size: 0.5, color: BRAND_COLORS.blueTop }));
+    }
+  }
+}
+
+/** Three rising bars: the network the last phone has found. */
+function addSignalBars(cubes, { originX, baseY }) {
+  const barHeights = [1, 2, 3];
+  barHeights.forEach((height, barIndex) => {
+    fillBox(cubes, {
+      from: [originX + barIndex * 2, baseY, 0],
+      to: [originX + barIndex * 2, baseY + height - 1, 0],
+      color: BRAND_COLORS.amberTop,
+      glow: 0.25,
+      size: 0.8,
+    });
+  });
 }
 
 /**

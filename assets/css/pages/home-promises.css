@@ -1,0 +1,406 @@
+/*
+ * Home page, "What changes": four promise tiles, each with a small picture
+ * that plays on a loop: a queue that melts away, a vote sealed with no
+ * signal, a vote hopping between phones, a lock no one can see into.
+ *
+ * Every picture is an inline SVG in index.html, coloured from the theme
+ * tokens. Each loop is written so the picture's resting state (no
+ * animation) is its "after" moment, so a visitor who asks for reduced
+ * motion (base.css stops animations) still sees a picture that makes sense.
+ */
+
+/* ---------- The grid ---------- */
+
+.promise-grid {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 700px) {
+  .promise-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .promise--wide {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 1040px) {
+  /* Wide, narrow / narrow, wide: a staggered bento. */
+  .promise-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .promise--wide {
+    grid-column: span 2;
+  }
+}
+
+/* ---------- A tile ---------- */
+
+.promise {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 80% at 50% 0%, var(--glow-blue), transparent 60%),
+    linear-gradient(170deg, rgba(var(--card-rgb), 0.94), rgba(var(--card-edge-rgb), 0.9));
+  box-shadow: 0 30px 70px -40px var(--shadow-color);
+  overflow: hidden;
+  transition: transform 0.5s var(--ease-out), border-color 0.4s;
+}
+
+.promise:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-strong);
+}
+
+.promise__text h3 {
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-h3);
+}
+
+.promise__text p {
+  max-width: 46ch;
+  color: var(--text-soft);
+  font-size: 1.05rem;
+}
+
+.promise-art {
+  width: 100%;
+  height: auto;
+  max-height: 210px;
+  overflow: visible;
+}
+
+/* Lets each piece of a picture scale and turn about its own middle. */
+.promise-art * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.promise-art__ground {
+  stroke: var(--line-strong);
+  stroke-width: 2;
+}
+
+/* ---------- 1. No more endless queues ---------- */
+
+.queue-sun {
+  fill: var(--amber);
+  opacity: 0.85;
+  filter: drop-shadow(0 0 10px rgba(232, 163, 61, 0.6));
+}
+
+.queue-booth path,
+.queue-booth rect {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 2;
+}
+
+.queue-booth .queue-booth__door {
+  fill: var(--line-strong);
+  stroke: none;
+}
+
+.queue-person {
+  fill: var(--text-muted);
+  opacity: 0;
+  animation: queue-melt 9s var(--ease-in-out) infinite;
+}
+
+.queue-person:nth-child(2) { animation-delay: 0.08s; }
+.queue-person:nth-child(3) { animation-delay: 0.16s; }
+.queue-person:nth-child(4) { animation-delay: 0.24s; }
+.queue-person:nth-child(5) { animation-delay: 0.32s; }
+.queue-person:nth-child(6) { animation-delay: 0.4s; }
+.queue-person:nth-child(7) { animation-delay: 0.48s; }
+
+@keyframes queue-melt {
+  0%, 34% { opacity: 1; transform: none; }
+  46%, 92% { opacity: 0; transform: translateY(14px) scale(0.5); }
+  100% { opacity: 1; transform: none; }
+}
+
+.queue-voter {
+  fill: var(--text);
+  animation: voter-arrive 9s var(--ease-out) infinite;
+}
+
+.queue-voter__phone {
+  fill: var(--blue);
+  filter: drop-shadow(0 0 8px rgba(47, 91, 255, 0.8));
+}
+
+.queue-voter__tick {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 22;
+  animation: tick-draw 9s var(--ease-out) infinite;
+}
+
+@keyframes voter-arrive {
+  0%, 44% { opacity: 0; transform: translateX(26px); }
+  56%, 94% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+
+@keyframes tick-draw {
+  0%, 60% { stroke-dashoffset: 22; }
+  68%, 100% { stroke-dashoffset: 0; }
+}
+
+/* ---------- 2. No signal? Still vote. ---------- */
+
+.offline-phone {
+  fill: rgba(var(--card-rgb), 1);
+  stroke: var(--accent-text);
+  stroke-width: 2.5;
+}
+
+.offline-screen {
+  fill: var(--ground-2);
+}
+
+.offline-bars rect {
+  fill: var(--text-dim);
+  opacity: 0.45;
+}
+
+.offline-bars__cross {
+  fill: none;
+  stroke: var(--state-bad);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.offline-ballot circle {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 2;
+}
+
+.offline-ballot .offline-ballot__chosen {
+  fill: var(--amber);
+  stroke: var(--amber);
+}
+
+.offline-ballot rect {
+  fill: var(--line-strong);
+}
+
+.offline-ballot {
+  opacity: 0;
+  animation: ballot-fold 7s var(--ease-in-out) infinite;
+}
+
+@keyframes ballot-fold {
+  0%, 34% { opacity: 1; transform: none; }
+  46%, 92% { opacity: 0; transform: scale(0.4); }
+  100% { opacity: 1; transform: none; }
+}
+
+.offline-lock__shackle {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.offline-lock__body {
+  fill: var(--amber);
+}
+
+.offline-lock {
+  animation: lock-close 7s var(--ease-spring) infinite;
+}
+
+@keyframes lock-close {
+  0%, 38% { opacity: 0; transform: scale(0.3); }
+  50%, 92% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: scale(0.3); }
+}
+
+.offline-saved rect {
+  fill: rgba(var(--card-rgb), 1);
+  stroke: var(--state-good);
+  stroke-width: 1.5;
+}
+
+.offline-saved text {
+  fill: var(--state-good);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.offline-saved {
+  animation: saved-show 7s var(--ease-out) infinite;
+}
+
+@keyframes saved-show {
+  0%, 52% { opacity: 0; transform: translateY(6px); }
+  60%, 92% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+
+/* ---------- 3. Phones pass it along ---------- */
+
+.mesh-art__links line {
+  stroke: var(--line-strong);
+  stroke-width: 2;
+  stroke-dasharray: 3 6;
+  stroke-linecap: round;
+}
+
+.mesh-art__links .mesh-art__uplink {
+  stroke: var(--amber);
+}
+
+.mesh-art__phone {
+  fill: var(--ground-2);
+  stroke: var(--accent-text);
+  stroke-width: 2;
+}
+
+.mesh-art__tower path {
+  fill: none;
+  stroke: var(--text-soft);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.mesh-art__tower .mesh-art__mast-top {
+  fill: var(--amber);
+  stroke: none;
+}
+
+.mesh-art__tower .mesh-art__wave {
+  stroke: var(--amber);
+  animation: wave-pulse 2s var(--ease-out) infinite;
+}
+
+.mesh-art__tower .mesh-art__wave--outer {
+  animation-delay: 0.4s;
+}
+
+@keyframes wave-pulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+/* The vote rests on the last phone, the one about to reach the mast. */
+.mesh-art__vote {
+  fill: var(--amber);
+  filter: drop-shadow(0 0 8px rgba(232, 163, 61, 0.8));
+  transform: translate(192px, -50px);
+  animation: vote-hop 6s var(--ease-in-out) infinite;
+}
+
+/* The phones stand 64 apart: (40,112) (104,62) (168,112) (232,62), the mast at (290,34). */
+@keyframes vote-hop {
+  0%, 10% { opacity: 1; transform: translate(0, 0); }
+  22%, 28% { transform: translate(64px, -50px); }
+  40%, 46% { transform: translate(128px, 0); }
+  58%, 64% { transform: translate(192px, -50px); }
+  78% { opacity: 1; transform: translate(250px, -78px) scale(0.6); }
+  88%, 94% { opacity: 0; transform: translate(250px, -78px) scale(0.6); }
+  96% { opacity: 0; transform: translate(0, 0); }
+  100% { opacity: 1; transform: translate(0, 0); }
+}
+
+/* ---------- 4. Secret and safe ---------- */
+
+.secret-ring {
+  fill: none;
+  stroke: var(--accent-text);
+  stroke-width: 2;
+  opacity: 0;
+  animation: ring-spread 3.9s var(--ease-out) infinite;
+}
+
+.secret-ring--second { animation-delay: 1.3s; }
+.secret-ring--third { animation-delay: 2.6s; }
+
+@keyframes ring-spread {
+  0% { opacity: 0.8; transform: scale(1); }
+  100% { opacity: 0; transform: scale(2.1); }
+}
+
+.secret-eye__lid {
+  fill: var(--ground-2);
+  stroke: var(--text-muted);
+  stroke-width: 2;
+}
+
+.secret-eye__pupil {
+  fill: var(--text-soft);
+}
+
+.secret-eye__shut {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* The eyes try to look, then give up: at rest they are shut. */
+.secret-eye__lid,
+.secret-eye__pupil {
+  opacity: 0;
+  animation: eye-peek 5s var(--ease-in-out) infinite;
+}
+
+.secret-eye__shut {
+  animation: eye-shut 5s var(--ease-in-out) infinite;
+}
+
+.secret-eye--right .secret-eye__lid,
+.secret-eye--right .secret-eye__pupil,
+.secret-eye--right .secret-eye__shut {
+  animation-delay: 0.35s;
+}
+
+@keyframes eye-peek {
+  0%, 36% { opacity: 1; transform: none; }
+  46%, 92% { opacity: 0; transform: scaleY(0.1); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes eye-shut {
+  0%, 40% { opacity: 0; }
+  48%, 92% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.secret-lock__shackle {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.secret-lock__body {
+  fill: var(--amber);
+  filter: drop-shadow(0 10px 24px rgba(232, 163, 61, 0.45));
+}
+
+.secret-lock__hole {
+  fill: var(--on-amber);
+  stroke: var(--on-amber);
+  stroke-width: 4;
+  stroke-linecap: round;
+}

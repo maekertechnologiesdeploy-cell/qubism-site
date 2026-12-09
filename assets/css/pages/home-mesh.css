@@ -1,0 +1,268 @@
+/*
+ * Home page, "Watch a vote find its way": the mesh demo. mesh-map.js draws
+ * the map into the <svg>; mesh-demo.js marks phones and links with the
+ * state classes styled here (.is-origin, .is-witness, .is-carrier,
+ * .is-uploader, .is-route, .is-delivered). Every colour is a theme token,
+ * so the map follows the light/dark switch.
+ */
+
+/* The demo needs its script; without it the section keeps its heading and explanation. */
+html:not(.js) .mesh-demo {
+  display: none;
+}
+
+.mesh-demo {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(170deg, rgba(var(--card-rgb), 0.94), rgba(var(--card-edge-rgb), 0.92));
+  box-shadow: 0 40px 90px -50px var(--shadow-color);
+}
+
+@media (min-width: 1000px) {
+  .mesh-demo {
+    grid-template-columns: minmax(0, 2.2fr) minmax(260px, 1fr);
+    align-items: center;
+    padding: var(--space-5);
+  }
+}
+
+.mesh-demo__map {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+.mesh-demo__panel {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-2);
+}
+
+/* Fixed height for two lines, so the buttons below never jump as the caption changes. */
+.mesh-demo__caption {
+  min-height: 3.2em;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.mesh-demo__legend {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.mesh-demo__legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.mesh-demo__key {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.mesh-demo__key--vote {
+  background: var(--amber);
+  box-shadow: 3px -3px 0 var(--amber-top);
+}
+
+.mesh-demo__key--witness {
+  border: 2px solid var(--state-good);
+  border-radius: 50%;
+}
+
+.mesh-demo__key--signal {
+  border-radius: 50%;
+  background: var(--glow-blue);
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+
+/* ---------- The map ---------- */
+
+.mesh-map__no-signal {
+  fill: var(--ground-2);
+}
+
+.mesh-map__signal-zone {
+  fill: var(--glow-blue);
+  stroke: var(--blue);
+  stroke-width: 2;
+  stroke-dasharray: 6 8;
+}
+
+.mesh-map__link {
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+  transition: stroke 0.4s, stroke-width 0.4s;
+}
+
+.mesh-map__link.is-route {
+  stroke: var(--amber);
+  stroke-width: 4;
+  stroke-dasharray: 10 8;
+  animation: route-flow 0.8s linear infinite;
+}
+
+@keyframes route-flow {
+  to { stroke-dashoffset: -18; }
+}
+
+.mesh-map__mast {
+  fill: none;
+  stroke: var(--text-soft);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.mesh-map__mast-top {
+  fill: var(--amber);
+}
+
+.mesh-map__wave {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0.5;
+}
+
+.mesh-map__tower.is-delivered .mesh-map__wave {
+  stroke: var(--amber);
+  animation: mast-pulse 1.2s var(--ease-out) infinite;
+}
+
+.mesh-map__tower.is-delivered .mesh-map__wave--outer {
+  animation-delay: 0.3s;
+}
+
+@keyframes mast-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* ---------- Phones ---------- */
+
+.mesh-phone {
+  outline: none;
+}
+
+.mesh-phone[role='button'] {
+  cursor: pointer;
+}
+
+/* Catches taps around a small phone (see TAP_AREA_RADIUS in mesh-map.js); never seen. */
+.mesh-phone__tap-area {
+  fill: transparent;
+  pointer-events: all;
+}
+
+.mesh-phone__body {
+  fill: var(--ground-0);
+  stroke: var(--text-dim);
+  stroke-width: 2;
+  transition: stroke 0.3s, fill 0.3s;
+}
+
+.mesh-phone__screen {
+  fill: var(--ground-3);
+  transition: fill 0.3s;
+}
+
+.mesh-phone.has-signal .mesh-phone__body {
+  stroke: var(--blue);
+}
+
+.mesh-phone.has-signal .mesh-phone__screen {
+  fill: var(--glow-blue);
+}
+
+.mesh-phone__bars rect {
+  fill: var(--blue);
+}
+
+.mesh-phone[role='button']:hover .mesh-phone__body {
+  stroke: var(--amber);
+}
+
+/* A ring for keyboard focus, drawn in the SVG because outlines on SVG groups are unreliable. */
+.mesh-phone__focus {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 3;
+  opacity: 0;
+}
+
+.mesh-phone:focus-visible .mesh-phone__focus {
+  opacity: 1;
+}
+
+.mesh-phone__ring {
+  fill: none;
+  stroke: var(--state-good);
+  stroke-width: 3;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.4);
+  transition: opacity 0.5s var(--ease-out), transform 0.6s var(--ease-spring);
+}
+
+.mesh-phone.is-witness .mesh-phone__ring {
+  opacity: 1;
+  transform: none;
+}
+
+.mesh-phone.is-origin .mesh-phone__body,
+.mesh-phone.is-carrier .mesh-phone__body,
+.mesh-phone.is-uploader .mesh-phone__body {
+  stroke: var(--amber);
+  stroke-width: 3;
+}
+
+.mesh-phone.is-origin .mesh-phone__screen,
+.mesh-phone.is-carrier .mesh-phone__screen {
+  fill: rgba(232, 163, 61, 0.35);
+}
+
+.mesh-phone.is-uploader .mesh-phone__screen {
+  fill: var(--amber);
+}
+
+/* ---------- The sealed vote ---------- */
+
+.mesh-vote {
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 10px rgba(232, 163, 61, 0.9));
+  transition: opacity 0.4s var(--ease-out);
+}
+
+.mesh-vote.is-visible {
+  opacity: 1;
+}
+
+.mesh-vote__front {
+  fill: var(--amber);
+}
+
+.mesh-vote__top {
+  fill: var(--amber-top);
+}
+
+.mesh-vote__side {
+  fill: var(--amber-deep);
+}

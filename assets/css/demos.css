@@ -2,7 +2,38 @@
  * The four live cryptography demos (assets/js/demos/) and the voter-app
  * showcase (the phone and its step list). Shared by the home, technology
  * and apps pages.
+ *
+ * The cards and wells follow the page's theme. The phone's screen
+ * (.app-screen and the .app-* pieces inside it) is a drawn picture of a
+ * light app, so its colours are fixed and the same in both themes.
  */
+
+/*
+ * Colours that differ from the shared tokens only in the light theme (a
+ * .theme-dark section gets the dark ones, as with the shared tokens).
+ * --demo-well is the recessed panel inside a card (running totals, ledger
+ * rows, inputs): one step darker than the card in the dark theme, and one
+ * step down from the white card in the light theme.
+ * --amber-soft-text is amber for words on a card: the pale amber on the
+ * dark ground, the deep amber on white.
+ * --status-good-text and --status-bad-text are the green and red of a
+ * small status line: the shared state colours are tuned for fills and are
+ * too pale as small words on the well.
+ */
+:root,
+.theme-dark {
+  --demo-well: var(--ground-0);
+  --amber-soft-text: var(--amber-top);
+  --status-good-text: var(--state-good);
+  --status-bad-text: var(--state-bad);
+}
+
+:root[data-theme='light'] {
+  --demo-well: var(--ground-2);
+  --amber-soft-text: var(--amber-text);
+  --status-good-text: #07724e;
+  --status-bad-text: #bf1f32;
+}
 
 /*
  * The demo grid. Wide cards take two of three columns:
@@ -68,14 +99,14 @@
   padding: var(--space-4);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
-  background: rgba(7, 12, 24, 0.6);
+  background: rgba(var(--card-edge-rgb), 0.6);
   font-weight: 700;
   text-align: left;
   transition: transform 0.25s var(--ease-out), border-color 0.25s, background-color 0.25s;
 }
 
 .tally-demo__vote:hover {
-  border-color: var(--blue-top);
+  border-color: var(--accent-text);
   background: rgba(47, 91, 255, 0.12);
 }
 
@@ -117,7 +148,7 @@
   margin: auto;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: var(--text-dim);
+  color: var(--fine-print-text);
 }
 
 .tally-demo__ballot {
@@ -126,7 +157,7 @@
   background: var(--ground-3);
   font-family: var(--font-mono);
   font-size: 0.66rem;
-  color: var(--blue-top);
+  color: var(--accent-text);
   animation: ballot-drop 0.6s var(--ease-spring);
 }
 
@@ -139,7 +170,7 @@
   gap: var(--space-2);
   padding: var(--space-4);
   border-radius: var(--radius-md);
-  background: var(--ground-0);
+  background: var(--demo-well);
 }
 
 .tally-demo__label {
@@ -147,7 +178,7 @@
   font-size: var(--fs-mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--text-dim);
+  color: var(--fine-print-text);
 }
 
 .tally-demo__cipher {
@@ -171,7 +202,7 @@
 }
 
 @keyframes cipher-flash {
-  from { color: var(--amber); }
+  from { color: var(--amber-text); }
 }
 
 .tally-demo__actions {
@@ -190,7 +221,7 @@
   font-family: var(--font-display);
   font-size: clamp(1.1rem, 2vw, 1.5rem);
   letter-spacing: -0.02em;
-  color: var(--amber);
+  color: var(--amber-text);
 }
 
 /* ---------- Demo 02: threshold council ---------- */
@@ -234,10 +265,10 @@
 }
 
 .council-demo__guardian[aria-pressed='true'] {
-  border-color: var(--amber);
+  border-color: var(--amber-text);
   background: rgba(232, 163, 61, 0.16);
   box-shadow: 0 0 30px -4px rgba(232, 163, 61, 0.6);
-  color: var(--amber-top);
+  color: var(--amber-soft-text);
 }
 
 .council-demo__core {
@@ -262,7 +293,7 @@
   min-height: 3.2em;
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-sm);
-  background: var(--ground-0);
+  background: var(--demo-well);
   font-family: var(--font-mono);
   font-size: 0.74rem;
   color: var(--text-muted);
@@ -270,7 +301,7 @@
 }
 
 .council-demo.is-open .council-demo__readout {
-  color: var(--amber-top);
+  color: var(--amber-soft-text);
 }
 
 /* ---------- Demo 03: tamper-evident record ---------- */
@@ -294,7 +325,7 @@
   gap: 2px;
   padding: 9px 12px 9px 16px;
   border-radius: var(--radius-sm);
-  background: var(--ground-0);
+  background: var(--demo-well);
   transition: background-color 0.4s, box-shadow 0.4s;
 }
 
@@ -311,7 +342,7 @@
 }
 
 .ledger-demo__entry.is-broken {
-  background: rgba(255, 90, 106, 0.09);
+  background: color-mix(in srgb, var(--state-bad) 9%, transparent);
 }
 
 .ledger-demo__entry.is-broken::before {
@@ -335,17 +366,17 @@
 .ledger-demo__digest {
   font-family: var(--font-mono);
   font-size: 0.64rem;
-  color: var(--text-dim);
+  color: var(--fine-print-text);
 }
 
 .ledger-demo__status {
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  color: var(--state-good);
+  color: var(--status-good-text);
 }
 
 .ledger-demo__status.is-broken {
-  color: var(--state-bad);
+  color: var(--status-bad-text);
 }
 
 /* ---------- Demo 04: avalanche ---------- */
@@ -360,7 +391,7 @@
   padding: 12px 14px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
-  background: var(--ground-0);
+  background: var(--demo-well);
   color: var(--text);
   font-family: var(--font-mono);
   font-size: 0.9rem;
@@ -390,7 +421,7 @@
 .avalanche-demo__digest {
   font-family: var(--font-mono);
   font-size: 0.66rem;
-  color: var(--text-dim);
+  color: var(--fine-print-text);
   overflow-wrap: anywhere;
 }
 
@@ -398,7 +429,7 @@
   min-height: 1.4em;
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  color: var(--amber-top);
+  color: var(--amber-soft-text);
 }
 
 /* ---------- Voter app mock-up screens ---------- */
@@ -445,7 +476,7 @@
 .showcase__steps button span {
   font-size: var(--fs-small);
   font-weight: 600;
-  color: var(--text-dim);
+  color: var(--fine-print-text);
 }
 
 .showcase__steps button[aria-pressed='true'] {
@@ -455,7 +486,7 @@
 }
 
 .showcase__steps button[aria-pressed='true'] span {
-  color: var(--amber);
+  color: var(--amber-text);
 }
 
 
@@ -473,7 +504,7 @@
 .showcase__caption {
   max-width: 34ch;
   font-size: 0.75rem;
-  color: var(--text-dim);
+  color: var(--fine-print-text);
   text-align: center;
 }
 

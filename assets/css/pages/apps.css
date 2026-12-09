@@ -2,6 +2,10 @@
  * The apps page: the hero's live screenshot, the alternating app sections,
  * the drawn registration-desk screen and the screenshot frames. The voter
  * app's phone and step list are styled in demos.css.
+ *
+ * The registration-desk screen (.desk-screen) is a drawn picture of a
+ * light app on a tablet, so its colours are fixed and the same in both
+ * themes, like the phone's screen. Everything around it follows the theme.
  */
 
 /* ---------- Hero: the live portal, leaning back ---------- */
@@ -15,7 +19,7 @@
   transform: rotateY(-16deg) rotateX(8deg) rotateZ(1deg);
   transform-origin: 30% 50%;
   transition: transform 1s var(--ease-out);
-  box-shadow: 40px 60px 120px -40px rgba(47, 91, 255, 0.45);
+  box-shadow: 40px 60px 120px -40px color-mix(in srgb, var(--blue) 45%, transparent);
   border-radius: var(--radius-md);
 }
 
@@ -59,12 +63,12 @@
   height: 8px;
   border-radius: 50%;
   background: var(--state-good);
-  box-shadow: 0 0 0 0 rgba(94, 242, 192, 0.6);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--state-good) 60%, transparent);
   animation: live-pulse 2s var(--ease-out) infinite;
 }
 
 @keyframes live-pulse {
-  to { box-shadow: 0 0 0 12px rgba(94, 242, 192, 0); }
+  to { box-shadow: 0 0 0 12px color-mix(in srgb, var(--state-good) 0%, transparent); }
 }
 
 /* ---------- App sections: text and picture, alternating sides ---------- */
@@ -106,7 +110,7 @@
 .app-section__caption {
   margin-top: var(--space-4);
   font-size: 0.78rem;
-  color: var(--text-dim);
+  color: var(--fine-print-text);
 }
 
 .app-section__note {
@@ -115,7 +119,7 @@
 }
 
 .screen-frame {
-  box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 50px 100px -40px var(--shadow-deep);
 }
 
 /* ---------- The registration desk, drawn ---------- */
@@ -127,7 +131,7 @@
   border-radius: 22px;
   background: #f4f6fb;
   color: #0f1b2d;
-  box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.8), 0 0 0 1px var(--line-strong);
+  box-shadow: 0 50px 100px -40px var(--shadow-deep), 0 0 0 1px var(--line-strong);
   font-size: 0.8rem;
 }
 

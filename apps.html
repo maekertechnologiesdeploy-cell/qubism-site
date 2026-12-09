@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070c18">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -51,6 +51,10 @@
       <a href="/legal">Legal</a>
     </nav>
     <div class="header-actions">
+      <button class="theme-switch" type="button" data-theme-switch aria-label="Switch to the light theme">
+        <svg class="theme-switch__sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+        <svg class="theme-switch__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+      </button>
       <a class="button button--ghost" href="mailto:maekertechnologies@gmail.com?subject=Qubism">Talk to us <span class="button__arrow" aria-hidden="true">&rarr;</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
         <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
@@ -278,7 +282,8 @@
 <!-- partial:footer -->
 <footer class="site-footer">
   <div class="container">
-    <img class="footer-wordmark" src="/assets/brand/qubism-wordmark-dark.svg" alt="Qubism" width="1100" height="313" loading="lazy" data-reveal>
+    <img class="footer-wordmark theme-only-dark" src="/assets/brand/qubism-wordmark-dark.svg" alt="Qubism" width="1100" height="313" loading="lazy" data-reveal>
+    <img class="footer-wordmark theme-only-light" src="/assets/brand/qubism-wordmark-light.svg" alt="Qubism" width="1100" height="313" loading="lazy" data-reveal>
     <div class="footer-grid">
       <p class="footer-about">Qubism is an election system in development at Maeker Technologies in Abuja. Ballots are sealed on the voter's phone, added up while still encrypted, and the count can be checked by anyone.</p>
       <div>

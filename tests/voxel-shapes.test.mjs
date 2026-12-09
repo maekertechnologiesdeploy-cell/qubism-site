@@ -12,6 +12,7 @@ import {
   buildGuardianCouncil,
   buildLedgerChain,
   buildPadlock,
+  buildPhoneMesh,
   buildPhoneWithPasskey,
 } from '../assets/js/voxel/shapes/story-shapes.js';
 import { padWithDust } from '../assets/js/voxel/shape-library.js';
@@ -24,6 +25,7 @@ const DRAWINGS = {
   fingerprint: buildFingerprint,
   passkey: buildPhoneWithPasskey,
   padlock: buildPadlock,
+  mesh: buildPhoneMesh,
   council: buildGuardianCouncil,
   ledger: buildLedgerChain,
   africa: () => buildAfricaMap(africaGrid),

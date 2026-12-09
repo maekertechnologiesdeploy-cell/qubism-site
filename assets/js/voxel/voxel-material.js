@@ -90,3 +90,8 @@ export function createCubeMaterial({ fogColorHex, fogNear, fogFar }) {
     },
   });
 }
+
+/** Points the fog at a new page colour, e.g. when the visitor switches between light and dark. */
+export function setCubeFogColour(material, fogColorHex) {
+  material.uniforms.uFogColor.value = hexToRgb(fogColorHex);
+}

@@ -3,6 +3,23 @@
  * and the live signing-key panel (filled in by assets/js/pages/verify.js).
  */
 
+/*
+ * Colours that differ from the shared tokens only in the light theme:
+ * the glow on the signed root while the path lights up (softer on white),
+ * and the recessed panel the key picture sits on (a step down from the white
+ * card, so the picture's cells have something to stand out from).
+ */
+:root,
+.theme-dark {
+  --merkle-root-glow: rgba(232, 163, 61, 0.9);
+  --key-picture-ground: var(--ground-0);
+}
+
+:root[data-theme='light'] {
+  --merkle-root-glow: rgba(232, 163, 61, 0.55);
+  --key-picture-ground: var(--ground-2);
+}
+
 /* ---------- Hero: a Merkle inclusion proof, drawn ---------- */
 
 .merkle-art {
@@ -32,7 +49,7 @@
 
 /* The proof's siblings: the hashes you are handed. Dashed, like the Q's empty place. */
 .merkle-art__nodes .is-sibling {
-  stroke: var(--amber);
+  stroke: var(--amber-text);
   stroke-dasharray: 5 4;
   fill: rgba(232, 163, 61, 0.08);
 }
@@ -72,7 +89,7 @@
 .merkle-art__lines .is-path {
   stroke-dasharray: 80;
   stroke-dashoffset: 80;
-  stroke: var(--amber);
+  stroke: var(--amber-text);
   animation-name: merkle-draw;
 }
 
@@ -98,7 +115,7 @@
 
 @keyframes merkle-root {
   0%, 10% { fill: var(--blue); filter: none; }
-  25%, 70% { fill: var(--amber); filter: drop-shadow(0 0 14px rgba(232, 163, 61, 0.9)); }
+  25%, 70% { fill: var(--amber); filter: drop-shadow(0 0 14px var(--merkle-root-glow)); }
   100% { fill: var(--blue); filter: none; }
 }
 
@@ -181,7 +198,7 @@
   font-size: var(--fs-mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--amber);
+  color: var(--amber-text);
 }
 
 .key-set__terms dd {
@@ -193,7 +210,7 @@
   font-size: 0.95rem;
   line-height: 1.7;
   word-spacing: 0.2em;
-  color: var(--blue-top);
+  color: var(--accent-text);
 }
 
 /* The digest as a picture: 64 cells, brightness from each hex digit (--level, 0..1). */
@@ -204,12 +221,12 @@
   width: 160px;
   padding: 8px;
   border-radius: var(--radius-sm);
-  background: var(--ground-0);
+  background: var(--key-picture-ground);
 }
 
 .key-picture__cell {
   aspect-ratio: 1;
-  background: var(--blue-top);
+  background: var(--accent-text);
   opacity: calc(0.1 + var(--level, 0) * 0.9);
   animation: key-cell-in 0.6s var(--ease-out) both;
   animation-delay: var(--cell-delay, 0ms);
@@ -227,7 +244,7 @@
 
 .closing__note {
   font-size: var(--fs-small);
-  color: var(--text-dim);
+  color: var(--fine-print-text);
 }
 
 @media (prefers-reduced-motion: reduce) {

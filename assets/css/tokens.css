@@ -6,6 +6,12 @@
  * fronts, amber for the Q's tail cube, ink for the dark ground. Every other
  * colour here is a tint or shade of those three, so nothing on the site is
  * off-brand. Component stylesheets use these names, never raw values.
+ *
+ * Two themes. Dark is the default; boot.js puts data-theme="light" on <html>
+ * before the first paint when the visitor chose light (theme-switch.js
+ * flips it). The theme colours are declared twice below, once per theme.
+ * A section that shows the Earth at night carries class="theme-dark" and
+ * keeps the dark colours in both themes.
  */
 
 @font-face {
@@ -30,8 +36,6 @@
 }
 
 :root {
-  color-scheme: dark;
-
   /* Brand */
   --blue: #2f5bff;
   --blue-top: #8da5ff;
@@ -41,29 +45,8 @@
   --amber-top: #f2cc94;
   --amber-deep: #9a6514;
   --ink: #0f1b2d;
-
-  /* Grounds, darkest first */
-  --ground-0: #04070f;
-  --ground-1: #070c18;
-  --ground-2: #0b1324;
-  --ground-3: #111c33;
-  --ground-4: #18264a;
-
-  /* Text */
-  --text: #e9eef8;
-  --text-soft: #b8c3d9;
-  --text-muted: #8392b0;
-  --text-dim: #56637f;
-
-  /* Lines and glass */
-  --line: rgba(141, 165, 255, 0.12);
-  --line-strong: rgba(141, 165, 255, 0.26);
-  --glass: rgba(15, 27, 45, 0.55);
-  --glass-strong: rgba(11, 19, 36, 0.82);
-
-  /* States used by the live demos */
-  --state-good: #5ef2c0;
-  --state-bad: #ff5a6a;
+  /* Words on an amber fill, the same in both themes. */
+  --on-amber: #04070f;
 
   /* Type */
   --font-display: 'Unbounded', 'Segoe UI', system-ui, sans-serif;
@@ -109,4 +92,110 @@
   --duration-fast: 0.25s;
   --duration-medium: 0.6s;
   --duration-slow: 1.1s;
+}
+
+/*
+ * Theme colours, dark. Ground 0 is the furthest from the text colour
+ * (the deepest dark here, plain white in the light theme).
+ */
+:root,
+.theme-dark {
+  color-scheme: dark;
+
+  --ground-0: #04070f;
+  --ground-1: #070c18;
+  --ground-2: #0b1324;
+  --ground-3: #111c33;
+  --ground-4: #18264a;
+
+  --text: #e9eef8;
+  --text-soft: #b8c3d9;
+  --text-muted: #8392b0;
+  --text-dim: #56637f;
+  /* The quietest words: captions, labels, small notes. */
+  --fine-print-text: var(--text-dim);
+  /* Blue and amber for words: bright on the dark ground. */
+  --accent-text: #8da5ff;
+  --amber-text: #e8a33d;
+
+  --line: rgba(141, 165, 255, 0.12);
+  --line-strong: rgba(141, 165, 255, 0.26);
+  --glass: rgba(15, 27, 45, 0.55);
+  --glass-strong: rgba(11, 19, 36, 0.82);
+
+  /*
+   * Channels for see-through layers, used as rgba(var(--scrim-rgb), 0.8):
+   * scrim for veils and fades over the cubes and pictures, card for the
+   * solid cards text sits on.
+   */
+  --scrim-rgb: 4, 7, 15;
+  --card-rgb: 11, 19, 36;
+  --card-edge-rgb: 7, 12, 24;
+
+  --glow-blue: rgba(47, 91, 255, 0.16);
+  --glow-amber: rgba(232, 163, 61, 0.07);
+  --shadow-color: rgba(0, 0, 0, 0.5);
+  /* Under the phone, laptop and tablet frames. */
+  --shadow-deep: rgba(0, 0, 0, 0.85);
+  --grain-opacity: 0.06;
+
+  --state-good: #5ef2c0;
+  --state-bad: #ff5a6a;
+}
+
+/* Theme colours, light: the same names, for a pale blue-white page. */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --ground-0: #ffffff;
+  --ground-1: #f4f6fb;
+  --ground-2: #eaeef7;
+  --ground-3: #dfe5f2;
+  --ground-4: #cfd8ec;
+
+  --text: #0f1b2d;
+  --text-soft: #33405a;
+  --text-muted: #53607b;
+  --text-dim: #66728c;
+  /* On white, --text-dim falls just under the 4.5:1 small words need. */
+  --fine-print-text: var(--text-muted);
+  /* Deep blue and deep amber: the bright ones are too faint on white. */
+  --accent-text: #1a3bd1;
+  --amber-text: #8a5a10;
+
+  --line: rgba(26, 59, 209, 0.12);
+  --line-strong: rgba(26, 59, 209, 0.24);
+  --glass: rgba(255, 255, 255, 0.6);
+  --glass-strong: rgba(255, 255, 255, 0.88);
+
+  --scrim-rgb: 244, 246, 251;
+  --card-rgb: 255, 255, 255;
+  --card-edge-rgb: 246, 248, 253;
+
+  --glow-blue: rgba(47, 91, 255, 0.12);
+  --glow-amber: rgba(232, 163, 61, 0.12);
+  --shadow-color: rgba(15, 27, 45, 0.14);
+  --shadow-deep: rgba(15, 27, 45, 0.3);
+  --grain-opacity: 0.03;
+
+  --state-good: #0b8f63;
+  --state-bad: #d3263a;
+}
+
+/*
+ * The page's own ground, for fading the edges of a night section into
+ * whatever surrounds it. Declared on the root only, so inside a
+ * .theme-dark section it still names the page's colour, not the night's.
+ */
+:root {
+  --page-ground: #070c18;
+}
+
+:root[data-theme='light'] {
+  --page-ground: #f4f6fb;
+}
+
+/* A night section sets its own words in the dark theme's colour. */
+.theme-dark {
+  color: var(--text);
 }

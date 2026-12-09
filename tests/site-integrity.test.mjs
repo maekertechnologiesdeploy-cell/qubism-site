@@ -207,3 +207,21 @@ test('every url() in the stylesheets points at a file on this site', () => {
     }
   }
 });
+
+// ---------- Theme ----------
+
+/** Reads the string a file assigns to `name`, as written in the source, so neither script has to run under Node. */
+function readAssignedString(relativePath, name) {
+  const source = readSiteFile(relativePath);
+  const match = source.match(new RegExp(`${name}\\s*=\\s*'([^']+)'`));
+  assert.ok(match, `${relativePath} no longer assigns ${name} a quoted string`);
+  return match[1];
+}
+
+test('boot.js reads the theme under the same key the theme switch saves it', () => {
+  // A mismatch would not break anything visibly at first: the switch would
+  // work, but every new page would open dark again.
+  const keyBootReads = readAssignedString('assets/js/boot.js', 'QUBISM_THEME_STORAGE_KEY');
+  const keySwitchSaves = readAssignedString('assets/js/chrome/theme-switch.js', 'THEME_STORAGE_KEY');
+  assert.equal(keyBootReads, keySwitchSaves);
+});

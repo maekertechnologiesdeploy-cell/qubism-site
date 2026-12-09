@@ -1,7 +1,8 @@
 /*
  * The home page, top to bottom. The voxel canvas sits fixed behind all of
  * it (chrome.css); sections leave room on the right for the shape where the
- * stage needs it.
+ * stage needs it. The three newer sections have their own stylesheets:
+ * home-promises.css, home-mesh.css and home-anchors.css.
  */
 
 /* ---------- 1. Hero ---------- */
@@ -22,9 +23,9 @@
   padding-block: var(--space-8) var(--space-6);
 }
 
-/* Sized so its longest word ("mathematics.") stays clear of the Q on the right. */
+/* Narrow enough that the headline wraps clear of the Q on the right. */
 .hero__title {
-  max-width: 11.5ch;
+  max-width: 9.5ch;
   font-size: clamp(2.4rem, 5.6vw, 5.8rem);
   font-weight: 500;
   line-height: 1;
@@ -69,7 +70,7 @@
   letter-spacing: -0.04em;
 }
 
-/* ---------- 3. Journey ---------- */
+/* ---------- 6. Journey (3 to 5 are in their own stylesheets) ---------- */
 
 .journey {
   position: relative;
@@ -107,17 +108,17 @@
   padding: var(--space-7) var(--space-6);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: linear-gradient(160deg, rgba(11, 19, 36, 0.92), rgba(7, 12, 24, 0.84));
+  background: linear-gradient(160deg, rgba(var(--card-rgb), 0.92), rgba(var(--card-edge-rgb), 0.84));
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 30px 80px rgba(4, 7, 15, 0.55);
+  box-shadow: 0 30px 80px var(--shadow-color);
 }
 
 .chapter__step {
   margin-bottom: var(--space-4);
   font-size: var(--fs-small);
   font-weight: 600;
-  color: var(--amber);
+  color: var(--amber-text);
 }
 
 .chapter__title {
@@ -144,7 +145,7 @@
   }
 }
 
-/* ---------- 4. Try it: four links to the demos page ---------- */
+/* ---------- 7. Try it: links to the Try it page ---------- */
 
 .try-band__list {
   display: grid;
@@ -169,7 +170,7 @@
   padding: var(--space-6);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: linear-gradient(180deg, rgba(17, 28, 51, 0.75), rgba(9, 15, 29, 0.85));
+  background: linear-gradient(180deg, rgba(var(--card-rgb), 0.75), rgba(var(--card-edge-rgb), 0.85));
   font-family: var(--font-display);
   font-size: var(--fs-h3);
   font-weight: 500;
@@ -182,17 +183,35 @@
 
 .try-band__link:hover,
 .try-band__link:focus-visible {
-  border-color: var(--blue-top);
+  border-color: var(--accent-text);
   transform: translateY(-3px);
 }
 
 .try-band__link .button__arrow {
   flex-shrink: 0;
-  color: var(--amber);
+  color: var(--amber-text);
 }
 
-/* ---------- 5. The continent (scroll-driven globe) ---------- */
+/* The first link, to the step-by-step maths, spans the row and wears amber. */
+@media (min-width: 760px) {
+  .try-band__list li:first-child {
+    grid-column: 1 / -1;
+  }
+}
 
+.try-band__link--lead {
+  border-color: rgba(232, 163, 61, 0.45);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(232, 163, 61, 0.16), transparent 55%),
+    linear-gradient(180deg, rgba(var(--card-rgb), 0.85), rgba(var(--card-edge-rgb), 0.9));
+}
+
+/* ---------- 8. The continent (scroll-driven globe) ---------- */
+
+/*
+ * Always night (class theme-dark), with a clean edge in the light theme: a
+ * fade into the page would wash out the captions, which sit low on the screen.
+ */
 .continent {
   position: relative;
   height: 320vh;
@@ -254,7 +273,7 @@ html:not(.js) .continent__globe {
   background: url('/assets/media/globe/f066.webp') center / contain no-repeat;
 }
 
-/* ---------- 6. Nigeria ---------- */
+/* ---------- 9. Nigeria ---------- */
 
 .nigeria {
   min-height: 110vh;
@@ -267,7 +286,7 @@ html:not(.js) .continent__globe {
   padding: var(--space-7) var(--space-6);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: linear-gradient(160deg, rgba(11, 19, 36, 0.92), rgba(7, 12, 24, 0.84));
+  background: linear-gradient(160deg, rgba(var(--card-rgb), 0.92), rgba(var(--card-edge-rgb), 0.84));
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -285,7 +304,7 @@ html:not(.js) .continent__globe {
   white-space: nowrap;
   font-weight: 500;
   letter-spacing: -0.04em;
-  color: var(--amber);
+  color: var(--amber-text);
 }
 
 .nigeria__facts dd {
@@ -310,15 +329,9 @@ html:not(.js) .continent__globe {
   }
 }
 
-/* ---------- 7. Showcase: its styles are in demos.css (the apps page shows it too). ---------- */
+/* ---------- 10. Showcase: its styles are in demos.css (the apps page shows it too). ---------- */
 
-/* ---------- 8. Figures ---------- */
-
-.figures {
-  padding-block: var(--space-8);
-}
-
-/* ---------- 9. Night band ---------- */
+/* ---------- 11. Night band (always night: class theme-dark) ---------- */
 
 .night-band {
   position: relative;
@@ -345,8 +358,8 @@ html:not(.js) .continent__globe {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(180deg, var(--ground-1) 0%, transparent 25%, transparent 70%, var(--ground-1) 100%),
-    linear-gradient(90deg, rgba(4, 7, 15, 0.85), transparent 70%);
+    linear-gradient(180deg, var(--page-ground) 0%, transparent 25%, transparent 70%, var(--page-ground) 100%),
+    linear-gradient(90deg, rgba(var(--scrim-rgb), 0.85), transparent 70%);
 }
 
 .night-band__title {
@@ -357,7 +370,7 @@ html:not(.js) .continent__globe {
   letter-spacing: -0.06em;
 }
 
-/* ---------- 10. Status ---------- */
+/* ---------- 12. Status ---------- */
 
 .status {
   min-height: 100vh;
@@ -385,7 +398,7 @@ html:not(.js) .continent__globe {
   padding: var(--space-5);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  background: rgba(7, 12, 24, 0.72);
+  background: rgba(var(--card-edge-rgb), 0.72);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
@@ -396,7 +409,7 @@ html:not(.js) .continent__globe {
   font-size: var(--fs-small);
   font-weight: 700;
   letter-spacing: 0;
-  color: var(--amber);
+  color: var(--amber-text);
 }
 
 .status__columns ul {
@@ -422,7 +435,7 @@ html:not(.js) .continent__globe {
   background: var(--blue-top);
 }
 
-/* ---------- 11. Final call ---------- */
+/* ---------- 13. Final call ---------- */
 
 .final-call {
   text-align: center;

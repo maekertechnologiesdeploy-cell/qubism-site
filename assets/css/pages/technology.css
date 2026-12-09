@@ -3,6 +3,28 @@
  * in inner.css; the live demos have their own page (try.html).
  */
 
+/*
+ * The layer cards' own colours: a gradient from top-left to bottom-right,
+ * and the darker well that holds each layer's key terms. Dark: two navy
+ * grounds. Light: white fading to the page's blue-white, with the well one
+ * step down so it stands out from the white card, and a soft shadow so the
+ * white card lifts off the pale page (dark cards need none).
+ */
+:root,
+.theme-dark {
+  --layer-top: rgba(17, 28, 51, 0.85);
+  --layer-bottom: rgba(7, 12, 24, 0.85);
+  --layer-well: var(--ground-0);
+  --layer-shadow: 0 0 0 0 transparent;
+}
+
+:root[data-theme='light'] {
+  --layer-top: rgba(255, 255, 255, 0.95);
+  --layer-bottom: rgba(244, 246, 251, 0.95);
+  --layer-well: var(--ground-2);
+  --layer-shadow: 0 18px 40px -28px var(--shadow-color);
+}
+
 /* ---------- The six layers ---------- */
 
 .layer-list {
@@ -21,7 +43,8 @@
   padding: var(--space-6);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: linear-gradient(160deg, rgba(17, 28, 51, 0.85), rgba(7, 12, 24, 0.85));
+  background: linear-gradient(160deg, var(--layer-top), var(--layer-bottom));
+  box-shadow: var(--layer-shadow);
   overflow: hidden;
   scroll-margin-top: calc(var(--header-height) + var(--space-5));
   transition: border-color 0.4s, transform 0.6s var(--ease-out);
@@ -70,7 +93,7 @@
   line-height: 1;
   letter-spacing: -0.05em;
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--blue-top);
+  -webkit-text-stroke: 1.5px var(--accent-text);
 }
 
 .layer:hover .layer__number,
@@ -95,7 +118,7 @@
   margin: 0;
   padding: var(--space-4) var(--space-5);
   border-radius: var(--radius-md);
-  background: var(--ground-0);
+  background: var(--layer-well);
 }
 
 .layer__terms dt {
@@ -104,7 +127,7 @@
   font-size: var(--fs-mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--amber);
+  color: var(--amber-text);
 }
 
 .layer__terms dd {

@@ -5,19 +5,45 @@
  * (h1, h2, p, ul, footer) inside .document rather than adding classes.
  */
 
+/*
+ * The soft glows behind the reading column and the 404 page. Strong on the
+ * dark ground, turned down on white so they do not look like a stain.
+ * --document-backing is a see-through panel behind the reading column: the
+ * page's grid lines would cross long text on a light ground, so the light
+ * theme veils them there (the dark theme's grid is faint enough without).
+ */
+:root,
+.theme-dark {
+  --document-glow-blue: rgba(47, 91, 255, 0.18);
+  --document-glow-amber: rgba(232, 163, 61, 0.06);
+  --missing-glow-blue: rgba(47, 91, 255, 0.16);
+  --document-backing: transparent;
+}
+
+:root[data-theme='light'] {
+  --document-glow-blue: rgba(47, 91, 255, 0.11);
+  --document-glow-amber: rgba(232, 163, 61, 0.07);
+  --missing-glow-blue: rgba(47, 91, 255, 0.11);
+  --document-backing: rgba(var(--card-rgb), 0.8);
+}
+
 /* ---------- The reading column ---------- */
 
 .document-shell {
   position: relative;
   padding: calc(var(--header-height) + var(--space-8)) var(--space-5) var(--space-9);
   background:
-    radial-gradient(ellipse 50% 40% at 85% 0%, rgba(47, 91, 255, 0.18), transparent 70%),
-    radial-gradient(ellipse 30% 30% at 0% 30%, rgba(232, 163, 61, 0.06), transparent 70%);
+    radial-gradient(ellipse 50% 40% at 85% 0%, var(--document-glow-blue), transparent 70%),
+    radial-gradient(ellipse 30% 30% at 0% 30%, var(--document-glow-amber), transparent 70%);
 }
 
 .document {
   max-width: 46rem;
   margin: 0 auto;
+  border-radius: var(--radius-md);
+  background: var(--document-backing);
+  /* A spread shadow widens the panel without moving the text. */
+  box-shadow: 0 0 0 var(--space-4) var(--document-backing);
   color: var(--text-soft);
 }
 
@@ -48,7 +74,7 @@
 }
 
 .document li::marker {
-  color: var(--amber);
+  color: var(--amber-text);
 }
 
 .document strong {
@@ -56,7 +82,7 @@
 }
 
 .document a {
-  color: var(--blue-top);
+  color: var(--accent-text);
   text-underline-offset: 3px;
 }
 
@@ -69,7 +95,7 @@
   font-size: var(--fs-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--amber);
+  color: var(--amber-text);
 }
 
 /* The privacy and deletion pages end with their own short footer line. */
@@ -111,7 +137,7 @@
 }
 
 .document .document__link:hover {
-  border-color: var(--blue-top);
+  border-color: var(--accent-text);
   transform: translateY(-3px);
 }
 
@@ -120,7 +146,7 @@
   font-size: var(--fs-mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--amber);
+  color: var(--amber-text);
 }
 
 .document__link b {
@@ -142,7 +168,7 @@
   display: grid;
   align-items: center;
   padding: calc(var(--header-height) + var(--space-7)) 0 var(--space-8);
-  background: radial-gradient(ellipse 50% 50% at 50% 40%, rgba(47, 91, 255, 0.16), transparent 70%);
+  background: radial-gradient(ellipse 50% 50% at 50% 40%, var(--missing-glow-blue), transparent 70%);
 }
 
 .missing__inner {
@@ -175,7 +201,7 @@
 .missing__cube .is-empty {
   background: transparent;
   box-shadow: none;
-  border: 2px dashed var(--amber);
+  border: 2px dashed var(--amber-text);
   animation: missing-blink 1.6s steps(2, jump-none) infinite;
 }
 

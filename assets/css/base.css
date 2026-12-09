@@ -48,7 +48,7 @@ button {
 
 ::selection {
   background: var(--amber);
-  color: var(--ground-0);
+  color: var(--on-amber);
 }
 
 :focus-visible {
@@ -84,7 +84,7 @@ p {
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--blue-top);
+  color: var(--accent-text);
 }
 
 .eyebrow::before {
@@ -136,7 +136,7 @@ p {
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-sm);
   background: var(--amber);
-  color: var(--ground-0);
+  color: var(--on-amber);
   font-weight: 700;
   transform: translateY(-200%);
   transition: transform var(--duration-fast) var(--ease-out);
