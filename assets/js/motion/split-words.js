@@ -2,8 +2,8 @@
  * Splits a heading's text into words, each in a masked span, so the words
  * can rise into place one after another (see .split-word in motion.css).
  *
- * Child elements (an <em>, a <span class="accent">) are kept: only their
- * text nodes are split, so their styling survives. Screen readers still get
+ * Child elements (an <em>, a link) are kept: only their text nodes are
+ * split, so their styling survives. Screen readers still get
  * the whole sentence, from an aria-label set before splitting.
  */
 

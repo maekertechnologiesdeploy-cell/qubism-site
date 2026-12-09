@@ -6,7 +6,7 @@
 
 import { startHeader } from './chrome/header.js';
 import { startMobileMenu } from './chrome/mobile-menu.js';
-import { startCardSpotlights, startCursor, startMagneticElements } from './chrome/pointer-effects.js';
+import { startCardSpotlights } from './chrome/pointer-effects.js';
 import { prefersReducedMotion } from './motion/reduced-motion.js';
 import { startReveals } from './motion/reveal.js';
 
@@ -19,9 +19,7 @@ function startSite() {
   startReveals();
 
   if (!prefersReducedMotion()) {
-    startCursor(document.querySelector('.cursor'));
     startCardSpotlights();
-    startMagneticElements();
   }
 }
 

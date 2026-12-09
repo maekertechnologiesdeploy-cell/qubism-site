@@ -1,6 +1,6 @@
 /*
- * The technology page: the six layers, the live demos' backdrop, the
- * glossary and the "not done yet" list. The hero is in inner.css.
+ * The technology page: the six layers. The hero and the closing call are
+ * in inner.css; the live demos have their own page (try.html).
  */
 
 /* ---------- The six layers ---------- */
@@ -99,7 +99,8 @@
 }
 
 .layer__terms dt {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-weight: 700;
   font-size: var(--fs-mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -110,95 +111,4 @@
   margin: 2px 0 0;
   font-size: var(--fs-small);
   color: var(--text-muted);
-}
-
-/* ---------- Live demos ---------- */
-
-.mathematics {
-  background: linear-gradient(180deg, transparent, rgba(4, 7, 15, 0.8) 12%, rgba(4, 7, 15, 0.8) 88%, transparent);
-  scroll-margin-top: var(--header-height);
-}
-
-/* ---------- Glossary ---------- */
-
-.glossary__grid {
-  display: grid;
-  gap: var(--space-4);
-  margin: 0;
-}
-
-@media (min-width: 760px) {
-  .glossary__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1100px) {
-  .glossary__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.glossary__item {
-  padding: var(--space-5);
-  border-left: 2px solid var(--blue);
-  background: linear-gradient(90deg, rgba(47, 91, 255, 0.1), transparent 80%);
-  transition: border-color 0.3s, background-color 0.3s;
-}
-
-.glossary__item:hover {
-  border-left-color: var(--amber);
-}
-
-.glossary__item dt {
-  margin-bottom: var(--space-2);
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  letter-spacing: -0.01em;
-}
-
-.glossary__item dd {
-  margin: 0;
-  color: var(--text-soft);
-}
-
-/* ---------- Not done yet ---------- */
-
-.still-to-come__inner {
-  display: grid;
-  gap: var(--space-7);
-  align-items: center;
-}
-
-@media (min-width: 980px) {
-  .still-to-come__inner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-}
-
-.still-to-come__list {
-  display: grid;
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.still-to-come__list li {
-  display: flex;
-  gap: var(--space-4);
-  align-items: center;
-  padding: var(--space-4) var(--space-5);
-  border: 1px dashed var(--line-strong);
-  border-radius: var(--radius-md);
-  color: var(--text-soft);
-}
-
-/* The dashed square: the empty place in the Q, a cube still to come. */
-.still-to-come__list li::before {
-  content: '';
-  flex-shrink: 0;
-  width: 14px;
-  height: 14px;
-  border: 1.5px dashed var(--amber);
 }

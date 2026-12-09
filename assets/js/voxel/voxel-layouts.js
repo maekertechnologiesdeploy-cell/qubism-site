@@ -10,7 +10,7 @@
  */
 
 const WIDE_LAYOUTS = {
-  hero: { offsetX: 0.2, offsetY: 0, scale: 1, turnY: -0.35 },
+  hero: { offsetX: 0.25, offsetY: 0, scale: 0.92, turnY: -0.35 },
   right: { offsetX: 0.22, offsetY: 0, scale: 0.95, turnY: -0.45 },
   aside: { offsetX: 0.3, offsetY: 0, scale: 0.72, turnY: -0.4 },
   left: { offsetX: -0.22, offsetY: 0, scale: 0.95, turnY: 0.45 },

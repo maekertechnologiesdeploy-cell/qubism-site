@@ -184,6 +184,14 @@ for (const fileName of PAGES) {
       assert.ok(!text.includes(claim), `uses "${claim}"`);
     }
   });
+
+  // The owner asked for plain headings: one face, one colour, no words picked
+  // out in another font or colour.
+  test(`${fileName}: headings are plain text, with no words styled apart`, () => {
+    for (const [, level, headingContent] of html.matchAll(/<h([1-3])\b[^>]*>([\s\S]*?)<\/h\1>/g)) {
+      assert.doesNotMatch(headingContent, /<(span|em|i|strong|b)\b/, `an <h${level}> with styled words: ${headingContent}`);
+    }
+  });
 }
 
 // ---------- Stylesheets ----------

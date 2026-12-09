@@ -44,12 +44,13 @@
     </a>
     <nav class="site-nav" aria-label="Main">
       <a href="/technology">Technology</a>
+      <a href="/try">Try it</a>
       <a href="/apps">Apps</a>
       <a href="/verify" aria-current="page">Verify</a>
       <a href="/legal">Legal</a>
     </nav>
     <div class="header-actions">
-      <a class="button button--ghost" href="mailto:maekertechnologies@gmail.com?subject=Qubism" data-magnetic>Talk to us <span class="button__arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="button button--ghost" href="mailto:maekertechnologies@gmail.com?subject=Qubism">Talk to us <span class="button__arrow" aria-hidden="true">&rarr;</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
         <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
         Menu
@@ -62,6 +63,7 @@
     <ol>
       <li><a href="/">Home</a></li>
       <li><a href="/technology">Technology</a></li>
+      <li><a href="/try">Try it</a></li>
       <li><a href="/apps">Apps</a></li>
       <li><a href="/verify" aria-current="page">Verify</a></li>
       <li><a href="/legal">Legal</a></li>
@@ -69,7 +71,6 @@
   </nav>
   <p class="mobile-menu__note">Qubism is in development at Maeker Technologies, Abuja. <a href="mailto:maekertechnologies@gmail.com?subject=Qubism">maekertechnologies@gmail.com</a></p>
 </div>
-<div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
 <div class="grain" aria-hidden="true"></div>
 <!-- /partial:header -->
 <main id="main">
@@ -78,12 +79,12 @@
     <div class="container page-hero__inner">
       <div class="page-hero__text">
         <p class="eyebrow" data-reveal>Verify</p>
-        <h1 id="page-title" class="page-hero__title" data-split>Don't trust. <span class="accent accent--amber">Check.</span></h1>
-        <p class="lead" data-reveal data-delay="0.1">Qubism is built so that anyone can check an election's result for themselves: no account, nothing to install, and no need to take our word for anything.</p>
+        <h1 id="page-title" class="page-hero__title" data-split>Don't trust. Check.</h1>
+        <p class="lead" data-reveal data-delay="0.1">Anyone can check a result for themselves. No account, nothing to install.</p>
         <ul class="jump-links" data-reveal data-delay="0.2" aria-label="On this page">
-          <li><a href="#check-ballot"><span>01</span> Your ballot</a></li>
-          <li><a href="#check-count"><span>02</span> The count</a></li>
-          <li><a href="#check-keys"><span>03</span> The keys</a></li>
+          <li><a href="#check-ballot">Your ballot</a></li>
+          <li><a href="#check-count">The count</a></li>
+          <li><a href="#check-keys">The keys</a></li>
         </ul>
       </div>
       <figure class="merkle-art" aria-hidden="true">
@@ -110,7 +111,7 @@
           <text x="125" y="302" text-anchor="middle" class="merkle-art__label">your receipt</text>
           <text x="232" y="34" class="merkle-art__label">signed root</text>
         </svg>
-        <figcaption class="merkle-art__caption">Your ballot, a few hashes, and the signed root: that is the whole proof that it is in.</figcaption>
+        <figcaption class="merkle-art__caption">Your receipt, a few hashes and the signed root.</figcaption>
       </figure>
     </div>
   </section>
@@ -119,23 +120,23 @@
     <div class="container">
       <div class="section-head">
         <p class="eyebrow" data-reveal>Three checks</p>
-        <h2 id="checks-title" class="section-title" data-split>Anyone can run them. <span class="accent">Anyone should.</span></h2>
+        <h2 id="checks-title" class="section-title" data-split>Anyone can run them.</h2>
       </div>
       <ol class="check-list">
         <li class="check card" id="check-ballot" data-reveal>
-          <span class="card__index">01 &middot; Your ballot is in</span>
+          <span class="card__index">Your ballot is in</span>
           <h3>Find your receipt on the bulletin.</h3>
-          <p>When you seal a ballot, the app gives you a receipt code. Every accepted ballot is listed on a signed public bulletin, built as a Merkle tree. Looking up your code proves your ballot is in the same tree everyone else sees, with a handful of hashes and nothing about how you voted.</p>
+          <p>The app gives you a receipt code. Look it up on the signed public bulletin to see your ballot is there. It never shows how you voted.</p>
         </li>
         <li class="check card" id="check-count" data-reveal data-delay="0.08">
-          <span class="card__index">02 &middot; The count adds up</span>
+          <span class="card__index">The count adds up</span>
           <h3>Re-run the count in your browser.</h3>
-          <p>On the public portal, "Check the count" runs eight checks on your own device, in WebAssembly. Among them: the bulletin's signatures, the guardians' proofs that they opened the total honestly, and the re-addition of every encrypted ballot to the same total.</p>
+          <p>"Check the count" on the public portal runs eight checks on your own device, including the signatures, the guardians' proofs and a full re-count.</p>
         </li>
         <li class="check card" id="check-keys" data-reveal data-delay="0.16">
-          <span class="card__index">03 &middot; The keys are the real ones</span>
+          <span class="card__index">The keys are real</span>
           <h3>Compare the server's keys.</h3>
-          <p>A check is only as good as the keys it checks against. So the fingerprint of the server's signing keys is published here, on this website, apart from the server: a server cannot both hand out fake keys and vouch for them. "Check the count" compares against it.</p>
+          <p>The fingerprint of the server's signing keys is published here, apart from the server, so a server cannot hand out fake keys and vouch for them too.</p>
         </li>
       </ol>
     </div>
@@ -145,8 +146,8 @@
     <div class="container key-panel__inner">
       <div class="key-panel__text">
         <p class="eyebrow" data-reveal>Published here</p>
-        <h2 id="keys-title" class="section-title" data-split>The signing-key <span class="accent accent--amber">fingerprint.</span></h2>
-        <p class="lead" data-reveal>Read live from this site's own copy. The fingerprint is a SHA-256 digest of the keys the server publishes; the pattern beside it is the same digest drawn as a picture, so a change is easy to spot.</p>
+        <h2 id="keys-title" class="section-title" data-split>The signing-key fingerprint.</h2>
+        <p class="lead" data-reveal>Read live from this site. The pattern is the same fingerprint drawn as a picture, so a change is easy to spot.</p>
         <p data-reveal><a class="button button--ghost" href="/.well-known/qubism-signing-keys.json">Open the file itself <span class="button__arrow" aria-hidden="true">&rarr;</span></a></p>
       </div>
       <div class="key-panel__card card card--lit" data-signing-keys data-reveal data-delay="0.1">
@@ -158,9 +159,9 @@
 
   <section class="closing" aria-labelledby="closing-title">
     <div class="container closing__inner">
-      <h2 id="closing-title" class="closing__title" data-split>See it working <span class="accent">on the live portal.</span></h2>
+      <h2 id="closing-title" class="closing__title" data-split>See it working on the live portal.</h2>
       <div class="button-row" data-reveal>
-        <a class="button" href="https://portal.qubism.maekertechnologies.com/" rel="noopener" data-magnetic>Open the portal <span class="button__arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="button" href="https://portal.qubism.maekertechnologies.com/" rel="noopener">Open the portal <span class="button__arrow" aria-hidden="true">&rarr;</span></a>
         <a class="button button--ghost" href="/technology">The technology</a>
       </div>
       <p class="closing__note" data-reveal>The portal shows the demonstration system. It is not an official election system.</p>
@@ -179,6 +180,7 @@
         <ul>
           <li><a href="/">Home</a></li>
           <li><a href="/technology">Technology</a></li>
+          <li><a href="/try">Try it</a></li>
           <li><a href="/apps">Apps</a></li>
           <li><a href="/verify">Verify the count</a></li>
         </ul>

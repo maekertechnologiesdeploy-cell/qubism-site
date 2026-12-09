@@ -10,7 +10,6 @@
   position: relative;
   min-height: 100svh;
   display: grid;
-  grid-template-rows: 1fr auto;
   padding-top: var(--header-height);
 }
 
@@ -23,74 +22,16 @@
   padding-block: var(--space-8) var(--space-6);
 }
 
+/* Sized so its longest word ("mathematics.") stays clear of the Q on the right. */
 .hero__title {
   max-width: 11.5ch;
-  font-size: var(--fs-hero);
+  font-size: clamp(2.4rem, 5.6vw, 5.8rem);
   font-weight: 500;
-  line-height: 0.98;
+  line-height: 1;
 }
 
 .hero__lead {
   max-width: 38ch;
-}
-
-.hero__footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: var(--space-5);
-  padding-bottom: var(--space-6);
-}
-
-.hero__cipher {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  max-width: min(60ch, 70vw);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  color: var(--text-dim);
-  overflow-wrap: anywhere;
-}
-
-.hero__cipher-label {
-  color: var(--amber);
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-}
-
-.hero__scroll {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.hero__scroll i {
-  position: relative;
-  width: 1px;
-  height: 56px;
-  background: var(--line-strong);
-  overflow: hidden;
-}
-
-.hero__scroll i::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--amber);
-  animation: scroll-drip 2.2s var(--ease-in-out) infinite;
-}
-
-@keyframes scroll-drip {
-  0% { transform: translateY(-100%); }
-  60%, 100% { transform: translateY(100%); }
 }
 
 @media (max-width: 760px) {
@@ -102,27 +43,13 @@
     justify-content: flex-end;
     padding-top: 30svh;
   }
-
-  .hero__cipher {
-    display: none;
-  }
-}
-
-/* ---------- Marquee band ---------- */
-
-.marquee-band {
-  padding: var(--space-5) 0;
-  border-block: 1px solid var(--line);
-  background: rgba(7, 12, 24, 0.6);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
 }
 
 /* ---------- 2. Manifesto ---------- */
 
 .manifesto {
   position: relative;
-  height: 190vh;
+  height: 160vh;
 }
 
 .manifesto__sticky {
@@ -134,16 +61,12 @@
 }
 
 .manifesto__text {
-  max-width: 22ch;
+  max-width: 20ch;
   font-family: var(--font-display);
   font-size: clamp(1.9rem, 4.6vw, 4.6rem);
   font-weight: 400;
   line-height: 1.12;
   letter-spacing: -0.04em;
-}
-
-.manifesto__text strong {
-  font-weight: 500;
 }
 
 /* ---------- 3. Journey ---------- */
@@ -178,22 +101,22 @@
   display: grid;
 }
 
+/* A solid enough card that the cubes behind never cross the words. */
 .chapter__text {
-  max-width: 560px;
+  max-width: 540px;
   padding: var(--space-7) var(--space-6);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: linear-gradient(160deg, rgba(11, 19, 36, 0.78), rgba(7, 12, 24, 0.55));
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: linear-gradient(160deg, rgba(11, 19, 36, 0.92), rgba(7, 12, 24, 0.84));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 30px 80px rgba(4, 7, 15, 0.55);
 }
 
-.chapter__number {
+.chapter__step {
   margin-bottom: var(--space-4);
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-size: var(--fs-small);
+  font-weight: 600;
   color: var(--amber);
 }
 
@@ -204,6 +127,8 @@
 
 .chapter__body {
   margin-bottom: var(--space-5);
+  font-size: var(--fs-lead);
+  line-height: 1.5;
   color: var(--text-soft);
 }
 
@@ -219,10 +144,51 @@
   }
 }
 
-/* ---------- 4. The mathematics ---------- */
+/* ---------- 4. Try it: four links to the demos page ---------- */
 
-.mathematics {
-  background: linear-gradient(180deg, transparent, rgba(4, 7, 15, 0.7) 15%, rgba(4, 7, 15, 0.7) 85%, transparent);
+.try-band__list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 760px) {
+  .try-band__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.try-band__link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-5);
+  height: 100%;
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, rgba(17, 28, 51, 0.75), rgba(9, 15, 29, 0.85));
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color var(--duration-fast), background-color var(--duration-fast), transform var(--duration-fast);
+}
+
+.try-band__link:hover,
+.try-band__link:focus-visible {
+  border-color: var(--blue-top);
+  transform: translateY(-3px);
+}
+
+.try-band__link .button__arrow {
+  flex-shrink: 0;
+  color: var(--amber);
 }
 
 /* ---------- 5. The continent (scroll-driven globe) ---------- */
@@ -272,10 +238,6 @@
   transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out), filter 0.8s var(--ease-out);
 }
 
-.continent__caption .eyebrow {
-  margin: 0;
-}
-
 /* With scripts, captions take turns as the globe turns (globe-scrub.js). */
 .js .continent__caption:not(.is-active) {
   opacity: 0;
@@ -292,16 +254,6 @@ html:not(.js) .continent__globe {
   background: url('/assets/media/globe/f066.webp') center / contain no-repeat;
 }
 
-.continent__credit {
-  position: absolute;
-  right: var(--gutter);
-  bottom: var(--space-5);
-  max-width: 34ch;
-  font-size: 0.72rem;
-  color: var(--text-dim);
-  text-align: right;
-}
-
 /* ---------- 6. Nigeria ---------- */
 
 .nigeria {
@@ -315,7 +267,7 @@ html:not(.js) .continent__globe {
   padding: var(--space-7) var(--space-6);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: linear-gradient(160deg, rgba(11, 19, 36, 0.82), rgba(7, 12, 24, 0.6));
+  background: linear-gradient(160deg, rgba(11, 19, 36, 0.92), rgba(7, 12, 24, 0.84));
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -405,14 +357,6 @@ html:not(.js) .continent__globe {
   letter-spacing: -0.06em;
 }
 
-.night-band__credit {
-  position: absolute;
-  right: var(--gutter);
-  bottom: var(--space-5);
-  font-size: 0.72rem;
-  color: var(--text-dim);
-}
-
 /* ---------- 10. Status ---------- */
 
 .status {
@@ -448,11 +392,10 @@ html:not(.js) .continent__globe {
 
 .status__columns h3 {
   margin-bottom: var(--space-4);
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono);
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  letter-spacing: 0;
   color: var(--amber);
 }
 

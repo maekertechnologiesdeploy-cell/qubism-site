@@ -1,0 +1,13 @@
+/*
+ * The try-it page: a short hero, then the four live demos, whose own styles
+ * are in demos.css.
+ */
+
+.page-hero--short {
+  min-height: auto;
+  padding-bottom: var(--space-5);
+}
+
+.demos-section {
+  padding-top: var(--space-5);
+}

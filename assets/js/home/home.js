@@ -3,17 +3,15 @@
  *   1. start the voxel stage behind the page (or show the still Q if WebGL is unavailable),
  *   2. lift the first-visit curtain, then assemble the Q out of scattered cubes,
  *   3. hand the stage to the scroll (stage-director), and
- *   4. start the page's other pieces: the globe, the demos, the phone, the counters.
+ *   4. start the page's other pieces: the globe, the phone, the counters.
  * The shared chrome (header, menu, reveals) is started by site.js.
  */
 
 import { startCounters } from '../components/counters.js';
 import { startWalkthrough } from '../components/walkthrough.js';
-import { startDemos } from '../demos/start-demos.js';
 import { prefersReducedMotion } from '../motion/reduced-motion.js';
 import { startWordLight } from '../motion/word-light.js';
 import { VoxelStage } from '../voxel/voxel-stage.js';
-import { startCipherTicker } from './cipher-ticker.js';
 import { startGlobeScrub } from './globe-scrub.js';
 import { runLoader } from './loader.js';
 import { directStage } from './stage-director.js';
@@ -52,9 +50,7 @@ function startHomePage() {
 
   assembleHero(stage, isReducedMotion);
   startWordLight(document.querySelector('[data-word-light]'));
-  startCipherTicker(document.querySelector('[data-cipher-ticker]'), { isReducedMotion });
   startGlobeScrub();
-  startDemos();
   startWalkthrough({ isReducedMotion });
   startCounters({ isReducedMotion });
 }

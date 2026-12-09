@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- partial:head-common -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070c18">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/unbounded-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/chrome.css">
+<link rel="stylesheet" href="/assets/css/components.css">
+<link rel="stylesheet" href="/assets/css/motion.css">
+<script src="/assets/js/boot.js"></script>
+<script type="module" src="/assets/js/site.js"></script>
+<!-- /partial:head-common -->
+<title>Try it · Qubism</title>
+<meta name="description" content="Four live demos of the cryptography behind Qubism: an encrypted tally, a three-of-five threshold key, a tamper-evident chain and SHA-256 hashing, running in your browser.">
+<link rel="canonical" href="https://qubism.maekertechnologies.com/try">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Qubism">
+<meta property="og:title" content="Try the maths behind Qubism">
+<meta property="og:description" content="Real cryptography, running in your browser.">
+<meta property="og:url" content="https://qubism.maekertechnologies.com/try">
+<meta property="og:image" content="https://qubism.maekertechnologies.com/assets/media/og/qubism-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/css/pages/inner.css">
+<link rel="stylesheet" href="/assets/css/demos.css">
+<link rel="stylesheet" href="/assets/css/pages/try.css">
+<script type="module" src="/assets/js/pages/try.js"></script>
+</head>
+<body class="page-try">
+<!-- partial:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand-link" href="/" aria-label="Qubism, home">
+      <img src="/assets/brand/qubism-q-dark.svg" alt="" width="34" height="34">
+      <span>Qubism</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/technology">Technology</a>
+      <a href="/try" aria-current="page">Try it</a>
+      <a href="/apps">Apps</a>
+      <a href="/verify">Verify</a>
+      <a href="/legal">Legal</a>
+    </nav>
+    <div class="header-actions">
+      <a class="button button--ghost" href="mailto:maekertechnologies@gmail.com?subject=Qubism">Talk to us <span class="button__arrow" aria-hidden="true">&rarr;</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
+        Menu
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu">
+  <nav aria-label="Main, small screens">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li><a href="/technology">Technology</a></li>
+      <li><a href="/try" aria-current="page">Try it</a></li>
+      <li><a href="/apps">Apps</a></li>
+      <li><a href="/verify">Verify</a></li>
+      <li><a href="/legal">Legal</a></li>
+    </ol>
+  </nav>
+  <p class="mobile-menu__note">Qubism is in development at Maeker Technologies, Abuja. <a href="mailto:maekertechnologies@gmail.com?subject=Qubism">maekertechnologies@gmail.com</a></p>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<!-- /partial:header -->
+<main id="main">
+  <section class="page-hero page-hero--short" aria-labelledby="page-title">
+    <div class="container page-hero__text">
+      <p class="eyebrow" data-reveal>Try it yourself</p>
+      <h1 id="page-title" class="page-hero__title" data-split>The maths, live.</h1>
+      <p class="lead" data-reveal data-delay="0.1">Real cryptography, running in your browser. Nothing is sent anywhere.</p>
+    </div>
+  </section>
+
+  <section class="section demos-section" aria-label="Live demos">
+    <div class="container">
+<!-- partial:demos -->
+      <div class="bento">
+        <article class="card card--lit bento__wide demo" aria-labelledby="tally-demo-title">
+          <span class="card__index">Encrypted tally</span>
+          <h3 id="tally-demo-title">Count votes without opening them.</h3>
+          <p>Cast a few votes. Each one is encrypted the moment you press. The totals are added up while still sealed, then opened.</p>
+          <div class="tally-demo" data-tally-demo>
+            <div class="tally-demo__candidates">
+              <button class="tally-demo__vote" type="button" data-candidate="0"><span class="tally-demo__swatch tally-demo__swatch--blue" aria-hidden="true"></span>Vote for A. Okafor</button>
+              <button class="tally-demo__vote" type="button" data-candidate="1"><span class="tally-demo__swatch tally-demo__swatch--amber" aria-hidden="true"></span>Vote for B. Musa</button>
+            </div>
+            <ol class="tally-demo__ballots" data-tally-ballots aria-label="Sealed ballots"></ol>
+            <div class="tally-demo__running">
+              <p class="tally-demo__label">Running encrypted totals</p>
+              <p class="tally-demo__cipher" data-tally-cipher="0"><b>A. Okafor</b> <span>no ballots yet</span></p>
+              <p class="tally-demo__cipher" data-tally-cipher="1"><b>B. Musa</b> <span>no ballots yet</span></p>
+            </div>
+            <div class="tally-demo__actions">
+              <button class="button" type="button" data-tally-open disabled>Open the totals</button>
+              <button class="button button--ghost" type="button" data-tally-reset>Start again</button>
+            </div>
+            <p class="tally-demo__result" data-tally-result aria-live="polite"></p>
+          </div>
+          <p class="demo__note">Exponential ElGamal, with one key held by your browser. In Qubism the key is shared between five guardians.</p>
+        </article>
+
+        <article class="card demo" aria-labelledby="council-demo-title">
+          <span class="card__index">Threshold key</span>
+          <h3 id="council-demo-title">Five guardians. Any three.</h3>
+          <p>A secret is split between five guardians. Pick any three to open it. Two learn nothing.</p>
+          <div class="council-demo" data-council-demo>
+            <div class="council-demo__guardians" data-council-guardians role="group" aria-label="Guardians"></div>
+            <p class="council-demo__readout" data-council-readout aria-live="polite">Choose guardians</p>
+          </div>
+        </article>
+
+        <article class="card demo" aria-labelledby="ledger-demo-title">
+          <span class="card__index">Tamper evidence</span>
+          <h3 id="ledger-demo-title">Change one record. Watch it break.</h3>
+          <p>Each entry carries the fingerprint of the one before. Edit any entry to see where the chain breaks.</p>
+          <div class="ledger-demo" data-ledger-demo>
+            <ol class="ledger-demo__entries" data-ledger-entries></ol>
+            <p class="ledger-demo__status" data-ledger-status aria-live="polite">Building the record&hellip;</p>
+          </div>
+        </article>
+
+        <article class="card bento__wide demo" aria-labelledby="avalanche-demo-title">
+          <span class="card__index">Hashing</span>
+          <h3 id="avalanche-demo-title">One letter changes everything.</h3>
+          <p>Change one letter and about half of the SHA-256 fingerprint flips.</p>
+          <div class="avalanche-demo" data-avalanche-demo>
+            <label class="visually-hidden" for="avalanche-input">Text to hash</label>
+            <input id="avalanche-input" class="avalanche-demo__input" type="text" value="Ballot sealed" maxlength="64" spellcheck="false" autocomplete="off" data-avalanche-input>
+            <div class="avalanche-demo__bits" data-avalanche-bits aria-hidden="true"></div>
+            <p class="avalanche-demo__digest" data-avalanche-digest></p>
+            <p class="avalanche-demo__changed" data-avalanche-changed aria-live="polite"></p>
+          </div>
+        </article>
+      </div>
+<!-- /partial:demos -->
+    </div>
+  </section>
+
+  <section class="closing" aria-labelledby="closing-title">
+    <div class="container closing__inner">
+      <h2 id="closing-title" class="closing__title" data-split>How Qubism uses it.</h2>
+      <div class="button-row" data-reveal>
+        <a class="button" href="/technology">The technology <span class="button__arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="button button--ghost" href="/verify">Verify a count</a>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- partial:footer -->
+<footer class="site-footer">
+  <div class="container">
+    <img class="footer-wordmark" src="/assets/brand/qubism-wordmark-dark.svg" alt="Qubism" width="1100" height="313" loading="lazy" data-reveal>
+    <div class="footer-grid">
+      <p class="footer-about">Qubism is an election system in development at Maeker Technologies in Abuja. Ballots are sealed on the voter's phone, added up while still encrypted, and the count can be checked by anyone.</p>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/technology">Technology</a></li>
+          <li><a href="/try">Try it</a></li>
+          <li><a href="/apps">Apps</a></li>
+          <li><a href="/verify">Verify the count</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="/privacy">Privacy policy</a></li>
+          <li><a href="/delete-account">Delete your account</a></li>
+          <li><a href="/legal">Legal, notices and credits</a></li>
+          <li><a href="/.well-known/qubism-signing-keys.json">Signing-key fingerprint</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Maeker Technologies</h2>
+        <ul>
+          <li><a href="https://www.maekertechnologies.com">maekertechnologies.com</a></li>
+          <li><a href="https://www.maekertechnologies.com/work">Our work</a></li>
+          <li><a href="https://www.maekertechnologies.com/contact">Contact</a></li>
+          <li><a href="mailto:maekertechnologies@gmail.com?subject=Qubism">maekertechnologies@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>&copy; 2026 Maeker Technologies. Qubism and the Q mark are brands of Maeker Technologies.</span>
+      <span>In development: a demonstration build, not an official election system.</span>
+    </div>
+  </div>
+</footer>
+<!-- /partial:footer -->
+</body>
+</html>

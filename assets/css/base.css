@@ -74,32 +74,15 @@ p {
   text-wrap: pretty;
 }
 
-/* A word set in the serif italic inside a display heading. */
-.accent {
-  font-family: var(--font-accent);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
-
-.accent--amber {
-  color: var(--amber);
-}
-
-.accent--blue {
-  color: var(--blue-top);
-}
-
-/* The small uppercase label that opens a section: "[ 03 ] Seal". */
+/* The small uppercase label that opens a section, after a little amber cube. */
 .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: var(--space-3);
   margin: 0 0 var(--space-5);
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono);
-  font-weight: 500;
-  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--blue-top);
 }

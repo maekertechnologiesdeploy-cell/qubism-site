@@ -53,12 +53,6 @@
   transform: none;
 }
 
-/* Text that resolves out of random characters (scramble-text.js). */
-.scramble-char {
-  color: var(--blue-top);
-  opacity: 0.7;
-}
-
 /* A paragraph whose words light up as it scrolls past (word-light.js). */
 .word-light__word {
   color: var(--text-dim);
@@ -67,10 +61,6 @@
 
 .word-light__word.is-lit {
   color: var(--text);
-}
-
-.word-light__word.is-lit.is-key {
-  color: var(--amber);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -84,8 +74,7 @@
     color: var(--text);
   }
 
-  .grain,
-  .marquee__track {
+  .grain {
     animation: none;
   }
 }

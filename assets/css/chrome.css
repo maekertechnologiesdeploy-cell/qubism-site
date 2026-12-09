@@ -1,7 +1,7 @@
 /*
  * The frame around every page: header and menu, footer, the film grain
- * over everything, the cursor, the first-visit loader and the fixed voxel
- * canvas behind the home page.
+ * over everything, the first-visit loader, and the fixed voxel canvas
+ * behind the home page with the veil that keeps text readable over it.
  */
 
 /* ---------- Ground, grain and grid ---------- */
@@ -61,6 +61,38 @@ body::before {
 .voxel-canvas.is-dimmed {
   opacity: 0.28;
   filter: blur(1.5px);
+}
+
+/*
+ * The veil sits between the cubes and the words. Where the text is (the left
+ * on a wide screen, the lower half on a phone) it darkens the cubes and, on a
+ * wide screen, softens them out of focus; where the shape is, it fades away
+ * so the shape stays sharp. It leaves with the cubes when a section hides them.
+ */
+.stage-veil {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(4, 7, 15, 0.86) 0%, rgba(4, 7, 15, 0.7) 42%, rgba(4, 7, 15, 0) 72%);
+  transition: opacity 0.9s var(--ease-out), visibility 0s linear 0s;
+}
+
+@media (min-width: 761px) {
+  .stage-veil {
+    background: linear-gradient(90deg, rgba(4, 7, 15, 0.84) 0%, rgba(4, 7, 15, 0.7) 30%, rgba(4, 7, 15, 0) 100%);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    mask-image: linear-gradient(90deg, #000 0%, #000 34%, transparent 60%);
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 34%, transparent 60%);
+  }
+}
+
+.voxel-canvas.is-hidden ~ .stage-veil,
+.no-webgl .stage-veil {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.9s var(--ease-out), visibility 0s linear 0.9s;
 }
 
 .voxel-fallback {
@@ -200,10 +232,8 @@ body::before {
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-pill);
   background: rgba(11, 19, 36, 0.6);
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: var(--fs-small);
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -277,9 +307,10 @@ body::before {
 
 .mobile-menu a::before {
   content: '0' counter(menu);
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono);
-  letter-spacing: 0.14em;
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--amber);
 }
 
@@ -291,6 +322,7 @@ body::before {
 .menu-is-open .mobile-menu li:nth-child(3) a { transition-delay: 0.12s; }
 .menu-is-open .mobile-menu li:nth-child(4) a { transition-delay: 0.18s; }
 .menu-is-open .mobile-menu li:nth-child(5) a { transition-delay: 0.24s; }
+.menu-is-open .mobile-menu li:nth-child(6) a { transition-delay: 0.3s; }
 
 .mobile-menu__note {
   margin-top: var(--space-6);
@@ -332,10 +364,10 @@ body::before {
 
 .footer-grid h2 {
   margin-bottom: var(--space-4);
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono);
-  font-weight: 500;
-  letter-spacing: 0.18em;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-dim);
 }
@@ -380,47 +412,6 @@ body::before {
   border-top: 1px solid var(--line);
   color: var(--text-dim);
   font-size: var(--fs-small);
-}
-
-/* ---------- Cursor (fine pointers only) ---------- */
-
-.cursor {
-  display: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .has-custom-cursor .cursor {
-    display: block;
-    position: fixed;
-    left: 0;
-    top: 0;
-    z-index: 95;
-    pointer-events: none;
-    mix-blend-mode: difference;
-  }
-
-  .cursor__dot {
-    position: absolute;
-    width: 8px;
-    height: 8px;
-    margin: -4px 0 0 -4px;
-    background: #fff;
-  }
-
-  .cursor__ring {
-    position: absolute;
-    width: 38px;
-    height: 38px;
-    margin: -19px 0 0 -19px;
-    border: 1px solid rgba(255, 255, 255, 0.7);
-    transform: rotate(45deg) scale(var(--cursor-ring-scale, 1));
-    transition: transform 0.35s var(--ease-out), border-color 0.3s;
-  }
-
-  .cursor.is-over-action .cursor__ring {
-    --cursor-ring-scale: 1.7;
-    border-color: #fff;
-  }
 }
 
 /* ---------- First-visit loader ---------- */
@@ -484,12 +475,4 @@ body::before {
 @keyframes loader-cube {
   0%, 100% { opacity: 0.15; transform: translateY(0); }
   40% { opacity: 1; transform: translateY(-4px); }
-}
-
-.loader__label {
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--text-muted);
 }

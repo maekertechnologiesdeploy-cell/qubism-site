@@ -443,9 +443,8 @@
 }
 
 .showcase__steps button span {
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono);
-  letter-spacing: 0.14em;
+  font-size: var(--fs-small);
+  font-weight: 600;
   color: var(--text-dim);
 }
 

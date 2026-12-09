@@ -14,7 +14,7 @@ address until Qubism has its own domain. The Maeker Technologies website is a se
 - `privacy.html` and `delete-account.html`: the voter app's privacy policy and account-deletion page. Google Play
   links to both (`/privacy`, `/delete-account`). Their text is hand-edited: edit the words between `<main>` and
   `</main>` directly.
-- The Qubism website (below): `index.html`, `technology.html`, `apps.html`, `verify.html`, `legal.html`, `404.html`.
+- The Qubism website (below): `index.html`, `technology.html`, `try.html`, `apps.html`, `verify.html`, `legal.html`, `404.html`.
 - `vercel.json`: serves the two `.well-known` files as `application/json` with a short cache (the signing keys readable
   from any origin), and adds safety headers to everything, including a strict Content-Security-Policy.
 
@@ -68,9 +68,9 @@ Plain HTML, CSS and JavaScript with no build step: the `.html` files at the root
 | `partials/` | Pieces shared by several pages: the head, header and footer, the demo cards, the voter-app phone |
 | `tools/sync-partials.mjs` | Copies `partials/` into every page between `<!-- partial:NAME -->` markers. Run it after editing a partial |
 | `assets/css/` | `tokens.css` (colours, type, spacing) up to `components.css`; one stylesheet per page in `pages/` |
-| `assets/js/site.js` | Starts what every page shares: header, menu, cursor, reveal animations |
+| `assets/js/site.js` | Starts what every page shares: header, menu, the light on cards, reveal animations |
 | `assets/js/home/`, `assets/js/voxel/` | The home page and its three.js cube stage (`assets/vendor/three`, MIT) |
-| `assets/js/crypto/`, `assets/js/demos/` | The live demos: real ElGamal, Shamir sharing and SHA-256, run in the visitor's browser |
+| `assets/js/crypto/`, `assets/js/demos/` | The live demos on `/try`: real ElGamal, Shamir sharing and SHA-256, run in the visitor's browser |
 | `assets/media/` | NASA's Earth at night (public domain), screenshots of the live portal and console, the share image |
 | `tests/` | Unit tests for the demos and shapes, and `site-integrity.test.mjs` (below) |
 | `tools/serve-local.mjs` | A local stand-in for Vercel: clean URLs, the `vercel.json` headers, the 404 page |

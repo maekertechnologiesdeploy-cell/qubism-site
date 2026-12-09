@@ -1,5 +1,5 @@
 /*
- * Reusable pieces: buttons, chips, cards, the marquee, counters and the
+ * Reusable pieces: buttons, chips, cards, counters and the
  * device frames the mock-up screens sit in.
  */
 
@@ -96,9 +96,8 @@
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-pill);
   background: rgba(15, 27, 45, 0.6);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
+  font-size: 0.82rem;
+  font-weight: 500;
   color: var(--text-soft);
   white-space: nowrap;
 }
@@ -119,10 +118,8 @@
   border-radius: var(--radius-pill);
   background: rgba(232, 163, 61, 0.08);
   color: var(--amber-top);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
 .status-pill__dot {
@@ -185,10 +182,9 @@
 
 .card__index {
   display: block;
-  margin-bottom: var(--space-5);
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono);
-  letter-spacing: 0.18em;
+  margin-bottom: var(--space-4);
+  font-size: var(--fs-small);
+  font-weight: 600;
   color: var(--amber);
 }
 
@@ -218,47 +214,6 @@
 
 @keyframes border-turn {
   to { --border-angle: 360deg; }
-}
-
-/* ---------- Marquee ---------- */
-
-.marquee {
-  display: flex;
-  overflow: hidden;
-  user-select: none;
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-}
-
-.marquee__track {
-  display: flex;
-  flex-shrink: 0;
-  gap: var(--space-7);
-  padding-right: var(--space-7);
-  animation: marquee-slide 38s linear infinite;
-}
-
-.marquee__track > * {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-4);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-
-.marquee__track > *::after {
-  content: '';
-  width: 7px;
-  height: 7px;
-  background: var(--blue);
-  box-shadow: 2px -2px 0 var(--blue-top);
-}
-
-@keyframes marquee-slide {
-  to { transform: translateX(-100%); }
 }
 
 /* ---------- Big numbers ---------- */

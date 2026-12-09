@@ -1,8 +1,8 @@
 /**
  * A paragraph whose words light up one by one as it scrolls up the screen,
- * as if being read aloud. Words wrapped in <strong> in the HTML light in
- * amber. Marked with [data-word-light]; the paragraph's parent should be
- * tall (the home page gives it 160vh) so there is scroll to read it with.
+ * as if being read aloud. Marked with [data-word-light]; the paragraph's
+ * parent should be tall (the home page gives it 160vh) so there is scroll to
+ * read it with.
  */
 
 import { prefersReducedMotion } from './reduced-motion.js';
@@ -38,7 +38,7 @@ export function startWordLight(paragraph) {
   lightWordsForScroll();
 }
 
-/** Wraps every word in a span; words inside <strong> are marked as key words. */
+/** Wraps every word of the paragraph in its own span, keeping the spaces between them. */
 function wrapWords(paragraph) {
   const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
   const textNodes = [];
@@ -48,7 +48,6 @@ function wrapWords(paragraph) {
 
   const words = [];
   for (const textNode of textNodes) {
-    const isKeyWord = Boolean(textNode.parentElement.closest('strong'));
     const fragment = document.createDocumentFragment();
 
     for (const piece of textNode.textContent.split(/(\s+)/)) {
@@ -57,7 +56,7 @@ function wrapWords(paragraph) {
         continue;
       }
       const span = document.createElement('span');
-      span.className = isKeyWord ? 'word-light__word is-key' : 'word-light__word';
+      span.className = 'word-light__word';
       span.textContent = piece;
       fragment.append(span);
       words.push(span);

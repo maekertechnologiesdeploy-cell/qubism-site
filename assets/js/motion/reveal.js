@@ -2,16 +2,14 @@
  * Plays entrances as elements come into view:
  *   [data-reveal]    rises or scales in (motion.css)
  *   [data-split]     a heading whose words rise in one by one
- *   [data-scramble]  a label that "decrypts" itself
  * Each element is marked data-in once, and is never hidden again.
  * With reduced motion, everything is shown at once.
  */
 
 import { prefersReducedMotion } from './reduced-motion.js';
-import { scrambleIn } from './scramble-text.js';
 import { splitWords } from './split-words.js';
 
-const REVEAL_SELECTOR = '[data-reveal], [data-split], [data-scramble]';
+const REVEAL_SELECTOR = '[data-reveal], [data-split]';
 
 export function startReveals(root = document) {
   const elements = [...root.querySelectorAll(REVEAL_SELECTOR)];
@@ -33,7 +31,7 @@ export function startReveals(root = document) {
     (entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
-          playEntrance(entry.target);
+          entry.target.setAttribute('data-in', '');
           observer.unobserve(entry.target);
         }
       }
@@ -41,13 +39,6 @@ export function startReveals(root = document) {
     { rootMargin: '0px 0px -12% 0px', threshold: 0.05 },
   );
   elements.forEach((element) => observer.observe(element));
-}
-
-function playEntrance(element) {
-  element.setAttribute('data-in', '');
-  if (element.hasAttribute('data-scramble')) {
-    scrambleIn(element);
-  }
 }
 
 /** data-delay="0.2" becomes the --reveal-delay the stylesheet reads. */
