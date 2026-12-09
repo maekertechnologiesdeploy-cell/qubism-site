@@ -1,0 +1,51 @@
+/*
+ * The "hashing" scene on /try (assets/js/scenes/library/hashing-scene.js): styles only
+ * this scene needs. Shared parts are styled in pages/try-scenes.css.
+ * Flat colours and plain strokes only: nothing glows.
+ */
+
+/* The text box, like the demo's field; it gets a blue edge once the finger has tapped it. */
+.hashing-input__box {
+  fill: var(--scene-screen);
+  stroke: var(--scene-muted);
+  stroke-width: 2;
+}
+
+.hashing-input__box.is-focused {
+  stroke: var(--accent-text);
+}
+
+/* The typed text is in the demo's fixed-width face, in the ordinary ink colour. */
+.sp-label.hashing-input__text {
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+/* The one letter that changes. */
+.hashing-letter--changed {
+  fill: var(--amber-text);
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+/*
+ * The squares of the fingerprint grid. Their colour is a tone class (tone-0 blue for a 1,
+ * tone-7 pale for a 0, tone-1 amber for a changed bit); the pale one is lightened here
+ * so a 0 reads as empty, not as a grey square.
+ */
+.hashing-cell.tone-7 {
+  fill: color-mix(in srgb, var(--scene-muted) 55%, var(--scene-card));
+}
+
+/* Arrows in the one-way picture. */
+.hashing-arrow {
+  fill: none;
+  stroke: var(--state-good);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hashing-arrow--blocked {
+  stroke: var(--state-bad);
+}

@@ -1,0 +1,75 @@
+/*
+ * The "one-vote" scene on /try (assets/js/scenes/library/one-vote-scene.js): styles only
+ * this scene needs. Shared parts are styled in pages/try-scenes.css.
+ */
+
+/* The mixer: a machine of the system, so blue-edged. */
+.one-vote-mixer__hopper,
+.one-vote-mixer__chute {
+  fill: color-mix(in srgb, var(--blue) 20%, var(--scene-device));
+  stroke: var(--blue);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.one-vote-mixer__body {
+  fill: var(--scene-device);
+  stroke: var(--blue);
+  stroke-width: 3;
+}
+
+.one-vote-mixer__window {
+  fill: var(--scene-screen);
+  stroke: var(--scene-ink);
+  stroke-width: 2.5;
+}
+
+.one-vote-rotor__blades {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.one-vote-rotor__hub {
+  fill: var(--scene-ink);
+}
+
+/* Tag cards, on the board and on their way there. */
+.one-vote-tag__back {
+  fill: var(--scene-card);
+  stroke: var(--blue);
+  stroke-width: 2.5;
+  transition: fill 0.3s, stroke 0.3s;
+}
+
+/* "Seen before": both copies of the same tag turn red. */
+.one-vote-tag.is-duplicate .one-vote-tag__back {
+  fill: color-mix(in srgb, var(--state-bad) 16%, var(--scene-card));
+  stroke: var(--state-bad);
+}
+
+.one-vote-tag.is-duplicate .sp-label {
+  fill: var(--state-bad);
+}
+
+/* The empty place on the board, where a new tag will be added. */
+.one-vote-place {
+  fill: none;
+  stroke: var(--scene-muted);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 6;
+}
+
+/* The scanning light that looks down the list of used tags. */
+.one-vote-scan {
+  fill: color-mix(in srgb, var(--state-good) 22%, transparent);
+  stroke: var(--state-good);
+  stroke-width: 2.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .one-vote-tag__back {
+    transition: none;
+  }
+}

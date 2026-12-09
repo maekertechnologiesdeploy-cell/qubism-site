@@ -65,14 +65,14 @@ Plain HTML, CSS and JavaScript with no build step: the `.html` files at the root
 
 | Path | What it is |
 | --- | --- |
-| `partials/` | Pieces shared by several pages: the head, header and footer, the demo cards, the voter-app phone |
+| `partials/` | Pieces shared by several pages: the head, header and footer, the voter-app phone and steps |
 | `tools/sync-partials.mjs` | Copies `partials/` into every page between `<!-- partial:NAME -->` markers. Run it after editing a partial |
 | `assets/css/` | `tokens.css` (colours, type, spacing, and both themes) up to `components.css`; one stylesheet per page, or per home-page section, in `pages/` |
 | `assets/js/boot.js`, `assets/js/chrome/theme-switch.js` | The light and dark themes. `boot.js` puts back the visitor's choice before the page paints; the switch in the header changes and saves it |
 | `assets/js/site.js` | Starts what every page shares: header, menu, theme switch, the light on cards, reveal animations |
 | `assets/js/home/`, `assets/js/voxel/` | The home page and its three.js cube stage (`assets/vendor/three`, MIT). `mesh-network.js` is the map and route behind "Watch a vote find its way" (tested by `tests/mesh-network.test.mjs`), `mesh-map.js` draws it and `mesh-demo.js` plays it; `anchor-cube.js` turns the Privacy, Security, Transparency cube |
-| `assets/js/crypto/`, `assets/js/demos/` | The live demos on `/try`: real ElGamal, Shamir sharing and SHA-256, run in the visitor's browser |
-| `assets/js/funnels/`, `assets/css/pages/maths-funnels.css` | The "How the maths works" funnels on `/try`: one use case at a time, an amber cube falling through its stages. Every worked-example number in `try.html` is recomputed by `tests/maths-funnels.test.mjs` |
+| `assets/js/crypto/`, `assets/js/demos/` | The four live demos on `/try` (behind "Try it yourself"): real ElGamal, Shamir sharing and SHA-256, run in the visitor's browser |
+| `assets/js/scenes/`, `assets/css/pages/try-scenes.css`, `assets/css/scenes/` | The "How it works" videos on `/try`: eleven short scenes, drawn in SVG by script, each a few beats with a caption of a few words and real words in the picture, replaying by themselves. `scene-player.js` plays a scene (Stop / Play again), `scene-motion.js` holds the moves (glide, pop, draw, zoom, scramble text), `parts/` draws the phone, server, padlock, windows and the rest, and `library/` holds one file per scene. The first seven have "See the maths" under them, and every worked-example number there is recomputed by `tests/try-scenes.test.mjs`; the last four replay a live demo and switch to it with "Try it yourself" (`scene-trial.js`) |
 | `assets/media/` | NASA's Earth at night (public domain), screenshots of the live portal and console, the share image |
 | `tests/` | Unit tests for the demos and shapes, and `site-integrity.test.mjs` (below) |
 | `tools/serve-local.mjs` | A local stand-in for Vercel: clean URLs, the `vercel.json` headers, the 404 page |
@@ -93,10 +93,12 @@ use the same saved-theme key.
 
 ### Themes
 
-Every colour that changes with the theme is a token: the dark set on `:root, .theme-dark` in `tokens.css`, the light
-set on `:root[data-theme='light']`. A section with the class `theme-dark` (the globe, the night video) stays dark in
-both themes. A page stylesheet that needs its own theme colour declares it the same way, at the top of the file. Check
-a change in both themes: the switch is the sun and moon button in the header.
+Light is the default and is designed first. Every colour that changes with the theme is a token: the dark set on
+`:root, .theme-dark` in `tokens.css`, the light set on `:root:not([data-theme='dark'])`, which wins unless the visitor
+chose dark (`boot.js` then puts `data-theme="dark"` on `<html>` before the page paints). A section with the class
+`theme-dark` (the globe, the night video) stays dark in both themes. A page stylesheet that needs its own theme colour
+declares it the same way, at the top of the file. Check a change in light first, then dark: the switch is the moon and
+sun button in the header. The owner asked for no glow: no coloured blurred shadows, halos or glowing backgrounds.
 
 The site sets no cookies and loads nothing from third parties; `legal.html` says so publicly, and the tests hold it to
 that. Credits for the footage, map data, typefaces and three.js are on `legal.html`.

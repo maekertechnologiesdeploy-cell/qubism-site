@@ -1,12 +1,15 @@
-// Checks for the maths funnels on /try (assets/js/funnels/ and the section in try.html).
+// Checks for the animated scenes on /try (assets/js/scenes/ and the "How it
+// works" section in try.html).
 //
-//   - Every worked-example number printed on the page is recomputed here with
-//     the site's own crypto modules, so a number cannot drift from the maths.
-//     Examples are found by data-check="..." on their paragraph, and each
-//     printed number sits in a <span data-n="...">.
-//   - The funnel markup keeps its promises: plain headings, ordered stages,
-//     short labels, links that land on a real demo.
-//   - The pure pieces of the switching and timing logic.
+//   - Every worked-example number printed in a "See the maths" box is
+//     recomputed here with the site's own crypto modules, so a number cannot
+//     drift from the maths. Examples are found by data-check="..." on their
+//     paragraph, and each printed number sits in a <span data-n="...">.
+//   - The panels keep their promises: plain headings, ordered steps, short
+//     labels, links that land on a real demo, one panel per scene.
+//   - Every scene is finished: a description, four to seven beats, and
+//     captions of a few words (a placeholder scene fails here).
+//   - The pure pieces: camera framing, curves, fingerprint pictures, keys.
 //
 // Run: node --test "tests/**/*.test.mjs"
 
@@ -18,8 +21,11 @@ import { fileURLToPath } from 'node:url';
 import { mod, modInversePrime, modPow } from '../assets/js/crypto/big-integer-math.js';
 import { buildChain, sha256Hex } from '../assets/js/crypto/hash-chain.js';
 import { combineShares } from '../assets/js/crypto/threshold-sharing.js';
-import { DEFAULT_TIMING, planDrop } from '../assets/js/funnels/drop-plan.js';
-import { indexAfterKey } from '../assets/js/funnels/funnel-keys.js';
+import { FINGERPRINT_SIDE, fingerprintText, fingerprintTones, randomTone, randomTones, TONE_COUNT } from '../assets/js/scenes/fingerprint-tiles.js';
+import { CIPHER_ALPHABET, randomCipherText, scrambleFrame } from '../assets/js/scenes/scramble-text.js';
+import { SCENES } from '../assets/js/scenes/library/scene-library.js';
+import { indexAfterKey } from '../assets/js/scenes/picker-keys.js';
+import { cameraPoseFor, FULL_VIEW, posesAlongCurve, regionAround, WORLD } from '../assets/js/scenes/scene-geometry.js';
 
 const tryHtml = readFileSync(fileURLToPath(new URL('../try.html', import.meta.url)), 'utf8');
 
@@ -309,7 +315,12 @@ test('guardians: two printed points fit exactly one curve for every possible sec
 
 // ---------- The markup ----------
 
-const FUNNEL_PANELS = [...tryHtml.matchAll(/<article\b[^>]*\sdata-funnel\b[^>]*>([\s\S]*?)<\/article>/g)];
+const SCENE_PANELS = [...tryHtml.matchAll(/<article\b([^>]*\sdata-scene="([^"]+)"[^>]*)>([\s\S]*?)<\/article>/g)].map(
+  (match) => ({ opening: match[1], sceneId: match[2], body: match[3], hasTrial: match[3].includes('data-scene-trial') }),
+);
+/** The panels that explain one idea in words under "See the maths"; the others open a live demo. */
+const EXPLAINED_PANELS = SCENE_PANELS.filter((panel) => !panel.hasTrial);
+const DEMO_PANELS = SCENE_PANELS.filter((panel) => panel.hasTrial);
 
 test('every example on the page is checked by a test above', () => {
   const expected = [
@@ -320,39 +331,80 @@ test('every example on the page is checked by a test above', () => {
   assert.deepEqual([...EXAMPLES_ON_PAGE.keys()].sort(), expected.sort());
 });
 
-test('the page has seven funnels, each with four or five stages in an ordered list', () => {
-  assert.equal(FUNNEL_PANELS.length, 7);
-  for (const [, panel] of FUNNEL_PANELS) {
-    assert.match(panel, /<ol class="funnel__stages"/);
-    const stageCount = (panel.match(/<li class="funnel__stage"/g) ?? []).length;
-    assert.ok(stageCount >= 4 && stageCount <= 5, `${stageCount} stages`);
+test('the page has one panel per scene, in the same order as the scene list', () => {
+  assert.deepEqual(
+    SCENE_PANELS.map((panel) => panel.sceneId),
+    SCENES.map((scene) => scene.id),
+  );
+});
+
+test('each panel has a plain h3 that names it, a button label, a stage, a caption and controls', () => {
+  for (const { opening, sceneId, body } of SCENE_PANELS) {
+    assert.match(opening, /data-scene-label="[^"]+"/, sceneId);
+    const heading = body.match(/<h3 id="([^"]+)" class="scene__title">[^<]+<\/h3>/);
+    assert.ok(heading, `${sceneId}: no plain h3 title`);
+    assert.match(opening, new RegExp(`aria-labelledby="${heading[1]}"`), `${sceneId}: the panel is not named by its h3`);
+    assert.match(body, /<div class="scene__stage" data-scene-stage><\/div>/, sceneId);
+    assert.match(body, /<p class="scene__caption" data-scene-caption aria-live="polite">[^<]+<\/p>/, sceneId);
+    assert.match(body, /<div class="scene__controls" data-scene-controls><\/div>/, sceneId);
   }
 });
 
-test('every stage has a short plain label and a formula', () => {
-  for (const [, panel] of FUNNEL_PANELS) {
-    for (const [, stage] of panel.matchAll(/<li class="funnel__stage">([\s\S]*?)<\/li>/g)) {
-      const label = stage.match(/<p class="funnel__label">([^<]*)<\/p>/);
-      assert.ok(label, `a stage has no label: ${stage.slice(0, 80)}`);
+test('the page has eleven panels: seven explained in words, four that open a live demo', () => {
+  assert.equal(EXPLAINED_PANELS.length, 7);
+  assert.equal(DEMO_PANELS.length, 4);
+  for (const { sceneId, body } of DEMO_PANELS) {
+    assert.match(body, /<div class="scene__trial demo" data-scene-trial>\s*<p class="scene__trial-hint">[^<]+<\/p>/, sceneId);
+    assert.match(body, /data-(tally|council|ledger|avalanche)-demo/, `${sceneId}: no live demo inside`);
+  }
+});
+
+test('each "See the maths" box has four or five steps, each with a short label and a formula', () => {
+  for (const { sceneId, body } of EXPLAINED_PANELS) {
+    assert.match(body, /<details class="scene__maths">\s*<summary>See the maths<\/summary>\s*<ol class="maths-steps"/, sceneId);
+    const steps = [...body.matchAll(/<li class="maths-steps__step">([\s\S]*?)<\/li>/g)].map((match) => match[1]);
+    assert.ok(steps.length >= 4 && steps.length <= 5, `${sceneId}: ${steps.length} steps`);
+    for (const step of steps) {
+      const label = step.match(/<p class="maths-steps__label">([^<]*)<\/p>/);
+      assert.ok(label, `${sceneId}: a step has no label: ${step.slice(0, 80)}`);
       assert.ok(label[1].trim().split(/\s+/).length <= 8, `label too long: ${label[1]}`);
-      assert.match(stage, /<p class="funnel__formula"/, `no formula under: ${label[1]}`);
+      assert.match(step, /<p class="maths-steps__formula"/, `no formula under: ${label[1]}`);
     }
   }
 });
 
-test('each funnel has a plain h3 and a button label, and its demo link lands on a demo heading', () => {
+test('every "Try it live" link lands on a demo heading', () => {
   const headingIds = new Set([...tryHtml.matchAll(/<h3 id="([^"]+)"/g)].map((match) => match[1]));
-
-  for (const [opening, panel] of FUNNEL_PANELS) {
-    assert.match(opening, /data-funnel-label="[^"]+"/);
-    assert.match(panel, /<h3 id="funnel-[a-z]+-title">[^<]+<\/h3>/);
-    for (const [, target] of panel.matchAll(/class="funnel__link" href="#([^"]+)"/g)) {
+  for (const { body } of SCENE_PANELS) {
+    for (const [, target] of body.matchAll(/class="scene__link" href="#([^"]+)"/g)) {
       assert.ok(headingIds.has(target), `the link to #${target} lands nowhere`);
     }
   }
 });
 
-// ---------- Switching and timing ----------
+// ---------- The scenes ----------
+
+test('every scene is finished: a description and four to seven beats with short captions', () => {
+  for (const scene of SCENES) {
+    assert.ok(scene.description.length >= 80, `${scene.id}: the description is too short to describe the animation`);
+    assert.doesNotMatch(scene.description, /still being made/i, `${scene.id} is still a placeholder`);
+    assert.equal(typeof scene.build, 'function', scene.id);
+    assert.ok(scene.beats.length >= 4 && scene.beats.length <= 7, `${scene.id}: ${scene.beats.length} beats`);
+    for (const beat of scene.beats) {
+      const wordCount = beat.caption.trim().split(/\s+/).length;
+      assert.ok(wordCount <= 8, `${scene.id}: caption too long: ${beat.caption}`);
+      assert.match(beat.caption, /[.!?]$/, `${scene.id}: a caption is a short sentence: ${beat.caption}`);
+      assert.equal(typeof beat.play, 'function', `${scene.id}: ${beat.caption}`);
+    }
+  }
+});
+
+test('scene ids are unique', () => {
+  const ids = SCENES.map((scene) => scene.id);
+  assert.equal(new Set(ids).size, ids.length);
+});
+
+// ---------- The pure pieces ----------
 
 test('arrow keys step along the row without wrapping; Home and End jump; other keys do nothing', () => {
   assert.equal(indexAfterKey('ArrowRight', 2, 7), 3);
@@ -365,31 +417,84 @@ test('arrow keys step along the row without wrapping; Home and End jump; other k
   assert.equal(indexAfterKey('ArrowDown', 1, 7), null);
 });
 
-test('the cube reaches each stage in order, rests on it, and the plan fills the timeline', () => {
-  const stagePoints = [{ x: 0, y: 100 }, { x: 20, y: 260 }, { x: 40, y: 420 }, { x: 60, y: 600 }];
-  const plan = planDrop(stagePoints);
-
-  assert.equal(plan.arrivalMs.length, stagePoints.length);
-  assert.ok(plan.arrivalMs.every((arrival, index) => index === 0 || arrival > plan.arrivalMs[index - 1]));
-  assert.equal(plan.steps[0].offset, 0);
-  assert.equal(plan.steps.at(-1).offset, 1);
-  assert.ok(plan.steps.every((step, index) => index === 0 || step.offset >= plan.steps[index - 1].offset));
-  assert.equal(plan.steps[0].y, stagePoints[0].y - DEFAULT_TIMING.hoverAboveFirstStage);
-
-  const landing = plan.steps[1];
-  const resting = plan.steps[2];
-  assert.deepEqual([landing.x, landing.y], [resting.x, resting.y]);
-  assert.ok(Math.abs((resting.offset - landing.offset) * plan.durationMs - DEFAULT_TIMING.dwellMs) < 1e-6);
+test('the full view needs no camera move', () => {
+  assert.deepEqual(cameraPoseFor(FULL_VIEW), { x: 0, y: 0, scale: 1 });
 });
 
-test('a short or long fall between stages is held within the travel limits', () => {
-  const close = planDrop([{ x: 0, y: 0 }, { x: 0, y: 1 }]);
-  const far = planDrop([{ x: 0, y: 0 }, { x: 0, y: 5000 }]);
+test('a close-up fills the view along its tighter side and puts its centre in the middle', () => {
+  const point = { x: 240, y: 315 };
+  const region = regionAround(point, { width: 210, height: 300 });
+  const pose = cameraPoseFor(region);
 
-  assert.ok(close.arrivalMs[1] - close.arrivalMs[0] - DEFAULT_TIMING.dwellMs >= DEFAULT_TIMING.minimumTravelMs - 1e-6);
-  assert.ok(far.arrivalMs[1] - far.arrivalMs[0] - DEFAULT_TIMING.dwellMs <= DEFAULT_TIMING.maximumTravelMs + 1e-6);
+  assert.equal(pose.scale, Math.min(WORLD.width / 210, WORLD.height / 300));
+  assert.ok(Math.abs(pose.x + pose.scale * point.x - WORLD.width / 2) < 1e-9);
+  assert.ok(Math.abs(pose.y + pose.scale * point.y - WORLD.height / 2) < 1e-9);
 });
 
-test('a drop with no stages is refused rather than planned', () => {
-  assert.throws(() => planDrop([]), /at least one stage/);
+test('a camera region with no size is refused', () => {
+  assert.throws(() => cameraPoseFor({ x: 0, y: 0, width: 0, height: 100 }), RangeError);
+});
+
+test('a curve starts and ends where it is told, with the number of poses asked for', () => {
+  const from = { x: 10, y: 400 };
+  const to = { x: 700, y: 120 };
+  const poses = posesAlongCurve(from, { x: 300, y: 0 }, to, 9, { scale: 0.5 });
+
+  assert.equal(poses.length, 9);
+  assert.deepEqual(poses[0], { ...from, scale: 0.5 });
+  assert.deepEqual(poses.at(-1), { ...to, scale: 0.5 });
+  assert.throws(() => posesAlongCurve(from, from, to, 1), RangeError);
+});
+
+test('a fingerprint picture is the same for the same digest and changes when the input changes', async () => {
+  const original = fingerprintTones(await sha256Hex('sealed-ballot-0042'));
+  const again = fingerprintTones(await sha256Hex('sealed-ballot-0042'));
+  const tampered = fingerprintTones(await sha256Hex('sealed-ballot-0043'));
+
+  assert.equal(original.length, FINGERPRINT_SIDE * FINGERPRINT_SIDE);
+  assert.ok(original.every((tone) => Number.isInteger(tone) && tone >= 0 && tone < TONE_COUNT));
+  assert.deepEqual(again, original);
+  const changedTiles = tampered.filter((tone, index) => tone !== original[index]).length;
+  assert.ok(changedTiles >= 8, `only ${changedTiles} of 16 tiles changed`);
+});
+
+test('a fingerprint needs enough hexadecimal digits', () => {
+  assert.throws(() => fingerprintTones('abc'), TypeError);
+  assert.throws(() => fingerprintTones('z'.repeat(64)), TypeError);
+});
+
+test('random tones stay within the palette', () => {
+  const tones = randomTones(25, () => 0.999);
+  assert.equal(tones.length, 25);
+  assert.ok(tones.every((tone) => tone === TONE_COUNT - 1));
+});
+
+test('a fingerprint in words is its first eight digits in two groups of four', () => {
+  assert.equal(fingerprintText('fa76bb30e392e346'), 'fa76 bb30');
+});
+
+test('a random tone is always one of the palette', () => {
+  assert.equal(randomTone(() => 0), 0);
+  assert.equal(randomTone(() => 0.999), TONE_COUNT - 1);
+});
+
+test('a curve can grow or shrink steadily from start to end', () => {
+  const poses = posesAlongCurve({ x: 0, y: 0 }, { x: 50, y: -50 }, { x: 100, y: 0 }, 5, { scale: 1, endScale: 0.5 });
+  assert.deepEqual(poses.map((pose) => pose.scale), [1, 0.875, 0.75, 0.625, 0.5]);
+});
+
+test('cipher text comes in groups of four characters from the cipher alphabet', () => {
+  const cipher = randomCipherText(12, () => 0.5);
+  assert.equal(cipher, '8888 8888 8888');
+  const characters = randomCipherText(40).replaceAll(' ', '');
+  assert.ok([...characters].every((character) => CIPHER_ALPHABET.includes(character)));
+  assert.equal(characters.length, 40);
+});
+
+test('a scramble settles on the new words from the left and keeps their spaces', () => {
+  const noise = () => 0;
+  assert.equal(scrambleFrame('B. Musa', 'Vote sealed', 0, noise), '0000 000000');
+  assert.equal(scrambleFrame('B. Musa', 'Vote sealed', 4, noise), 'Vote 000000');
+  assert.equal(scrambleFrame('B. Musa', 'Vote sealed', 11, noise), 'Vote sealed');
+  assert.equal(scrambleFrame('A longer text', 'Short', 5, noise), 'Short');
 });

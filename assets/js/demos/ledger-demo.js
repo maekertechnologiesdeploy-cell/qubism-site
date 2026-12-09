@@ -8,7 +8,8 @@
 
 import { buildChain, findFirstBrokenEntry } from '../crypto/hash-chain.js';
 
-const STARTING_ENTRIES = [
+/** Also shown by the tamper video (scenes/library/tamper-scene.js), so the two always match. */
+export const STARTING_ENTRIES = [
   'Polling unit 014 opened, 08:00',
   'Ballot QB7F-3A91 accepted',
   'Ballot 2C44-90DE accepted',

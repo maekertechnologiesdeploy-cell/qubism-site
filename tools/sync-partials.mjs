@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 
 const SITE_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PARTIALS_DIRECTORY = join(SITE_ROOT, 'partials');
-const PARTIAL_NAMES = ['head-common', 'header', 'footer', 'demos', 'voter-phone', 'voter-steps'];
+const PARTIAL_NAMES = ['head-common', 'header', 'footer', 'voter-phone', 'voter-steps'];
 
 export function listPages(siteRoot = SITE_ROOT) {
   return readdirSync(siteRoot).filter((fileName) => fileName.endsWith('.html'));

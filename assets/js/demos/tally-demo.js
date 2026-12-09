@@ -17,7 +17,8 @@ import {
   generateKeyPair,
 } from '../crypto/exponential-elgamal.js';
 
-const CANDIDATE_NAMES = ['A. Okafor', 'B. Musa'];
+/** Also shown by the tally video (scenes/library/tally-scene.js), so the two always match. */
+export const CANDIDATE_NAMES = ['A. Okafor', 'B. Musa'];
 const MAXIMUM_BALLOTS = 24;
 
 export function startTallyDemo(root) {

@@ -13,7 +13,8 @@ import { combineShares, fieldElementToText, splitSecret, textToFieldElement } fr
 
 const GUARDIAN_COUNT = 5;
 const THRESHOLD = 3;
-const SECRET_MESSAGE = 'TOTAL: 1,204';
+/** Also shown by the threshold video (scenes/library/threshold-scene.js), so the two always match. */
+export const SECRET_MESSAGE = 'TOTAL: 1,204';
 const RING_RADIUS_PERCENT = 38;
 
 /** `root` is the [data-council-demo] element; it gains .is-open while the secret is rebuilt. */

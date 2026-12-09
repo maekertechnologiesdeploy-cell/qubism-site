@@ -1,6 +1,6 @@
 /*
- * The try-it page: a short hero, then the four live demos, whose own styles
- * are in demos.css.
+ * The try-it page: a short hero, then "How it works" (try-scenes.css), whose
+ * last four scenes open live demos styled in demos.css.
  */
 
 .page-hero--short {
@@ -8,6 +8,3 @@
   padding-bottom: var(--space-5);
 }
 
-.demos-section {
-  padding-top: var(--space-5);
-}

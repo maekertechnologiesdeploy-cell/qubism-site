@@ -1,0 +1,27 @@
+/*
+ * The "count" scene on /try (assets/js/scenes/library/count-scene.js): styles only
+ * this scene needs. Shared parts are styled in pages/try-scenes.css.
+ */
+
+/* The counting server's tray: a dashed outline round the arriving votes. */
+.count-tray {
+  fill: color-mix(in srgb, var(--blue) 7%, transparent);
+  stroke: var(--blue);
+  stroke-width: 2.5;
+  stroke-dasharray: 10 8;
+  stroke-linecap: round;
+}
+
+/* The result's bars: amber for the first candidate, blue for the second. */
+.count-bar {
+  stroke: var(--scene-ink);
+  stroke-width: 2;
+}
+
+.count-bar--amber {
+  fill: var(--amber);
+}
+
+.count-bar--blue {
+  fill: var(--blue);
+}

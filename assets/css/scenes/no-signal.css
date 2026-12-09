@@ -1,0 +1,36 @@
+/*
+ * The "no-signal" scene on /try (assets/js/scenes/library/no-signal-scene.js): styles only
+ * this scene needs. Shared parts are styled in pages/try-scenes.css.
+ */
+
+/* A fingerprint chip: the card behind a fingerprint's squares and characters. */
+.no-signal-chip__back {
+  fill: var(--scene-card);
+  stroke: var(--scene-ink);
+  stroke-width: 2;
+  transition: stroke 0.3s, fill 0.3s;
+}
+
+/* Two fingerprints that match turn green. */
+.no-signal-chip.is-match .no-signal-chip__back {
+  fill: color-mix(in srgb, var(--state-good) 14%, var(--scene-card));
+  stroke: var(--state-good);
+  stroke-width: 3;
+}
+
+/* A nearby phone that has seen the fingerprint turns green. */
+.no-signal-nearby .sp-phone__body {
+  transition: stroke 0.3s, fill 0.3s;
+}
+
+.no-signal-nearby.is-witness .sp-phone__body {
+  fill: color-mix(in srgb, var(--state-good) 14%, var(--scene-device));
+  stroke: var(--state-good);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .no-signal-chip__back,
+  .no-signal-nearby .sp-phone__body {
+    transition: none;
+  }
+}

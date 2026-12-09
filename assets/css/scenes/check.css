@@ -1,0 +1,62 @@
+/*
+ * The "check" scene on /try (assets/js/scenes/library/check-scene.js): styles only
+ * this scene needs. Shared parts are styled in pages/try-scenes.css.
+ */
+
+/* A record's card; it turns red when someone changes the record. */
+.check-record__card {
+  fill: var(--scene-card);
+  stroke: var(--scene-ink);
+  stroke-width: 2.5;
+  transition: fill 0.3s, stroke 0.3s;
+}
+
+.check-record.is-changed .check-record__card {
+  fill: color-mix(in srgb, var(--state-bad) 14%, var(--scene-card));
+  stroke: var(--state-bad);
+}
+
+/* The arrows that carry a record and a fingerprint into the next fingerprint. */
+.check-link {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.3s;
+}
+
+.check-link.is-changed {
+  stroke: var(--state-bad);
+}
+
+/* A fingerprint that has changed: red card, red digits. */
+.check-fingerprint.is-changed .sp-fingerprint__card {
+  fill: color-mix(in srgb, var(--state-bad) 14%, var(--scene-card));
+  stroke: var(--state-bad);
+}
+
+.check-fingerprint.is-changed .sp-label {
+  fill: var(--state-bad);
+}
+
+/* The band that sweeps along the chain while the phone checks it. */
+.check-scan {
+  fill: color-mix(in srgb, var(--blue) 14%, transparent);
+  stroke: var(--blue);
+  stroke-width: 2.5;
+  stroke-dasharray: 8 6;
+}
+
+/* The line between the chain's last fingerprint and the board's: green while they match, red when they do not. */
+.check-compare {
+  fill: none;
+  stroke: var(--state-good);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.check-compare.is-mismatch {
+  stroke: var(--state-bad);
+}

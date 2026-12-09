@@ -8,9 +8,9 @@
  * this module's elements carry (.is-origin, .is-witness, .is-carrier, ...).
  */
 
+import { createSvgElement } from '../svg/svg-element.js';
 import { MAP_HEIGHT, MAP_WIDTH, neighboursOf, PHONES, TOWER, hasSignal } from './mesh-network.js';
 
-const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
 const PHONE_WIDTH = 26;
 const PHONE_HEIGHT = 44;
 const WITNESS_RING_RADIUS = 40;
@@ -20,14 +20,6 @@ const WITNESS_RING_RADIUS = 40;
  * be too small to tap. Phones stand at least 110 apart, so these barely touch.
  */
 const TAP_AREA_RADIUS = 56;
-
-function createSvgElement(tagName, attributes = {}) {
-  const element = document.createElementNS(SVG_NAMESPACE, tagName);
-  for (const [name, value] of Object.entries(attributes)) {
-    element.setAttribute(name, String(value));
-  }
-  return element;
-}
 
 /** The same key for a link whichever end it is read from. */
 export function linkKey(firstPhoneId, secondPhoneId) {

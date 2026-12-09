@@ -1,0 +1,95 @@
+/*
+ * The "tamper" scene on /try (assets/js/scenes/library/tamper-scene.js): styles only
+ * this scene needs. Shared parts are styled in pages/try-scenes.css.
+ * Flat colours and plain strokes only: nothing glows.
+ */
+
+/* An entry's box, like the demo's text field. It turns red when the entry can no longer be trusted. */
+.tamper-row__box {
+  fill: var(--scene-screen);
+  stroke: var(--scene-muted);
+  stroke-width: 2;
+  transition: fill 0.4s, stroke 0.4s;
+}
+
+.tamper-row.is-focused .tamper-row__box {
+  stroke: var(--accent-text);
+}
+
+.tamper-row.is-broken .tamper-row__box {
+  fill: color-mix(in srgb, var(--state-bad) 10%, var(--scene-screen));
+  stroke: var(--state-bad);
+}
+
+/* The little bar at the box's edge: green while the entry holds, red once it does not (as in the demo). */
+.tamper-row__bar {
+  fill: var(--state-good);
+  transition: fill 0.4s;
+}
+
+.tamper-row.is-broken .tamper-row__bar {
+  fill: var(--state-bad);
+}
+
+/* The one word the finger changes. */
+.tamper-word--changed {
+  fill: var(--state-bad);
+  font-weight: 800;
+}
+
+/* A fingerprint's box: the saved one is blue, the one the new text gives is red. */
+.tamper-chip__back {
+  fill: var(--scene-card);
+  stroke: var(--accent-text);
+  stroke-width: 2;
+}
+
+.tamper-chip--now .tamper-chip__back {
+  stroke: var(--state-bad);
+}
+
+.tamper-chip--now .sp-label {
+  fill: var(--state-bad);
+}
+
+/* The line from one entry to the next: grey, then green once checked, red once broken. */
+.tamper-link {
+  fill: none;
+  stroke: var(--scene-muted);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tamper-link.is-checked {
+  stroke: var(--state-good);
+}
+
+.tamper-link.is-broken {
+  stroke: var(--state-bad);
+}
+
+/* The status line: green while every link checks out, red once one does not. */
+.tamper-status__well {
+  fill: color-mix(in srgb, var(--state-good) 10%, var(--scene-card));
+  stroke: var(--state-good);
+  stroke-width: 2;
+  transition: fill 0.4s, stroke 0.4s;
+}
+
+.tamper-status.is-broken .tamper-status__well {
+  fill: color-mix(in srgb, var(--state-bad) 10%, var(--scene-card));
+  stroke: var(--state-bad);
+}
+
+.tamper-status.is-broken .sp-label {
+  fill: var(--state-bad);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tamper-row__box,
+  .tamper-row__bar,
+  .tamper-status__well {
+    transition: none;
+  }
+}

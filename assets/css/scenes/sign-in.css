@@ -1,0 +1,71 @@
+/*
+ * The "sign-in" scene on /try (assets/js/scenes/library/sign-in-scene.js): styles only
+ * this scene needs. Shared parts are styled in pages/try-scenes.css.
+ */
+
+/* The fingerprint icon on the phone's screen: plain until the phone is sure it is you. */
+.sign-in-ridge {
+  fill: none;
+  stroke: var(--scene-ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: stroke 0.3s;
+}
+
+.sign-in-ridges.is-recognised .sign-in-ridge {
+  stroke: var(--state-good);
+}
+
+.sign-in-scan__line {
+  fill: none;
+  stroke: var(--state-good);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+/* The sign-in button. */
+.sign-in-button__body {
+  fill: color-mix(in srgb, var(--blue) 18%, var(--scene-card));
+  stroke: var(--blue);
+  stroke-width: 2.5;
+}
+
+/* The one-time puzzle card, and the password bubble: the system's things, so blue-edged. */
+.sign-in-puzzle__card {
+  fill: var(--scene-card);
+  stroke: var(--blue);
+  stroke-width: 3;
+}
+
+.sign-in-bubble__body {
+  fill: var(--scene-card);
+  stroke: var(--scene-ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+/* The vault inside the phone. */
+.sign-in-vault__inside {
+  fill: var(--scene-ground);
+  stroke: var(--blue);
+  stroke-width: 3;
+}
+
+.sign-in-vault__panel {
+  fill: color-mix(in srgb, var(--blue) 22%, var(--scene-device));
+  stroke: var(--blue);
+  stroke-width: 3;
+}
+
+.sign-in-vault__dial {
+  fill: var(--scene-card);
+  stroke: var(--scene-ink);
+  stroke-width: 2.5;
+}
+
+.sign-in-vault__handle {
+  fill: none;
+  stroke: var(--scene-ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}

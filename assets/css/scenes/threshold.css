@@ -1,0 +1,18 @@
+/*
+ * The "threshold" scene on /try (assets/js/scenes/library/threshold-scene.js): styles only
+ * this scene needs. Shared parts are styled in pages/try-scenes.css.
+ */
+
+/* The ring that marks a guardian the visitor has chosen. */
+.threshold-ring {
+  fill: color-mix(in srgb, var(--amber) 16%, transparent);
+  stroke: var(--amber);
+  stroke-width: 3;
+}
+
+/* The readout under the guardians, as in the live demo. */
+.threshold-readout__back {
+  fill: var(--scene-screen);
+  stroke: var(--scene-muted);
+  stroke-width: 1.5;
+}

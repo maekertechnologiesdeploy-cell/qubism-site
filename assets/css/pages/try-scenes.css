@@ -1,0 +1,782 @@
+/*
+ * The animated scenes on the try-it page ("How it works"): a row of buttons
+ * picks one of seven use cases, and its scene plays as a short animation
+ * with a caption of a few words (assets/js/scenes/). Under each scene,
+ * "See the maths" opens the steps in words and numbers.
+ *
+ * The pictures are drawn in script, so every part of them is styled here
+ * by class: sp-* for the parts (phone, server, padlock, ...) and tone-0 to
+ * tone-7 for the colours of tiles. Colours are tokens, so both themes work.
+ *
+ * Without JavaScript there are no pictures: each panel shows its title,
+ * its summary, and the "See the maths" box.
+ */
+
+/*
+ * Scene colours. --scene-ink draws the outlines; --scene-device fills
+ * machines and cards; --scene-screen is a phone's screen; --scene-muted is
+ * for quiet lines (routes not taken, empty slots). The tones are the
+ * colours of tiles in scrambles and fingerprints: eight that stay apart
+ * from each other on either ground.
+ */
+:root,
+.theme-dark {
+  --scene-ground: #0b1326;
+  --scene-dot: rgba(141, 165, 255, 0.12);
+  --scene-ink: #c3cfea;
+  --scene-device: #121c36;
+  --scene-screen: #0a1124;
+  --scene-card: #18244a;
+  --scene-muted: #3b4b72;
+  --scene-amber-side: #b97a24;
+  --scene-amber-shade: #d48f2c;
+  --tone-0: #2f5bff;
+  --tone-1: #e8a33d;
+  --tone-2: #2ec4a6;
+  --tone-3: #e0587f;
+  --tone-4: #9372f2;
+  --tone-5: #4fb0ff;
+  --tone-6: #f07a3d;
+  --tone-7: #8e9bb8;
+}
+
+:root:not([data-theme='dark']) {
+  --scene-ground: #f6f8fd;
+  --scene-dot: rgba(26, 59, 209, 0.1);
+  --scene-ink: #1d2c4c;
+  --scene-device: #ffffff;
+  --scene-screen: #eef2fb;
+  --scene-card: #ffffff;
+  --scene-muted: #b8c3dc;
+  --scene-amber-side: #c0801f;
+  --scene-amber-shade: #d9952f;
+  --tone-0: #2f5bff;
+  --tone-1: #e39a2c;
+  --tone-2: #12a88b;
+  --tone-3: #d6406b;
+  --tone-4: #7b57e8;
+  --tone-5: #2c95e8;
+  --tone-6: #e8692a;
+  --tone-7: #7d8aa8;
+}
+
+.scenes-section {
+  padding-block: var(--space-8);
+}
+
+.scenes-section .section-head {
+  margin-bottom: var(--space-6);
+}
+
+/* ---------- The row of choices ---------- */
+
+/* Eleven choices: they wrap onto as many lines as the screen needs, so every one stays in sight. */
+.scene-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: var(--space-5);
+  padding: var(--space-1);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: rgba(var(--card-rgb), 0.7);
+}
+
+.scene-picker__button {
+  flex: none;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease-out), color 0.3s;
+}
+
+.scene-picker__button:hover {
+  color: var(--text);
+}
+
+.scene-picker__button[aria-pressed='true'] {
+  background: var(--amber);
+  color: var(--on-amber);
+}
+
+.scene-picker__button:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ---------- One scene ---------- */
+
+.scene-list {
+  display: grid;
+  gap: var(--space-7);
+}
+
+/* On a phone: title, picture, caption, controls, then the maths, one under the other. */
+.scene {
+  display: grid;
+  grid-template-areas:
+    'title'
+    'stage'
+    'caption'
+    'controls'
+    'maths';
+  align-content: start;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+.scene[hidden] {
+  display: none;
+}
+
+.scene__title {
+  grid-area: title;
+  margin-bottom: 0;
+}
+
+.scene__caption {
+  grid-area: caption;
+  min-height: 2.7em;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.scene__controls {
+  grid-area: controls;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.scene__maths {
+  grid-area: maths;
+}
+
+/* On a wide screen the words stand to the left of a big picture. */
+@media (min-width: 980px) {
+  .scene {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.6fr);
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+      'title stage'
+      'caption stage'
+      'controls stage'
+      'maths stage';
+    column-gap: var(--space-7);
+    padding: var(--space-6);
+  }
+
+  .scene__title {
+    padding-top: var(--space-4);
+    font-size: clamp(1.6rem, 2.4vw, 2.3rem);
+  }
+}
+
+/* ---------- The picture ---------- */
+
+.scene__stage {
+  grid-area: stage;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background-color: var(--scene-ground);
+  background-image: radial-gradient(circle, var(--scene-dot) 1.2px, transparent 1.6px);
+  background-size: 22px 22px;
+  overflow: hidden;
+}
+
+.scene__picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* On a phone every pixel of width counts for the words in the picture: it runs to the card's edges. */
+@media (max-width: 599px) {
+  .scene__stage,
+  .scene__trial {
+    margin-inline: calc(var(--space-4) * -1);
+    border-inline: 0;
+    border-radius: 0;
+  }
+}
+
+/*
+ * Every part of a picture turns and scales about the point it was drawn
+ * round, as SVG's own transform attribute does (see scene-geometry.js).
+ */
+.scene__picture * {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+html:not(.js) .scene__stage,
+html:not(.js) .scene__controls {
+  display: none;
+}
+
+/* ---------- Progress, and the Stop / Play again button ---------- */
+
+.scene__progress {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scene__progress li {
+  width: 22px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line-strong);
+  transition: width 0.4s var(--ease-out), background-color 0.4s;
+}
+
+.scene__progress li.is-done {
+  background: color-mix(in srgb, var(--amber) 55%, transparent);
+}
+
+.scene__progress li.is-current {
+  width: 40px;
+  background: var(--amber);
+}
+
+.scene__toggle {
+  min-width: 8.5em;
+  padding: 10px 20px;
+}
+
+/* ---------- Video or live demo ---------- */
+
+/* The live demo takes the picture's place (scene-trial.js swaps them). */
+.scene__trial {
+  grid-area: stage;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--scene-ground);
+}
+
+.scene__trial-hint {
+  color: var(--text-soft);
+}
+
+.scenes--enhanced .scene:not(.is-trying) .scene__trial,
+.scene.is-trying .scene__stage,
+.scene.is-trying .scene__caption,
+.scene.is-trying .scene__progress,
+.scene.is-trying .scene__toggle {
+  display: none;
+}
+
+/* ---------- See the maths ---------- */
+
+.scene__maths summary {
+  width: fit-content;
+  color: var(--accent-text);
+  font-weight: 700;
+  cursor: pointer;
+  text-underline-offset: 4px;
+}
+
+.scene__maths summary:hover {
+  text-decoration: underline;
+}
+
+.scene__maths[open] summary {
+  margin-bottom: var(--space-4);
+}
+
+.maths-steps {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+  counter-reset: maths-step;
+}
+
+.maths-steps__step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-3);
+  counter-increment: maths-step;
+}
+
+/* The number on each step is a flat amber cube, the brand's own mark. */
+.maths-steps__step::before {
+  content: counter(maths-step);
+  grid-row: 1 / span 5;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: 2px 3px 0 0;
+  background: var(--amber);
+  box-shadow: 3px -3px 0 var(--amber-top);
+  color: var(--on-amber);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.maths-steps__step > * {
+  grid-column: 2;
+}
+
+.maths-steps__label {
+  color: var(--text);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Maths in the body font: variables slanted and in blue, small raised and lowered numbers kept small. */
+.maths-steps__formula {
+  margin-top: var(--space-1);
+  padding: 4px 9px;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+  background: rgba(var(--scrim-rgb), 0.45);
+  color: var(--text);
+  font-size: 1.02rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.scene__maths var {
+  padding-inline: 0.06em 0.12em;
+  color: var(--accent-text);
+  font-style: italic;
+  font-weight: 600;
+}
+
+.scene__maths sup,
+.scene__maths sub {
+  font-size: 0.7em;
+  line-height: 0;
+}
+
+.maths-steps__note,
+.maths-steps__example {
+  margin-top: var(--space-1);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.maths-steps__note {
+  color: var(--text-muted);
+}
+
+.maths-steps__example {
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--amber);
+  color: var(--text-soft);
+}
+
+.scene__maths [data-n] {
+  color: var(--amber-text);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.scene__link {
+  color: var(--amber-text);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Parts of the pictures ---------- */
+
+/* Words in the pictures. */
+.sp-label {
+  fill: var(--scene-ink);
+  font-family: var(--font-body);
+}
+
+.sp-label--bold { font-weight: 800; }
+.sp-label--normal { font-weight: 600; }
+.sp-label--soft { fill: var(--text-muted); }
+.sp-label--amber { fill: var(--amber-text); }
+.sp-label--blue { fill: var(--accent-text); }
+.sp-label--good { fill: var(--state-good); }
+.sp-label--bad { fill: var(--state-bad); }
+.sp-label--on-amber { fill: var(--on-amber); }
+
+/* Scrambled data: a fixed-width face, so the characters do not jostle while they change. */
+.sp-label--cipher {
+  fill: var(--accent-text);
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  letter-spacing: 0.02em;
+}
+
+.sp-tag__back {
+  fill: var(--scene-card);
+  stroke: var(--scene-ink);
+  stroke-width: 2;
+}
+
+.sp-tag--amber .sp-tag__back { fill: color-mix(in srgb, var(--amber) 22%, var(--scene-card)); stroke: var(--amber); }
+.sp-tag--blue .sp-tag__back { fill: color-mix(in srgb, var(--blue) 14%, var(--scene-card)); stroke: var(--blue); }
+.sp-tag--good .sp-tag__back { fill: color-mix(in srgb, var(--state-good) 14%, var(--scene-card)); stroke: var(--state-good); }
+.sp-tag--bad .sp-tag__back { fill: color-mix(in srgb, var(--state-bad) 14%, var(--scene-card)); stroke: var(--state-bad); }
+.sp-tag--cipher .sp-tag__back { fill: color-mix(in srgb, var(--blue) 8%, var(--scene-card)); stroke: var(--accent-text); stroke-dasharray: 5 4; }
+
+/* An app window, for the scenes that show a live demo in use. */
+.sp-window__frame {
+  fill: var(--scene-card);
+  stroke: var(--scene-ink);
+  stroke-width: 2.5;
+}
+
+.sp-window__bar {
+  stroke: var(--scene-muted);
+  stroke-width: 2;
+}
+
+.sp-window__dot {
+  fill: var(--scene-muted);
+}
+
+/* Buttons in an app window. */
+.sp-button__back {
+  fill: var(--scene-card);
+  stroke: var(--scene-ink);
+  stroke-width: 2;
+}
+
+.sp-button--amber .sp-button__back {
+  fill: var(--amber);
+  stroke: none;
+}
+
+.sp-button--ghost .sp-button__back {
+  fill: none;
+  stroke: var(--scene-muted);
+}
+
+/* A button on a phone's screen. */
+.sp-screen-button__back {
+  fill: var(--amber);
+}
+
+/* Tile colours. */
+.tone-0 { fill: var(--tone-0); }
+.tone-1 { fill: var(--tone-1); }
+.tone-2 { fill: var(--tone-2); }
+.tone-3 { fill: var(--tone-3); }
+.tone-4 { fill: var(--tone-4); }
+.tone-5 { fill: var(--tone-5); }
+.tone-6 { fill: var(--tone-6); }
+.tone-7 { fill: var(--tone-7); }
+
+.sp-tile {
+  transition: fill 0.08s linear;
+}
+
+/* The phone. */
+.sp-phone__body {
+  fill: var(--scene-device);
+  stroke: var(--scene-ink);
+  stroke-width: 3;
+}
+
+.sp-phone__screen {
+  fill: var(--scene-screen);
+  stroke: var(--scene-muted);
+  stroke-width: 1.5;
+}
+
+.sp-phone__speaker {
+  fill: var(--scene-muted);
+}
+
+/* The ballot on the phone's screen. */
+.sp-ballot__card {
+  fill: var(--scene-card);
+  stroke: var(--scene-muted);
+  stroke-width: 1.5;
+  transition: stroke 0.3s, fill 0.3s;
+}
+
+.sp-ballot__row.is-chosen .sp-ballot__card {
+  fill: color-mix(in srgb, var(--amber) 14%, var(--scene-card));
+  stroke: var(--amber);
+  stroke-width: 2.5;
+}
+
+.sp-ballot__circle {
+  fill: none;
+  stroke: var(--scene-ink);
+  stroke-width: 2.5;
+}
+
+.sp-ballot__choice {
+  fill: var(--amber);
+}
+
+/* The server. */
+.sp-server__unit {
+  fill: var(--scene-device);
+  stroke: var(--scene-ink);
+  stroke-width: 2.5;
+}
+
+.sp-server__slot {
+  fill: none;
+  stroke: var(--scene-muted);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.sp-server__light {
+  fill: var(--scene-muted);
+}
+
+.sp-server__glow {
+  fill: var(--state-good);
+}
+
+/* The phone mast and its signal. */
+.sp-mast__frame {
+  fill: none;
+  stroke: var(--scene-ink);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sp-mast__top {
+  fill: var(--amber);
+}
+
+.sp-wave {
+  fill: none;
+  stroke: var(--accent-text);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+/* Signal bars. */
+.sp-bars__bar {
+  fill: var(--scene-muted);
+}
+
+.sp-bars__bar.is-on {
+  fill: var(--accent-text);
+}
+
+.sp-bars__none {
+  fill: none;
+  stroke: var(--state-bad);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* A public board. */
+.sp-board__frame {
+  fill: var(--scene-device);
+  stroke: var(--scene-ink);
+  stroke-width: 2.5;
+}
+
+.sp-board__header {
+  fill: color-mix(in srgb, var(--blue) 22%, var(--scene-device));
+}
+
+.sp-board__pin {
+  fill: var(--amber);
+}
+
+/* The sealed vote: an amber cube. */
+.sp-vote__top {
+  fill: var(--amber-top);
+}
+
+.sp-vote__left {
+  fill: var(--scene-amber-shade);
+}
+
+.sp-vote__right {
+  fill: var(--scene-amber-side);
+}
+
+/* Padlocks. */
+.sp-padlock__loop {
+  fill: none;
+  stroke: var(--scene-ink);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.sp-padlock__body {
+  stroke: var(--scene-ink);
+  stroke-width: 2;
+}
+
+.sp-padlock--amber .sp-padlock__body {
+  fill: var(--amber);
+}
+
+.sp-padlock--blue .sp-padlock__body {
+  fill: var(--blue);
+}
+
+.sp-padlock__hole {
+  fill: var(--scene-ground);
+}
+
+/* Keys. */
+.sp-key--amber .sp-key__shape {
+  fill: var(--amber);
+}
+
+.sp-key--blue .sp-key__shape {
+  fill: var(--blue);
+}
+
+.sp-key__shape {
+  stroke: var(--scene-ink);
+  stroke-width: 1.5;
+}
+
+/* People. */
+.sp-person__shape {
+  fill: var(--scene-card);
+  stroke: var(--scene-ink);
+  stroke-width: 2.5;
+}
+
+.sp-person--blue .sp-person__shape { fill: color-mix(in srgb, var(--blue) 30%, var(--scene-card)); }
+.sp-person--amber .sp-person__shape { fill: color-mix(in srgb, var(--amber) 40%, var(--scene-card)); }
+.sp-person--good .sp-person__shape { fill: color-mix(in srgb, var(--state-good) 35%, var(--scene-card)); }
+.sp-person--bad .sp-person__shape { fill: color-mix(in srgb, var(--state-bad) 35%, var(--scene-card)); }
+
+/* Ticks and crosses. */
+.sp-tick,
+.sp-cross {
+  fill: none;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sp-tick {
+  stroke: var(--state-good);
+}
+
+.sp-cross {
+  stroke: var(--state-bad);
+}
+
+/* The proof shield. */
+.sp-shield__body {
+  fill: var(--state-good);
+  stroke: var(--scene-ink);
+  stroke-width: 1.5;
+}
+
+.sp-shield__tick {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The watching eye. */
+.sp-eye__outline {
+  fill: var(--scene-card);
+  stroke: var(--scene-ink);
+  stroke-width: 3;
+}
+
+.sp-eye__pupil {
+  fill: var(--scene-ink);
+}
+
+.sp-eye__slash {
+  fill: none;
+  stroke: var(--state-bad);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+/* The tapping fingertip, an outline so it suits every reader. */
+.sp-finger__skin {
+  fill: var(--scene-device);
+  stroke: var(--scene-ink);
+  stroke-width: 3;
+}
+
+.sp-finger__nail,
+.sp-finger__crease {
+  fill: none;
+  stroke: var(--scene-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.sp-finger__ripple {
+  fill: color-mix(in srgb, var(--amber) 30%, transparent);
+  stroke: var(--amber);
+  stroke-width: 3;
+}
+
+/* A route a thing travels along. */
+.sp-route {
+  fill: none;
+  stroke: color-mix(in srgb, var(--amber) 55%, transparent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* A signet's seal. */
+.sp-stamp__disc {
+  fill: var(--amber);
+  stroke: var(--scene-ink);
+  stroke-width: 1.5;
+}
+
+.sp-stamp__ring {
+  fill: none;
+  stroke: var(--on-amber);
+  stroke-width: 1.5;
+  opacity: 0.5;
+}
+
+.sp-stamp__mark {
+  fill: none;
+  stroke: var(--on-amber);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A fingerprint's card. */
+.sp-fingerprint__card {
+  fill: var(--scene-card);
+  stroke: var(--scene-ink);
+  stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-picker__button,
+  .scene__progress li,
+  .sp-tile,
+  .sp-ballot__card {
+    transition: none;
+  }
+}

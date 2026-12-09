@@ -8,7 +8,8 @@ import { sha256Hex } from '../crypto/hash-chain.js';
 
 const DIGEST_BITS = 256;
 
-function hexToBits(hex) {
+/** The 4 bits of each hexadecimal digit, most significant first. Also used by the hashing video. */
+export function hexToBits(hex) {
   const bits = [];
   for (const hexDigit of hex) {
     const nibble = parseInt(hexDigit, 16);

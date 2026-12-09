@@ -1,0 +1,11 @@
+/*
+ * The "tally" scene on /try (assets/js/scenes/library/tally-scene.js): styles only
+ * this scene needs. Shared parts are styled in pages/try-scenes.css.
+ */
+
+/* A cast ballot: a chip with a padlock, its words turning to encrypted characters. */
+.tally-ballot__back {
+  fill: var(--scene-card);
+  stroke: var(--accent-text);
+  stroke-width: 2;
+}

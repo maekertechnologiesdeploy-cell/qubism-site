@@ -32,7 +32,17 @@
 <link rel="stylesheet" href="/assets/css/pages/inner.css">
 <link rel="stylesheet" href="/assets/css/demos.css">
 <link rel="stylesheet" href="/assets/css/pages/try.css">
-<link rel="stylesheet" href="/assets/css/pages/maths-funnels.css">
+<link rel="stylesheet" href="/assets/css/pages/try-scenes.css">
+<link rel="stylesheet" href="/assets/css/scenes/sign-in.css">
+<link rel="stylesheet" href="/assets/css/scenes/one-vote.css">
+<link rel="stylesheet" href="/assets/css/scenes/no-signal.css">
+<link rel="stylesheet" href="/assets/css/scenes/count.css">
+<link rel="stylesheet" href="/assets/css/scenes/guardians.css">
+<link rel="stylesheet" href="/assets/css/scenes/check.css">
+<link rel="stylesheet" href="/assets/css/scenes/tally.css">
+<link rel="stylesheet" href="/assets/css/scenes/threshold.css">
+<link rel="stylesheet" href="/assets/css/scenes/tamper.css">
+<link rel="stylesheet" href="/assets/css/scenes/hashing.css">
 <script type="module" src="/assets/js/pages/try.js"></script>
 </head>
 <body class="page-try">
@@ -88,325 +98,340 @@
     </div>
   </section>
 
-  <section class="section funnels-section" aria-labelledby="funnels-title" data-funnels>
+  <section class="section scenes-section" aria-labelledby="scenes-title" data-scenes>
     <div class="container">
       <div class="section-head">
         <p class="eyebrow" data-reveal>Step by step</p>
-        <h2 id="funnels-title" class="section-title" data-split>How the maths works.</h2>
-        <p class="lead" data-reveal data-delay="0.1">Seven ideas, each squeezed down to one small answer. Pick one and watch it fall.</p>
+        <h2 id="scenes-title" class="section-title" data-split>How it works.</h2>
+        <p class="lead" data-reveal data-delay="0.1">Eleven short animations. Pick one and watch. The last four let you try it yourself.</p>
       </div>
 
-      <div class="funnel-list">
-        <article class="card funnel" id="funnel-passkeys" data-funnel data-funnel-label="Sign in" aria-labelledby="funnel-passkeys-title">
-          <div class="funnel__intro">
-            <h3 id="funnel-passkeys-title">Sign in with your phone</h3>
-            <p>No password to remember, and none to steal.</p>
-          </div>
-          <div class="funnel__shape">
-            <ol class="funnel__stages" role="list">
-              <li class="funnel__stage">
-                <p class="funnel__label">The server sends a fresh challenge.</p>
-                <p class="funnel__formula"><var>c</var> = a new random number, used once</p>
+      <div class="scene-list">
+        <article class="card scene" id="scene-sign-in" data-scene="sign-in" data-scene-label="Sign in" aria-labelledby="scene-sign-in-title">
+          <h3 id="scene-sign-in-title" class="scene__title">Sign in with your phone</h3>
+          <div class="scene__stage" data-scene-stage></div>
+          <p class="scene__caption" data-scene-caption aria-live="polite">No password to remember, and none to steal.</p>
+          <div class="scene__controls" data-scene-controls></div>
+          <details class="scene__maths">
+            <summary>See the maths</summary>
+            <ol class="maths-steps" role="list">
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">The server sends a fresh challenge.</p>
+                <p class="maths-steps__formula"><var>c</var> = a new random number, used once</p>
               </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">Your phone signs it. The key stays put.</p>
-                <p class="funnel__formula"><var>s</var> = sign(<var>k</var><sub>private</sub>, <var>c</var>)</p>
-                <p class="funnel__note">The private key <var>k</var> never leaves your phone.</p>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">Your phone signs it. The key stays put.</p>
+                <p class="maths-steps__formula"><var>s</var> = sign(<var>k</var><sub>private</sub>, <var>c</var>)</p>
+                <p class="maths-steps__note">The private key <var>k</var> never leaves your phone.</p>
               </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">Only the signature travels back.</p>
-                <p class="funnel__formula">phone &rarr; server: <var>s</var></p>
-                <p class="funnel__note">No password is sent, so none can be copied on the way.</p>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">Only the signature travels back.</p>
+                <p class="maths-steps__formula">phone &rarr; server: <var>s</var></p>
+                <p class="maths-steps__note">No password is sent, so none can be copied on the way.</p>
               </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">The server checks it with your public key.</p>
-                <p class="funnel__formula">check(<var>K</var><sub>public</sub>, <var>c</var>, <var>s</var>) = yes</p>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">The server checks it with your public key.</p>
+                <p class="maths-steps__formula">check(<var>K</var><sub>public</sub>, <var>c</var>, <var>s</var>) = yes</p>
               </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">It matches. You are in.</p>
-                <p class="funnel__formula"><var>s</var> fits <var>K</var><sub>public</sub> &rArr; signed in</p>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">It matches. You are in.</p>
+                <p class="maths-steps__formula"><var>s</var> fits <var>K</var><sub>public</sub> &rArr; signed in</p>
               </li>
             </ol>
+          </details>
+        </article>
+
+        <article class="card scene" id="scene-seal" data-scene="seal" data-scene-label="Seal a vote" aria-labelledby="scene-seal-title">
+          <h3 id="scene-seal-title" class="scene__title">Seal your vote</h3>
+          <div class="scene__stage" data-scene-stage></div>
+          <p class="scene__caption" data-scene-caption aria-live="polite">Your choice is locked before it leaves your phone.</p>
+          <div class="scene__controls" data-scene-controls></div>
+          <details class="scene__maths">
+            <summary>See the maths</summary>
+            <ol class="maths-steps" role="list">
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">Your choice becomes 0 or 1.</p>
+                <p class="maths-steps__formula"><var>m</var> = 0 or 1</p>
+              </li>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">Pick a random number, just once.</p>
+                <p class="maths-steps__formula"><var>r</var> = a fresh random number</p>
+              </li>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">Lock it with the election's public key.</p>
+                <p class="maths-steps__formula">(<var>g</var><sup><var>r</var></sup>, <var>g</var><sup><var>m</var></sup> &middot; <var>h</var><sup><var>r</var></sup>)</p>
+                <p class="maths-steps__note"><var>h</var> is the election's public key. <var>g</var> is a fixed starting number.</p>
+                <p class="maths-steps__example" data-check="seal">For example, counting on a clock of <span data-n="modulus">23</span> hours, with <var>g</var> = <span data-n="g">5</span>, <var>h</var> = <span data-n="h">8</span>, <var>m</var> = <span data-n="m">1</span> and <var>r</var> = <span data-n="r">3</span>, you get (<span data-n="a">10</span>, <span data-n="b">7</span>).</p>
+              </li>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">Proof it is 0 or 1, not which.</p>
+                <p class="maths-steps__formula"><var>m</var> is 0 or 1, proved without saying which</p>
+              </li>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">The result looks like random numbers.</p>
+                <p class="maths-steps__formula">(<var>A</var>, <var>B</var>) means nothing to anyone else</p>
+                <p class="maths-steps__example" data-check="seal-again">Seal the same vote with <var>r</var> = <span data-n="r">4</span> and you get (<span data-n="a">4</span>, <span data-n="b">10</span>). Same choice, different numbers.</p>
+              </li>
+            </ol>
+            <a class="scene__link" href="#tally-demo-title">Try it live: the encrypted tally <span aria-hidden="true">&darr;</span></a>
+          </details>
+        </article>
+
+        <article class="card scene" id="scene-one-vote" data-scene="one-vote" data-scene-label="One vote each" aria-labelledby="scene-one-vote-title">
+          <h3 id="scene-one-vote-title" class="scene__title">One person, one vote</h3>
+          <div class="scene__stage" data-scene-stage></div>
+          <p class="scene__caption" data-scene-caption aria-live="polite">You are counted once, without saying who you are.</p>
+          <div class="scene__controls" data-scene-controls></div>
+          <details class="scene__maths">
+            <summary>See the maths</summary>
+            <ol class="maths-steps" role="list">
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">Two things go in.</p>
+                <p class="maths-steps__formula"><var>s</var>, a secret only your phone holds, and <var>e</var>, the election's ID</p>
+              </li>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">They are mixed together in a hash.</p>
+                <p class="maths-steps__formula"><var>t</var> = H(<var>s</var> &#8214; <var>e</var>)</p>
+                <p class="maths-steps__note">H is a one-way mixer: it is built so you cannot run it backwards. &#8214; means joined together.</p>
+              </li>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">One tag comes out. Always the same one.</p>
+                <p class="maths-steps__formula">same person + same election = same <var>t</var></p>
+                <p class="maths-steps__example" data-check="nullifier">For example, H(<span data-n="secret">phone-482</span> &#8214; <span data-n="election">election-17</span>) starts <span data-n="tag">1e525948</span> every time. In <span data-n="other-election">election-18</span> it starts <span data-n="other-tag">bd3c0665</span>.</p>
+              </li>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">A tag seen before is refused.</p>
+                <p class="maths-steps__formula"><var>t</var> already on the list &rArr; refused</p>
+              </li>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">Counted once. The tag says nothing about you.</p>
+                <p class="maths-steps__formula"><var>t</var> is new &rArr; counted</p>
+              </li>
+            </ol>
+            <a class="scene__link" href="#avalanche-demo-title">Try it live: hashing <span aria-hidden="true">&darr;</span></a>
+          </details>
+        </article>
+
+        <article class="card scene" id="scene-no-signal" data-scene="no-signal" data-scene-label="No signal" aria-labelledby="scene-no-signal-title">
+          <h3 id="scene-no-signal-title" class="scene__title">Vote with no signal</h3>
+          <div class="scene__stage" data-scene-stage></div>
+          <p class="scene__caption" data-scene-caption aria-live="polite">Your ballot hops from phone to phone until one finds a network.</p>
+          <div class="scene__controls" data-scene-controls></div>
+          <details class="scene__maths">
+            <summary>See the maths</summary>
+            <ol class="maths-steps" role="list">
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">Your sealed ballot gets a fingerprint.</p>
+                <p class="maths-steps__formula"><var>f</var> = SHA-256(ballot)</p>
+                <p class="maths-steps__example" data-check="mesh-fingerprint">For example, the fingerprint of <span data-n="ballot">sealed-ballot-0042</span> starts <span data-n="fingerprint">28e65bf6</span>.</p>
+              </li>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">Nearby phones carry it, hand to hand.</p>
+                <p class="maths-steps__formula">phone &rarr; phone &rarr; phone</p>
+                <p class="maths-steps__note">Over Bluetooth or Wi-Fi Direct. The phones that carry it cannot open it.</p>
+              </li>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">Three or more phones see the same fingerprint.</p>
+                <p class="maths-steps__formula">phones that saw <var>f</var> &ge; 3</p>
+              </li>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">The first phone with a network uploads it.</p>
+                <p class="maths-steps__formula">upload(ballot, <var>f</var>)</p>
+              </li>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">The server checks the fingerprint still matches.</p>
+                <p class="maths-steps__formula">SHA-256(ballot received) = <var>f</var></p>
+                <p class="maths-steps__example" data-check="mesh-tamper">Change one digit, to <span data-n="changed-ballot">sealed-ballot-0043</span>, and it starts <span data-n="changed-fingerprint">1290701c</span>. The change is caught.</p>
+              </li>
+            </ol>
+            <a class="scene__link" href="#avalanche-demo-title">Try it live: hashing <span aria-hidden="true">&darr;</span></a>
+          </details>
+        </article>
+
+        <article class="card scene" id="scene-count" data-scene="count" data-scene-label="Count" aria-labelledby="scene-count-title">
+          <h3 id="scene-count-title" class="scene__title">Count without opening</h3>
+          <div class="scene__stage" data-scene-stage></div>
+          <p class="scene__caption" data-scene-caption aria-live="polite">Add up every vote while every ballot stays sealed.</p>
+          <div class="scene__controls" data-scene-controls></div>
+          <details class="scene__maths">
+            <summary>See the maths</summary>
+            <ol class="maths-steps" role="list">
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">Sealed ballots arrive, still locked.</p>
+                <p class="maths-steps__formula">(<var>A</var><sub>1</sub>, <var>B</var><sub>1</sub>), (<var>A</var><sub>2</sub>, <var>B</var><sub>2</sub>), (<var>A</var><sub>3</sub>, <var>B</var><sub>3</sub>) &hellip;</p>
+              </li>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">Multiply them together, part by part.</p>
+                <p class="maths-steps__formula"><var>A</var> = <var>A</var><sub>1</sub> &middot; <var>A</var><sub>2</sub> &middot; <var>A</var><sub>3</sub> &hellip; and the same for <var>B</var></p>
+                <p class="maths-steps__example" data-check="tally-multiply">For example, three sealed ballots, two of them for this candidate: (<span data-n="a1">10</span>, <span data-n="b1">7</span>), (<span data-n="a2">4</span>, <span data-n="b2">2</span>) and (<span data-n="a3">20</span>, <span data-n="b3">11</span>) become (<span data-n="a">18</span>, <span data-n="b">16</span>).</p>
+              </li>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">This works because powers add up.</p>
+                <p class="maths-steps__formula"><var>g</var><sup><var>a</var></sup> &middot; <var>g</var><sup><var>b</var></sup> = <var>g</var><sup><var>a</var>+<var>b</var></sup></p>
+                <p class="maths-steps__example" data-check="tally-powers">For example, <span data-n="g">5</span><sup><span data-n="x">1</span></sup> &middot; <span data-n="g">5</span><sup><span data-n="y">0</span></sup> &middot; <span data-n="g">5</span><sup><span data-n="z">1</span></sup> = <span data-n="g">5</span><sup><span data-n="sum">2</span></sup>, which is <span data-n="result">2</span> on our clock of <span data-n="modulus">23</span>.</p>
+              </li>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">Only the total is opened.</p>
+                <p class="maths-steps__formula"><var>B</var> &divide; <var>A</var><sup><var>x</var></sup> = <var>g</var><sup>total</sup></p>
+                <p class="maths-steps__note"><var>x</var> is the secret key, shared between five guardians.</p>
+                <p class="maths-steps__example" data-check="tally-open">For example, with <var>x</var> = <span data-n="x">6</span>, (<span data-n="a">18</span>, <span data-n="b">16</span>) opens to <span data-n="g">5</span><sup><span data-n="total">2</span></sup>.</p>
+              </li>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">The total appears. No ballot was opened.</p>
+                <p class="maths-steps__formula" data-check="tally-total">total = <span data-n="total">2</span> votes</p>
+              </li>
+            </ol>
+            <a class="scene__link" href="#tally-demo-title">Try it live: the encrypted tally <span aria-hidden="true">&darr;</span></a>
+          </details>
+        </article>
+
+        <article class="card scene" id="scene-guardians" data-scene="guardians" data-scene-label="Guardians" aria-labelledby="scene-guardians-title">
+          <h3 id="scene-guardians-title" class="scene__title">Five guardians, any three</h3>
+          <div class="scene__stage" data-scene-stage></div>
+          <p class="scene__caption" data-scene-caption aria-live="polite">No single person holds the key that opens the count.</p>
+          <div class="scene__controls" data-scene-controls></div>
+          <details class="scene__maths">
+            <summary>See the maths</summary>
+            <ol class="maths-steps" role="list">
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">The key is hidden in a curve.</p>
+                <p class="maths-steps__formula"><var>f</var>(<var>x</var>) = <var>s</var> + <var>a</var><sub>1</sub><var>x</var> + <var>a</var><sub>2</sub><var>x</var><sup>2</sup></p>
+                <p class="maths-steps__note"><var>s</var> is the key. The other two numbers are random.</p>
+                <p class="maths-steps__example" data-check="curve">For example, counting on a clock of <span data-n="modulus">11</span> hours, <var>f</var>(<var>x</var>) = <span data-n="s">7</span> + <span data-n="a1">3</span><var>x</var> + <span data-n="a2">2</span><var>x</var><sup>2</sup>.</p>
+              </li>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">Each guardian gets one point.</p>
+                <p class="maths-steps__formula"><var>f</var>(1), <var>f</var>(2), <var>f</var>(3), <var>f</var>(4), <var>f</var>(5)</p>
+                <p class="maths-steps__example" data-check="points">In the example they get <span data-n="f1">1</span>, <span data-n="f2">10</span>, <span data-n="f3">1</span>, <span data-n="f4">7</span> and <span data-n="f5">6</span>.</p>
+              </li>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">Two points tell you nothing.</p>
+                <p class="maths-steps__formula">2 points fit a curve for every possible <var>s</var></p>
+                <p class="maths-steps__example" data-check="two-points">Guardians 1 and 2 could fit a curve for any key from <span data-n="lowest">0</span> to <span data-n="highest">10</span>.</p>
+              </li>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">Any three points rebuild the curve.</p>
+                <p class="maths-steps__formula">3 points fit exactly one curve</p>
+                <p class="maths-steps__example" data-check="three-points">Guardians <span data-n="first">1</span>, <span data-n="second">3</span> and <span data-n="third">5</span> rebuild it. So do any other three.</p>
+              </li>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">Read the key where the curve starts.</p>
+                <p class="maths-steps__formula"><var>s</var> = <var>f</var>(0)</p>
+                <p class="maths-steps__example" data-check="secret">In the example, <var>s</var> = <span data-n="s">7</span>.</p>
+              </li>
+            </ol>
+            <a class="scene__link" href="#council-demo-title">Try it live: the guardians <span aria-hidden="true">&darr;</span></a>
+          </details>
+        </article>
+
+        <article class="card scene" id="scene-check" data-scene="check" data-scene-label="Check the count" aria-labelledby="scene-check-title">
+          <h3 id="scene-check-title" class="scene__title">Check the count yourself</h3>
+          <div class="scene__stage" data-scene-stage></div>
+          <p class="scene__caption" data-scene-caption aria-live="polite">Anyone can redo the hashing and see if a record was changed.</p>
+          <div class="scene__controls" data-scene-controls></div>
+          <details class="scene__maths">
+            <summary>See the maths</summary>
+            <ol class="maths-steps" role="list">
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">Records are written one after another.</p>
+                <p class="maths-steps__formula"><var>record</var><sub>1</sub>, <var>record</var><sub>2</sub>, <var>record</var><sub>3</sub> &hellip;</p>
+              </li>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">Each is hashed with the one before.</p>
+                <p class="maths-steps__formula"><var>h</var><sub><var>n</var></sub> = H(<var>h</var><sub><var>n</var>&minus;1</sub> &#8214; <var>record</var><sub><var>n</var></sub>)</p>
+                <p class="maths-steps__example" data-check="chain">For example, <span data-n="record1">Ballot 1 received</span>, <span data-n="record2">Ballot 2 received</span> and <span data-n="record3">Ballot 3 received</span> give fingerprints starting <span data-n="h1">fa76bb30</span>, <span data-n="h2">e392e346</span> and <span data-n="h3">fca0e9de</span>.</p>
+              </li>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">The last fingerprint is signed and published.</p>
+                <p class="maths-steps__formula">sign(<var>h</var><sub>last</sub>)</p>
+              </li>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">Anyone can redo the hashing.</p>
+                <p class="maths-steps__formula">every <var>h</var><sub><var>n</var></sub> comes out the same</p>
+              </li>
+              <li class="maths-steps__step">
+                <p class="maths-steps__label">Change one record and the rest change.</p>
+                <p class="maths-steps__formula">one change &rArr; every later <var>h</var> is different</p>
+                <p class="maths-steps__example" data-check="chain-tamper">For example, change record 2 to <span data-n="changed-record2">Ballot 9 received</span> and the same three become <span data-n="h1">fa76bb30</span>, <span data-n="h2">37342c96</span> and <span data-n="h3">849d2162</span>.</p>
+              </li>
+            </ol>
+            <a class="scene__link" href="#ledger-demo-title">Try it live: the record chain <span aria-hidden="true">&darr;</span></a>
+          </details>
+        </article>
+
+        <article class="card scene" id="scene-tally" data-scene="tally" data-scene-label="Encrypted tally" aria-labelledby="tally-demo-title">
+          <h3 id="tally-demo-title" class="scene__title">Count votes without opening them</h3>
+          <div class="scene__stage" data-scene-stage></div>
+          <p class="scene__caption" data-scene-caption aria-live="polite">Cast a few votes. Each one is encrypted the moment you press. The totals are added up while still sealed, then opened.</p>
+          <div class="scene__controls" data-scene-controls></div>
+          <div class="scene__trial demo" data-scene-trial>
+            <p class="scene__trial-hint">Cast a few votes. Each one is encrypted the moment you press. The totals are added up while still sealed, then opened.</p>
+            <div class="tally-demo" data-tally-demo>
+              <div class="tally-demo__candidates">
+                <button class="tally-demo__vote" type="button" data-candidate="0"><span class="tally-demo__swatch tally-demo__swatch--blue" aria-hidden="true"></span>Vote for A. Okafor</button>
+                <button class="tally-demo__vote" type="button" data-candidate="1"><span class="tally-demo__swatch tally-demo__swatch--amber" aria-hidden="true"></span>Vote for B. Musa</button>
+              </div>
+              <ol class="tally-demo__ballots" data-tally-ballots aria-label="Sealed ballots"></ol>
+              <div class="tally-demo__running">
+                <p class="tally-demo__label">Running encrypted totals</p>
+                <p class="tally-demo__cipher" data-tally-cipher="0"><b>A. Okafor</b> <span>no ballots yet</span></p>
+                <p class="tally-demo__cipher" data-tally-cipher="1"><b>B. Musa</b> <span>no ballots yet</span></p>
+              </div>
+              <div class="tally-demo__actions">
+                <button class="button" type="button" data-tally-open disabled>Open the totals</button>
+                <button class="button button--ghost" type="button" data-tally-reset>Start again</button>
+              </div>
+              <p class="tally-demo__result" data-tally-result aria-live="polite"></p>
+            </div>
+            <p class="demo__note">Exponential ElGamal, with one key held by your browser. In Qubism the key is shared between five guardians.</p>
           </div>
         </article>
 
-        <article class="card funnel" id="funnel-seal" data-funnel data-funnel-label="Seal a vote" aria-labelledby="funnel-seal-title">
-          <div class="funnel__intro">
-            <h3 id="funnel-seal-title">Seal your vote</h3>
-            <p>Your choice is locked before it leaves your phone.</p>
-            <a class="funnel__link" href="#tally-demo-title">Try it live: the encrypted tally <span aria-hidden="true">&darr;</span></a>
-          </div>
-          <div class="funnel__shape">
-            <ol class="funnel__stages" role="list">
-              <li class="funnel__stage">
-                <p class="funnel__label">Your choice becomes 0 or 1.</p>
-                <p class="funnel__formula"><var>m</var> = 0 or 1</p>
-              </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">Pick a random number, just once.</p>
-                <p class="funnel__formula"><var>r</var> = a fresh random number</p>
-              </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">Lock it with the election's public key.</p>
-                <p class="funnel__formula">(<var>g</var><sup><var>r</var></sup>, <var>g</var><sup><var>m</var></sup> &middot; <var>h</var><sup><var>r</var></sup>)</p>
-                <p class="funnel__note"><var>h</var> is the election's public key. <var>g</var> is a fixed starting number.</p>
-                <p class="funnel__example" data-check="seal">For example, counting on a clock of <span data-n="modulus">23</span> hours, with <var>g</var> = <span data-n="g">5</span>, <var>h</var> = <span data-n="h">8</span>, <var>m</var> = <span data-n="m">1</span> and <var>r</var> = <span data-n="r">3</span>, you get (<span data-n="a">10</span>, <span data-n="b">7</span>).</p>
-              </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">Proof it is 0 or 1, not which.</p>
-                <p class="funnel__formula"><var>m</var> is 0 or 1, proved without saying which</p>
-              </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">The result looks like random numbers.</p>
-                <p class="funnel__formula">(<var>A</var>, <var>B</var>) means nothing to anyone else</p>
-                <p class="funnel__example" data-check="seal-again">Seal the same vote with <var>r</var> = <span data-n="r">4</span> and you get (<span data-n="a">4</span>, <span data-n="b">10</span>). Same choice, different numbers.</p>
-              </li>
-            </ol>
+        <article class="card scene" id="scene-threshold" data-scene="threshold" data-scene-label="Threshold key" aria-labelledby="council-demo-title">
+          <h3 id="council-demo-title" class="scene__title">Split a secret five ways</h3>
+          <div class="scene__stage" data-scene-stage></div>
+          <p class="scene__caption" data-scene-caption aria-live="polite">A secret is split between five guardians. Pick any three to open it. Two learn nothing.</p>
+          <div class="scene__controls" data-scene-controls></div>
+          <div class="scene__trial demo" data-scene-trial>
+            <p class="scene__trial-hint">A secret is split between five guardians. Pick any three to open it. Two learn nothing.</p>
+            <div class="council-demo" data-council-demo>
+              <div class="council-demo__guardians" data-council-guardians role="group" aria-label="Guardians"></div>
+              <p class="council-demo__readout" data-council-readout aria-live="polite">Choose guardians</p>
+            </div>
           </div>
         </article>
 
-        <article class="card funnel" id="funnel-nullifier" data-funnel data-funnel-label="One vote each" aria-labelledby="funnel-nullifier-title">
-          <div class="funnel__intro">
-            <h3 id="funnel-nullifier-title">One person, one vote</h3>
-            <p>You are counted once, without saying who you are.</p>
-            <a class="funnel__link" href="#avalanche-demo-title">Try it live: hashing <span aria-hidden="true">&darr;</span></a>
-          </div>
-          <div class="funnel__shape">
-            <ol class="funnel__stages" role="list">
-              <li class="funnel__stage">
-                <p class="funnel__label">Two things go in.</p>
-                <p class="funnel__formula"><var>s</var>, a secret only your phone holds, and <var>e</var>, the election's ID</p>
-              </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">They are mixed together in a hash.</p>
-                <p class="funnel__formula"><var>t</var> = H(<var>s</var> &#8214; <var>e</var>)</p>
-                <p class="funnel__note">H is a one-way mixer: it is built so you cannot run it backwards. &#8214; means joined together.</p>
-              </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">One tag comes out. Always the same one.</p>
-                <p class="funnel__formula">same person + same election = same <var>t</var></p>
-                <p class="funnel__example" data-check="nullifier">For example, H(<span data-n="secret">phone-482</span> &#8214; <span data-n="election">election-17</span>) starts <span data-n="tag">1e525948</span> every time. In <span data-n="other-election">election-18</span> it starts <span data-n="other-tag">bd3c0665</span>.</p>
-              </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">A tag seen before is refused.</p>
-                <p class="funnel__formula"><var>t</var> already on the list &rArr; refused</p>
-              </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">Counted once. The tag says nothing about you.</p>
-                <p class="funnel__formula"><var>t</var> is new &rArr; counted</p>
-              </li>
-            </ol>
+        <article class="card scene" id="scene-tamper" data-scene="tamper" data-scene-label="Tamper evidence" aria-labelledby="ledger-demo-title">
+          <h3 id="ledger-demo-title" class="scene__title">Change one record, watch it break</h3>
+          <div class="scene__stage" data-scene-stage></div>
+          <p class="scene__caption" data-scene-caption aria-live="polite">Each entry carries the fingerprint of the one before. Edit any entry to see where the chain breaks.</p>
+          <div class="scene__controls" data-scene-controls></div>
+          <div class="scene__trial demo" data-scene-trial>
+            <p class="scene__trial-hint">Each entry carries the fingerprint of the one before. Edit any entry to see where the chain breaks.</p>
+            <div class="ledger-demo" data-ledger-demo>
+              <ol class="ledger-demo__entries" data-ledger-entries></ol>
+              <p class="ledger-demo__status" data-ledger-status aria-live="polite">Building the record&hellip;</p>
+            </div>
           </div>
         </article>
 
-        <article class="card funnel" id="funnel-mesh" data-funnel data-funnel-label="No signal" aria-labelledby="funnel-mesh-title">
-          <div class="funnel__intro">
-            <h3 id="funnel-mesh-title">Vote with no signal</h3>
-            <p>Your ballot hops from phone to phone until one finds a network.</p>
-            <a class="funnel__link" href="#avalanche-demo-title">Try it live: hashing <span aria-hidden="true">&darr;</span></a>
-          </div>
-          <div class="funnel__shape">
-            <ol class="funnel__stages" role="list">
-              <li class="funnel__stage">
-                <p class="funnel__label">Your sealed ballot gets a fingerprint.</p>
-                <p class="funnel__formula"><var>f</var> = SHA-256(ballot)</p>
-                <p class="funnel__example" data-check="mesh-fingerprint">For example, the fingerprint of <span data-n="ballot">sealed-ballot-0042</span> starts <span data-n="fingerprint">28e65bf6</span>.</p>
-              </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">Nearby phones carry it, hand to hand.</p>
-                <p class="funnel__formula">phone &rarr; phone &rarr; phone</p>
-                <p class="funnel__note">Over Bluetooth or Wi-Fi Direct. The phones that carry it cannot open it.</p>
-              </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">Three or more phones see the same fingerprint.</p>
-                <p class="funnel__formula">phones that saw <var>f</var> &ge; 3</p>
-              </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">The first phone with a network uploads it.</p>
-                <p class="funnel__formula">upload(ballot, <var>f</var>)</p>
-              </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">The server checks the fingerprint still matches.</p>
-                <p class="funnel__formula">SHA-256(ballot received) = <var>f</var></p>
-                <p class="funnel__example" data-check="mesh-tamper">Change one digit, to <span data-n="changed-ballot">sealed-ballot-0043</span>, and it starts <span data-n="changed-fingerprint">1290701c</span>. The change is caught.</p>
-              </li>
-            </ol>
-          </div>
-        </article>
-
-        <article class="card funnel" id="funnel-tally" data-funnel data-funnel-label="Count" aria-labelledby="funnel-tally-title">
-          <div class="funnel__intro">
-            <h3 id="funnel-tally-title">Count without opening</h3>
-            <p>Add up every vote while every ballot stays sealed.</p>
-            <a class="funnel__link" href="#tally-demo-title">Try it live: the encrypted tally <span aria-hidden="true">&darr;</span></a>
-          </div>
-          <div class="funnel__shape">
-            <ol class="funnel__stages" role="list">
-              <li class="funnel__stage">
-                <p class="funnel__label">Sealed ballots arrive, still locked.</p>
-                <p class="funnel__formula">(<var>A</var><sub>1</sub>, <var>B</var><sub>1</sub>), (<var>A</var><sub>2</sub>, <var>B</var><sub>2</sub>), (<var>A</var><sub>3</sub>, <var>B</var><sub>3</sub>) &hellip;</p>
-              </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">Multiply them together, part by part.</p>
-                <p class="funnel__formula"><var>A</var> = <var>A</var><sub>1</sub> &middot; <var>A</var><sub>2</sub> &middot; <var>A</var><sub>3</sub> &hellip; and the same for <var>B</var></p>
-                <p class="funnel__example" data-check="tally-multiply">For example, three sealed ballots, two of them for this candidate: (<span data-n="a1">10</span>, <span data-n="b1">7</span>), (<span data-n="a2">4</span>, <span data-n="b2">2</span>) and (<span data-n="a3">20</span>, <span data-n="b3">11</span>) become (<span data-n="a">18</span>, <span data-n="b">16</span>).</p>
-              </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">This works because powers add up.</p>
-                <p class="funnel__formula"><var>g</var><sup><var>a</var></sup> &middot; <var>g</var><sup><var>b</var></sup> = <var>g</var><sup><var>a</var>+<var>b</var></sup></p>
-                <p class="funnel__example" data-check="tally-powers">For example, <span data-n="g">5</span><sup><span data-n="x">1</span></sup> &middot; <span data-n="g">5</span><sup><span data-n="y">0</span></sup> &middot; <span data-n="g">5</span><sup><span data-n="z">1</span></sup> = <span data-n="g">5</span><sup><span data-n="sum">2</span></sup>, which is <span data-n="result">2</span> on our clock of <span data-n="modulus">23</span>.</p>
-              </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">Only the total is opened.</p>
-                <p class="funnel__formula"><var>B</var> &divide; <var>A</var><sup><var>x</var></sup> = <var>g</var><sup>total</sup></p>
-                <p class="funnel__note"><var>x</var> is the secret key, shared between five guardians.</p>
-                <p class="funnel__example" data-check="tally-open">For example, with <var>x</var> = <span data-n="x">6</span>, (<span data-n="a">18</span>, <span data-n="b">16</span>) opens to <span data-n="g">5</span><sup><span data-n="total">2</span></sup>.</p>
-              </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">The total appears. No ballot was opened.</p>
-                <p class="funnel__formula" data-check="tally-total">total = <span data-n="total">2</span> votes</p>
-              </li>
-            </ol>
-          </div>
-        </article>
-
-        <article class="card funnel" id="funnel-guardians" data-funnel data-funnel-label="Guardians" aria-labelledby="funnel-guardians-title">
-          <div class="funnel__intro">
-            <h3 id="funnel-guardians-title">Five guardians, any three</h3>
-            <p>No single person holds the key that opens the count.</p>
-            <a class="funnel__link" href="#council-demo-title">Try it live: the guardians <span aria-hidden="true">&darr;</span></a>
-          </div>
-          <div class="funnel__shape">
-            <ol class="funnel__stages" role="list">
-              <li class="funnel__stage">
-                <p class="funnel__label">The key is hidden in a curve.</p>
-                <p class="funnel__formula"><var>f</var>(<var>x</var>) = <var>s</var> + <var>a</var><sub>1</sub><var>x</var> + <var>a</var><sub>2</sub><var>x</var><sup>2</sup></p>
-                <p class="funnel__note"><var>s</var> is the key. The other two numbers are random.</p>
-                <p class="funnel__example" data-check="curve">For example, counting on a clock of <span data-n="modulus">11</span> hours, <var>f</var>(<var>x</var>) = <span data-n="s">7</span> + <span data-n="a1">3</span><var>x</var> + <span data-n="a2">2</span><var>x</var><sup>2</sup>.</p>
-              </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">Each guardian gets one point.</p>
-                <p class="funnel__formula"><var>f</var>(1), <var>f</var>(2), <var>f</var>(3), <var>f</var>(4), <var>f</var>(5)</p>
-                <p class="funnel__example" data-check="points">In the example they get <span data-n="f1">1</span>, <span data-n="f2">10</span>, <span data-n="f3">1</span>, <span data-n="f4">7</span> and <span data-n="f5">6</span>.</p>
-              </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">Two points tell you nothing.</p>
-                <p class="funnel__formula">2 points fit a curve for every possible <var>s</var></p>
-                <p class="funnel__example" data-check="two-points">Guardians 1 and 2 could fit a curve for any key from <span data-n="lowest">0</span> to <span data-n="highest">10</span>.</p>
-              </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">Any three points rebuild the curve.</p>
-                <p class="funnel__formula">3 points fit exactly one curve</p>
-                <p class="funnel__example" data-check="three-points">Guardians <span data-n="first">1</span>, <span data-n="second">3</span> and <span data-n="third">5</span> rebuild it. So do any other three.</p>
-              </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">Read the key where the curve starts.</p>
-                <p class="funnel__formula"><var>s</var> = <var>f</var>(0)</p>
-                <p class="funnel__example" data-check="secret">In the example, <var>s</var> = <span data-n="s">7</span>.</p>
-              </li>
-            </ol>
-          </div>
-        </article>
-
-        <article class="card funnel" id="funnel-chain" data-funnel data-funnel-label="Check the count" aria-labelledby="funnel-chain-title">
-          <div class="funnel__intro">
-            <h3 id="funnel-chain-title">Check the count yourself</h3>
-            <p>Anyone can redo the hashing and see if a record was changed.</p>
-            <a class="funnel__link" href="#ledger-demo-title">Try it live: the record chain <span aria-hidden="true">&darr;</span></a>
-          </div>
-          <div class="funnel__shape">
-            <ol class="funnel__stages" role="list">
-              <li class="funnel__stage">
-                <p class="funnel__label">Records are written one after another.</p>
-                <p class="funnel__formula"><var>record</var><sub>1</sub>, <var>record</var><sub>2</sub>, <var>record</var><sub>3</sub> &hellip;</p>
-              </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">Each is hashed with the one before.</p>
-                <p class="funnel__formula"><var>h</var><sub><var>n</var></sub> = H(<var>h</var><sub><var>n</var>&minus;1</sub> &#8214; <var>record</var><sub><var>n</var></sub>)</p>
-                <p class="funnel__example" data-check="chain">For example, <span data-n="record1">Ballot 1 received</span>, <span data-n="record2">Ballot 2 received</span> and <span data-n="record3">Ballot 3 received</span> give fingerprints starting <span data-n="h1">fa76bb30</span>, <span data-n="h2">e392e346</span> and <span data-n="h3">fca0e9de</span>.</p>
-              </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">The last fingerprint is signed and published.</p>
-                <p class="funnel__formula">sign(<var>h</var><sub>last</sub>)</p>
-              </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">Anyone can redo the hashing.</p>
-                <p class="funnel__formula">every <var>h</var><sub><var>n</var></sub> comes out the same</p>
-              </li>
-              <li class="funnel__stage">
-                <p class="funnel__label">Change one record and the rest change.</p>
-                <p class="funnel__formula">one change &rArr; every later <var>h</var> is different</p>
-                <p class="funnel__example" data-check="chain-tamper">For example, change record 2 to <span data-n="changed-record2">Ballot 9 received</span> and the same three become <span data-n="h1">fa76bb30</span>, <span data-n="h2">37342c96</span> and <span data-n="h3">849d2162</span>.</p>
-              </li>
-            </ol>
+        <article class="card scene" id="scene-hashing" data-scene="hashing" data-scene-label="Hashing" aria-labelledby="avalanche-demo-title">
+          <h3 id="avalanche-demo-title" class="scene__title">One letter changes everything</h3>
+          <div class="scene__stage" data-scene-stage></div>
+          <p class="scene__caption" data-scene-caption aria-live="polite">Change one letter and about half of the SHA-256 fingerprint flips.</p>
+          <div class="scene__controls" data-scene-controls></div>
+          <div class="scene__trial demo" data-scene-trial>
+            <p class="scene__trial-hint">Change one letter and about half of the SHA-256 fingerprint flips.</p>
+            <div class="avalanche-demo" data-avalanche-demo>
+              <label class="visually-hidden" for="avalanche-input">Text to hash</label>
+              <input id="avalanche-input" class="avalanche-demo__input" type="text" value="Ballot sealed" maxlength="64" spellcheck="false" autocomplete="off" data-avalanche-input>
+              <div class="avalanche-demo__bits" data-avalanche-bits aria-hidden="true"></div>
+              <p class="avalanche-demo__digest" data-avalanche-digest></p>
+              <p class="avalanche-demo__changed" data-avalanche-changed aria-live="polite"></p>
+            </div>
           </div>
         </article>
       </div>
-    </div>
-  </section>
-
-  <section class="section demos-section" aria-label="Live demos">
-    <div class="container">
-<!-- partial:demos -->
-      <div class="bento">
-        <article class="card card--lit bento__wide demo" aria-labelledby="tally-demo-title">
-          <span class="card__index">Encrypted tally</span>
-          <h3 id="tally-demo-title">Count votes without opening them.</h3>
-          <p>Cast a few votes. Each one is encrypted the moment you press. The totals are added up while still sealed, then opened.</p>
-          <div class="tally-demo" data-tally-demo>
-            <div class="tally-demo__candidates">
-              <button class="tally-demo__vote" type="button" data-candidate="0"><span class="tally-demo__swatch tally-demo__swatch--blue" aria-hidden="true"></span>Vote for A. Okafor</button>
-              <button class="tally-demo__vote" type="button" data-candidate="1"><span class="tally-demo__swatch tally-demo__swatch--amber" aria-hidden="true"></span>Vote for B. Musa</button>
-            </div>
-            <ol class="tally-demo__ballots" data-tally-ballots aria-label="Sealed ballots"></ol>
-            <div class="tally-demo__running">
-              <p class="tally-demo__label">Running encrypted totals</p>
-              <p class="tally-demo__cipher" data-tally-cipher="0"><b>A. Okafor</b> <span>no ballots yet</span></p>
-              <p class="tally-demo__cipher" data-tally-cipher="1"><b>B. Musa</b> <span>no ballots yet</span></p>
-            </div>
-            <div class="tally-demo__actions">
-              <button class="button" type="button" data-tally-open disabled>Open the totals</button>
-              <button class="button button--ghost" type="button" data-tally-reset>Start again</button>
-            </div>
-            <p class="tally-demo__result" data-tally-result aria-live="polite"></p>
-          </div>
-          <p class="demo__note">Exponential ElGamal, with one key held by your browser. In Qubism the key is shared between five guardians.</p>
-        </article>
-
-        <article class="card demo" aria-labelledby="council-demo-title">
-          <span class="card__index">Threshold key</span>
-          <h3 id="council-demo-title">Five guardians. Any three.</h3>
-          <p>A secret is split between five guardians. Pick any three to open it. Two learn nothing.</p>
-          <div class="council-demo" data-council-demo>
-            <div class="council-demo__guardians" data-council-guardians role="group" aria-label="Guardians"></div>
-            <p class="council-demo__readout" data-council-readout aria-live="polite">Choose guardians</p>
-          </div>
-        </article>
-
-        <article class="card demo" aria-labelledby="ledger-demo-title">
-          <span class="card__index">Tamper evidence</span>
-          <h3 id="ledger-demo-title">Change one record. Watch it break.</h3>
-          <p>Each entry carries the fingerprint of the one before. Edit any entry to see where the chain breaks.</p>
-          <div class="ledger-demo" data-ledger-demo>
-            <ol class="ledger-demo__entries" data-ledger-entries></ol>
-            <p class="ledger-demo__status" data-ledger-status aria-live="polite">Building the record&hellip;</p>
-          </div>
-        </article>
-
-        <article class="card bento__wide demo" aria-labelledby="avalanche-demo-title">
-          <span class="card__index">Hashing</span>
-          <h3 id="avalanche-demo-title">One letter changes everything.</h3>
-          <p>Change one letter and about half of the SHA-256 fingerprint flips.</p>
-          <div class="avalanche-demo" data-avalanche-demo>
-            <label class="visually-hidden" for="avalanche-input">Text to hash</label>
-            <input id="avalanche-input" class="avalanche-demo__input" type="text" value="Ballot sealed" maxlength="64" spellcheck="false" autocomplete="off" data-avalanche-input>
-            <div class="avalanche-demo__bits" data-avalanche-bits aria-hidden="true"></div>
-            <p class="avalanche-demo__digest" data-avalanche-digest></p>
-            <p class="avalanche-demo__changed" data-avalanche-changed aria-live="polite"></p>
-          </div>
-        </article>
-      </div>
-<!-- /partial:demos -->
     </div>
   </section>
 

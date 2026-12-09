@@ -1,20 +1,20 @@
 /**
- * The row of buttons that chooses which funnel is shown. Each button is a
+ * The row of buttons that chooses which scene is shown. Each button is a
  * toggle (aria-pressed) and exactly one is pressed. The row is built here,
- * not written in the page, because without JavaScript every funnel is shown
- * and a row of buttons that does nothing would only confuse.
+ * not written in the page, because without JavaScript every scene's steps
+ * are shown as text and a row of buttons that does nothing would only confuse.
  */
 
-import { indexAfterKey } from './funnel-keys.js';
+import { indexAfterKey } from './picker-keys.js';
 
 /**
- * @param {HTMLElement[]} panels  The funnels, in order. Each names its button in data-funnel-label.
- * @param {(index: number) => void} onChoose  Called with the index of the funnel the visitor picked.
+ * @param {HTMLElement[]} panels  The scene panels, in order. Each names its button in data-scene-label.
+ * @param {(index: number) => void} onChoose  Called with the index of the scene the visitor picked.
  * @returns {{element: HTMLElement, buttons: HTMLButtonElement[]}}
  */
 export function buildPicker(panels, onChoose) {
   const element = document.createElement('div');
-  element.className = 'funnel-picker';
+  element.className = 'scene-picker';
   element.setAttribute('role', 'group');
   element.setAttribute('aria-label', 'Choose what to watch');
 
@@ -39,8 +39,8 @@ export function showPressedButton(picker, chosenIndex, { smooth }) {
 function createPickerButton(panel, index, onChoose) {
   const button = document.createElement('button');
   button.type = 'button';
-  button.className = 'funnel-picker__button';
-  button.textContent = panel.dataset.funnelLabel;
+  button.className = 'scene-picker__button';
+  button.textContent = panel.dataset.sceneLabel;
   button.setAttribute('aria-pressed', 'false');
   button.addEventListener('click', () => onChoose(index));
   return button;

@@ -1,0 +1,50 @@
+/*
+ * The "guardians" scene on /try (assets/js/scenes/library/guardians-scene.js): styles only
+ * this scene needs. Shared parts are styled in pages/try-scenes.css.
+ */
+
+/* The graph's two edges and the ticks under the guardians. */
+.guardians-axis {
+  fill: none;
+  stroke: var(--scene-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The secret curve, amber like the key it hides. */
+.guardians-curve {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+/* Possible curves through two points: thin and quiet, there are many. */
+.guardians-candidate {
+  fill: none;
+  stroke: color-mix(in srgb, var(--blue) 70%, transparent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* The one curve three points fit: green, "found". */
+.guardians-rebuilt {
+  fill: none;
+  stroke: var(--state-good);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+/* Where the key meets the left edge. */
+.guardians-key-dot {
+  fill: var(--amber);
+  stroke: var(--scene-ink);
+  stroke-width: 2;
+}
+
+/* A guardian's point; its colour comes from a tone class. */
+.guardians-point {
+  stroke: var(--scene-ink);
+  stroke-width: 2.5;
+}
