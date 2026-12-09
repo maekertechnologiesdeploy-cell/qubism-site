@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="/assets/css/pages/inner.css">
 <link rel="stylesheet" href="/assets/css/demos.css">
 <link rel="stylesheet" href="/assets/css/pages/try.css">
+<link rel="stylesheet" href="/assets/css/pages/maths-funnels.css">
 <script type="module" src="/assets/js/pages/try.js"></script>
 </head>
 <body class="page-try">
@@ -84,6 +85,263 @@
       <p class="eyebrow" data-reveal>Try it yourself</p>
       <h1 id="page-title" class="page-hero__title" data-split>The maths, live.</h1>
       <p class="lead" data-reveal data-delay="0.1">Real cryptography, running in your browser. Nothing is sent anywhere.</p>
+    </div>
+  </section>
+
+  <section class="section funnels-section" aria-labelledby="funnels-title" data-funnels>
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Step by step</p>
+        <h2 id="funnels-title" class="section-title" data-split>How the maths works.</h2>
+        <p class="lead" data-reveal data-delay="0.1">Seven ideas, each squeezed down to one small answer. Pick one and watch it fall.</p>
+      </div>
+
+      <div class="funnel-list">
+        <article class="card funnel" id="funnel-passkeys" data-funnel data-funnel-label="Sign in" aria-labelledby="funnel-passkeys-title">
+          <div class="funnel__intro">
+            <h3 id="funnel-passkeys-title">Sign in with your phone</h3>
+            <p>No password to remember, and none to steal.</p>
+          </div>
+          <div class="funnel__shape">
+            <ol class="funnel__stages" role="list">
+              <li class="funnel__stage">
+                <p class="funnel__label">The server sends a fresh challenge.</p>
+                <p class="funnel__formula"><var>c</var> = a new random number, used once</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">Your phone signs it. The key stays put.</p>
+                <p class="funnel__formula"><var>s</var> = sign(<var>k</var><sub>private</sub>, <var>c</var>)</p>
+                <p class="funnel__note">The private key <var>k</var> never leaves your phone.</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">Only the signature travels back.</p>
+                <p class="funnel__formula">phone &rarr; server: <var>s</var></p>
+                <p class="funnel__note">No password is sent, so none can be copied on the way.</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">The server checks it with your public key.</p>
+                <p class="funnel__formula">check(<var>K</var><sub>public</sub>, <var>c</var>, <var>s</var>) = yes</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">It matches. You are in.</p>
+                <p class="funnel__formula"><var>s</var> fits <var>K</var><sub>public</sub> &rArr; signed in</p>
+              </li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="card funnel" id="funnel-seal" data-funnel data-funnel-label="Seal a vote" aria-labelledby="funnel-seal-title">
+          <div class="funnel__intro">
+            <h3 id="funnel-seal-title">Seal your vote</h3>
+            <p>Your choice is locked before it leaves your phone.</p>
+            <a class="funnel__link" href="#tally-demo-title">Try it live: the encrypted tally <span aria-hidden="true">&darr;</span></a>
+          </div>
+          <div class="funnel__shape">
+            <ol class="funnel__stages" role="list">
+              <li class="funnel__stage">
+                <p class="funnel__label">Your choice becomes 0 or 1.</p>
+                <p class="funnel__formula"><var>m</var> = 0 or 1</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">Pick a random number, just once.</p>
+                <p class="funnel__formula"><var>r</var> = a fresh random number</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">Lock it with the election's public key.</p>
+                <p class="funnel__formula">(<var>g</var><sup><var>r</var></sup>, <var>g</var><sup><var>m</var></sup> &middot; <var>h</var><sup><var>r</var></sup>)</p>
+                <p class="funnel__note"><var>h</var> is the election's public key. <var>g</var> is a fixed starting number.</p>
+                <p class="funnel__example" data-check="seal">For example, counting on a clock of <span data-n="modulus">23</span> hours, with <var>g</var> = <span data-n="g">5</span>, <var>h</var> = <span data-n="h">8</span>, <var>m</var> = <span data-n="m">1</span> and <var>r</var> = <span data-n="r">3</span>, you get (<span data-n="a">10</span>, <span data-n="b">7</span>).</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">Proof it is 0 or 1, not which.</p>
+                <p class="funnel__formula"><var>m</var> is 0 or 1, proved without saying which</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">The result looks like random numbers.</p>
+                <p class="funnel__formula">(<var>A</var>, <var>B</var>) means nothing to anyone else</p>
+                <p class="funnel__example" data-check="seal-again">Seal the same vote with <var>r</var> = <span data-n="r">4</span> and you get (<span data-n="a">4</span>, <span data-n="b">10</span>). Same choice, different numbers.</p>
+              </li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="card funnel" id="funnel-nullifier" data-funnel data-funnel-label="One vote each" aria-labelledby="funnel-nullifier-title">
+          <div class="funnel__intro">
+            <h3 id="funnel-nullifier-title">One person, one vote</h3>
+            <p>You are counted once, without saying who you are.</p>
+            <a class="funnel__link" href="#avalanche-demo-title">Try it live: hashing <span aria-hidden="true">&darr;</span></a>
+          </div>
+          <div class="funnel__shape">
+            <ol class="funnel__stages" role="list">
+              <li class="funnel__stage">
+                <p class="funnel__label">Two things go in.</p>
+                <p class="funnel__formula"><var>s</var>, a secret only your phone holds, and <var>e</var>, the election's ID</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">They are mixed together in a hash.</p>
+                <p class="funnel__formula"><var>t</var> = H(<var>s</var> &#8214; <var>e</var>)</p>
+                <p class="funnel__note">H is a one-way mixer: it is built so you cannot run it backwards. &#8214; means joined together.</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">One tag comes out. Always the same one.</p>
+                <p class="funnel__formula">same person + same election = same <var>t</var></p>
+                <p class="funnel__example" data-check="nullifier">For example, H(<span data-n="secret">phone-482</span> &#8214; <span data-n="election">election-17</span>) starts <span data-n="tag">1e525948</span> every time. In <span data-n="other-election">election-18</span> it starts <span data-n="other-tag">bd3c0665</span>.</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">A tag seen before is refused.</p>
+                <p class="funnel__formula"><var>t</var> already on the list &rArr; refused</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">Counted once. The tag says nothing about you.</p>
+                <p class="funnel__formula"><var>t</var> is new &rArr; counted</p>
+              </li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="card funnel" id="funnel-mesh" data-funnel data-funnel-label="No signal" aria-labelledby="funnel-mesh-title">
+          <div class="funnel__intro">
+            <h3 id="funnel-mesh-title">Vote with no signal</h3>
+            <p>Your ballot hops from phone to phone until one finds a network.</p>
+            <a class="funnel__link" href="#avalanche-demo-title">Try it live: hashing <span aria-hidden="true">&darr;</span></a>
+          </div>
+          <div class="funnel__shape">
+            <ol class="funnel__stages" role="list">
+              <li class="funnel__stage">
+                <p class="funnel__label">Your sealed ballot gets a fingerprint.</p>
+                <p class="funnel__formula"><var>f</var> = SHA-256(ballot)</p>
+                <p class="funnel__example" data-check="mesh-fingerprint">For example, the fingerprint of <span data-n="ballot">sealed-ballot-0042</span> starts <span data-n="fingerprint">28e65bf6</span>.</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">Nearby phones carry it, hand to hand.</p>
+                <p class="funnel__formula">phone &rarr; phone &rarr; phone</p>
+                <p class="funnel__note">Over Bluetooth or Wi-Fi Direct. The phones that carry it cannot open it.</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">Three or more phones see the same fingerprint.</p>
+                <p class="funnel__formula">phones that saw <var>f</var> &ge; 3</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">The first phone with a network uploads it.</p>
+                <p class="funnel__formula">upload(ballot, <var>f</var>)</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">The server checks the fingerprint still matches.</p>
+                <p class="funnel__formula">SHA-256(ballot received) = <var>f</var></p>
+                <p class="funnel__example" data-check="mesh-tamper">Change one digit, to <span data-n="changed-ballot">sealed-ballot-0043</span>, and it starts <span data-n="changed-fingerprint">1290701c</span>. The change is caught.</p>
+              </li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="card funnel" id="funnel-tally" data-funnel data-funnel-label="Count" aria-labelledby="funnel-tally-title">
+          <div class="funnel__intro">
+            <h3 id="funnel-tally-title">Count without opening</h3>
+            <p>Add up every vote while every ballot stays sealed.</p>
+            <a class="funnel__link" href="#tally-demo-title">Try it live: the encrypted tally <span aria-hidden="true">&darr;</span></a>
+          </div>
+          <div class="funnel__shape">
+            <ol class="funnel__stages" role="list">
+              <li class="funnel__stage">
+                <p class="funnel__label">Sealed ballots arrive, still locked.</p>
+                <p class="funnel__formula">(<var>A</var><sub>1</sub>, <var>B</var><sub>1</sub>), (<var>A</var><sub>2</sub>, <var>B</var><sub>2</sub>), (<var>A</var><sub>3</sub>, <var>B</var><sub>3</sub>) &hellip;</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">Multiply them together, part by part.</p>
+                <p class="funnel__formula"><var>A</var> = <var>A</var><sub>1</sub> &middot; <var>A</var><sub>2</sub> &middot; <var>A</var><sub>3</sub> &hellip; and the same for <var>B</var></p>
+                <p class="funnel__example" data-check="tally-multiply">For example, three sealed ballots, two of them for this candidate: (<span data-n="a1">10</span>, <span data-n="b1">7</span>), (<span data-n="a2">4</span>, <span data-n="b2">2</span>) and (<span data-n="a3">20</span>, <span data-n="b3">11</span>) become (<span data-n="a">18</span>, <span data-n="b">16</span>).</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">This works because powers add up.</p>
+                <p class="funnel__formula"><var>g</var><sup><var>a</var></sup> &middot; <var>g</var><sup><var>b</var></sup> = <var>g</var><sup><var>a</var>+<var>b</var></sup></p>
+                <p class="funnel__example" data-check="tally-powers">For example, <span data-n="g">5</span><sup><span data-n="x">1</span></sup> &middot; <span data-n="g">5</span><sup><span data-n="y">0</span></sup> &middot; <span data-n="g">5</span><sup><span data-n="z">1</span></sup> = <span data-n="g">5</span><sup><span data-n="sum">2</span></sup>, which is <span data-n="result">2</span> on our clock of <span data-n="modulus">23</span>.</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">Only the total is opened.</p>
+                <p class="funnel__formula"><var>B</var> &divide; <var>A</var><sup><var>x</var></sup> = <var>g</var><sup>total</sup></p>
+                <p class="funnel__note"><var>x</var> is the secret key, shared between five guardians.</p>
+                <p class="funnel__example" data-check="tally-open">For example, with <var>x</var> = <span data-n="x">6</span>, (<span data-n="a">18</span>, <span data-n="b">16</span>) opens to <span data-n="g">5</span><sup><span data-n="total">2</span></sup>.</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">The total appears. No ballot was opened.</p>
+                <p class="funnel__formula" data-check="tally-total">total = <span data-n="total">2</span> votes</p>
+              </li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="card funnel" id="funnel-guardians" data-funnel data-funnel-label="Guardians" aria-labelledby="funnel-guardians-title">
+          <div class="funnel__intro">
+            <h3 id="funnel-guardians-title">Five guardians, any three</h3>
+            <p>No single person holds the key that opens the count.</p>
+            <a class="funnel__link" href="#council-demo-title">Try it live: the guardians <span aria-hidden="true">&darr;</span></a>
+          </div>
+          <div class="funnel__shape">
+            <ol class="funnel__stages" role="list">
+              <li class="funnel__stage">
+                <p class="funnel__label">The key is hidden in a curve.</p>
+                <p class="funnel__formula"><var>f</var>(<var>x</var>) = <var>s</var> + <var>a</var><sub>1</sub><var>x</var> + <var>a</var><sub>2</sub><var>x</var><sup>2</sup></p>
+                <p class="funnel__note"><var>s</var> is the key. The other two numbers are random.</p>
+                <p class="funnel__example" data-check="curve">For example, counting on a clock of <span data-n="modulus">11</span> hours, <var>f</var>(<var>x</var>) = <span data-n="s">7</span> + <span data-n="a1">3</span><var>x</var> + <span data-n="a2">2</span><var>x</var><sup>2</sup>.</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">Each guardian gets one point.</p>
+                <p class="funnel__formula"><var>f</var>(1), <var>f</var>(2), <var>f</var>(3), <var>f</var>(4), <var>f</var>(5)</p>
+                <p class="funnel__example" data-check="points">In the example they get <span data-n="f1">1</span>, <span data-n="f2">10</span>, <span data-n="f3">1</span>, <span data-n="f4">7</span> and <span data-n="f5">6</span>.</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">Two points tell you nothing.</p>
+                <p class="funnel__formula">2 points fit a curve for every possible <var>s</var></p>
+                <p class="funnel__example" data-check="two-points">Guardians 1 and 2 could fit a curve for any key from <span data-n="lowest">0</span> to <span data-n="highest">10</span>.</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">Any three points rebuild the curve.</p>
+                <p class="funnel__formula">3 points fit exactly one curve</p>
+                <p class="funnel__example" data-check="three-points">Guardians <span data-n="first">1</span>, <span data-n="second">3</span> and <span data-n="third">5</span> rebuild it. So do any other three.</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">Read the key where the curve starts.</p>
+                <p class="funnel__formula"><var>s</var> = <var>f</var>(0)</p>
+                <p class="funnel__example" data-check="secret">In the example, <var>s</var> = <span data-n="s">7</span>.</p>
+              </li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="card funnel" id="funnel-chain" data-funnel data-funnel-label="Check the count" aria-labelledby="funnel-chain-title">
+          <div class="funnel__intro">
+            <h3 id="funnel-chain-title">Check the count yourself</h3>
+            <p>Anyone can redo the hashing and see if a record was changed.</p>
+            <a class="funnel__link" href="#ledger-demo-title">Try it live: the record chain <span aria-hidden="true">&darr;</span></a>
+          </div>
+          <div class="funnel__shape">
+            <ol class="funnel__stages" role="list">
+              <li class="funnel__stage">
+                <p class="funnel__label">Records are written one after another.</p>
+                <p class="funnel__formula"><var>record</var><sub>1</sub>, <var>record</var><sub>2</sub>, <var>record</var><sub>3</sub> &hellip;</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">Each is hashed with the one before.</p>
+                <p class="funnel__formula"><var>h</var><sub><var>n</var></sub> = H(<var>h</var><sub><var>n</var>&minus;1</sub> &#8214; <var>record</var><sub><var>n</var></sub>)</p>
+                <p class="funnel__example" data-check="chain">For example, <span data-n="record1">Ballot 1 received</span>, <span data-n="record2">Ballot 2 received</span> and <span data-n="record3">Ballot 3 received</span> give fingerprints starting <span data-n="h1">fa76bb30</span>, <span data-n="h2">e392e346</span> and <span data-n="h3">fca0e9de</span>.</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">The last fingerprint is signed and published.</p>
+                <p class="funnel__formula">sign(<var>h</var><sub>last</sub>)</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">Anyone can redo the hashing.</p>
+                <p class="funnel__formula">every <var>h</var><sub><var>n</var></sub> comes out the same</p>
+              </li>
+              <li class="funnel__stage">
+                <p class="funnel__label">Change one record and the rest change.</p>
+                <p class="funnel__formula">one change &rArr; every later <var>h</var> is different</p>
+                <p class="funnel__example" data-check="chain-tamper">For example, change record 2 to <span data-n="changed-record2">Ballot 9 received</span> and the same three become <span data-n="h1">fa76bb30</span>, <span data-n="h2">37342c96</span> and <span data-n="h3">849d2162</span>.</p>
+              </li>
+            </ol>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
