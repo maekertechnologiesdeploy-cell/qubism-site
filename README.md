@@ -10,9 +10,13 @@ address until Qubism has its own domain. The Maeker Technologies website is a se
     sign in on a real phone, and
   - open **links** on this address in the app (`delegate_permission/common.handle_all_urls`).
   Android only reads it at exactly `https://qubism.maekertechnologies.com/.well-known/assetlinks.json`.
-- `index.html`: a short front page.
 - `.well-known/qubism-signing-keys.json`: the fingerprint of each Qubism server's signing keys (below).
-- `vercel.json`: serves both files as `application/json` with a short cache, and adds two safety headers.
+- `privacy.html` and `delete-account.html`: the voter app's privacy policy and account-deletion page. Google Play
+  links to both (`/privacy`, `/delete-account`). Their text is hand-edited: edit the words between `<main>` and
+  `</main>` directly.
+- The Qubism website (below): `index.html`, `technology.html`, `apps.html`, `verify.html`, `legal.html`, `404.html`.
+- `vercel.json`: serves the two `.well-known` files as `application/json` with a short cache (the signing keys readable
+  from any origin), and adds safety headers to everything, including a strict Content-Security-Policy.
 
 ## When to change `assetlinks.json`
 
@@ -53,3 +57,36 @@ exists to check.
 
 Put the same file on the new domain and change the server's passkey address (`QUBISM_APP_ACCOUNT_WEBAUTHN_RP_ID`).
 Passkeys belong to a web address, so voters make a new one once.
+
+## The website
+
+Plain HTML, CSS and JavaScript with no build step: the `.html` files at the root are what Vercel serves, and a push to
+`main` goes live a minute or two later. `cleanUrls` serves `technology.html` at `/technology`.
+
+| Path | What it is |
+| --- | --- |
+| `partials/` | Pieces shared by several pages: the head, header and footer, the demo cards, the voter-app phone |
+| `tools/sync-partials.mjs` | Copies `partials/` into every page between `<!-- partial:NAME -->` markers. Run it after editing a partial |
+| `assets/css/` | `tokens.css` (colours, type, spacing) up to `components.css`; one stylesheet per page in `pages/` |
+| `assets/js/site.js` | Starts what every page shares: header, menu, cursor, reveal animations |
+| `assets/js/home/`, `assets/js/voxel/` | The home page and its three.js cube stage (`assets/vendor/three`, MIT) |
+| `assets/js/crypto/`, `assets/js/demos/` | The live demos: real ElGamal, Shamir sharing and SHA-256, run in the visitor's browser |
+| `assets/media/` | NASA's Earth at night (public domain), screenshots of the live portal and console, the share image |
+| `tests/` | Unit tests for the demos and shapes, and `site-integrity.test.mjs` (below) |
+| `tools/serve-local.mjs` | A local stand-in for Vercel: clean URLs, the `vercel.json` headers, the 404 page |
+
+Before pushing:
+
+```
+node tools/sync-partials.mjs
+node --test "tests/**/*.test.mjs"
+node tools/serve-local.mjs          # then open http://127.0.0.1:4173
+```
+
+`site-integrity.test.mjs` fails if a `.well-known` file stops being valid or loses its headers, if a page has inline
+script or style (the Content-Security-Policy would block it), loads anything from another site, links to a file that
+does not exist, drops the legal links, falls out of step with `partials/`, or uses a word that claims more than the
+project can stand behind (for example "certified" or "unhackable").
+
+The site sets no cookies and loads nothing from third parties; `legal.html` says so publicly, and the tests hold it to
+that. Credits for the footage, map data, typefaces and three.js are on `legal.html`.
