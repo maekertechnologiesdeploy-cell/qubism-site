@@ -67,10 +67,12 @@ Plain HTML, CSS and JavaScript with no build step: the `.html` files at the root
 | --- | --- |
 | `partials/` | Pieces shared by several pages: the head, header and footer, the demo cards, the voter-app phone |
 | `tools/sync-partials.mjs` | Copies `partials/` into every page between `<!-- partial:NAME -->` markers. Run it after editing a partial |
-| `assets/css/` | `tokens.css` (colours, type, spacing) up to `components.css`; one stylesheet per page in `pages/` |
-| `assets/js/site.js` | Starts what every page shares: header, menu, the light on cards, reveal animations |
-| `assets/js/home/`, `assets/js/voxel/` | The home page and its three.js cube stage (`assets/vendor/three`, MIT) |
+| `assets/css/` | `tokens.css` (colours, type, spacing, and both themes) up to `components.css`; one stylesheet per page, or per home-page section, in `pages/` |
+| `assets/js/boot.js`, `assets/js/chrome/theme-switch.js` | The light and dark themes. `boot.js` puts back the visitor's choice before the page paints; the switch in the header changes and saves it |
+| `assets/js/site.js` | Starts what every page shares: header, menu, theme switch, the light on cards, reveal animations |
+| `assets/js/home/`, `assets/js/voxel/` | The home page and its three.js cube stage (`assets/vendor/three`, MIT). `mesh-network.js` is the map and route behind "Watch a vote find its way" (tested by `tests/mesh-network.test.mjs`), `mesh-map.js` draws it and `mesh-demo.js` plays it; `anchor-cube.js` turns the Privacy, Security, Transparency cube |
 | `assets/js/crypto/`, `assets/js/demos/` | The live demos on `/try`: real ElGamal, Shamir sharing and SHA-256, run in the visitor's browser |
+| `assets/js/funnels/`, `assets/css/pages/maths-funnels.css` | The "How the maths works" funnels on `/try`: one use case at a time, an amber cube falling through its stages. Every worked-example number in `try.html` is recomputed by `tests/maths-funnels.test.mjs` |
 | `assets/media/` | NASA's Earth at night (public domain), screenshots of the live portal and console, the share image |
 | `tests/` | Unit tests for the demos and shapes, and `site-integrity.test.mjs` (below) |
 | `tools/serve-local.mjs` | A local stand-in for Vercel: clean URLs, the `vercel.json` headers, the 404 page |
@@ -86,7 +88,15 @@ node tools/serve-local.mjs          # then open http://127.0.0.1:4173
 `site-integrity.test.mjs` fails if a `.well-known` file stops being valid or loses its headers, if a page has inline
 script or style (the Content-Security-Policy would block it), loads anything from another site, links to a file that
 does not exist, drops the legal links, falls out of step with `partials/`, or uses a word that claims more than the
-project can stand behind (for example "certified" or "unhackable").
+project can stand behind (for example "certified" or "unhackable"). It also checks that `boot.js` and the theme switch
+use the same saved-theme key.
+
+### Themes
+
+Every colour that changes with the theme is a token: the dark set on `:root, .theme-dark` in `tokens.css`, the light
+set on `:root[data-theme='light']`. A section with the class `theme-dark` (the globe, the night video) stays dark in
+both themes. A page stylesheet that needs its own theme colour declares it the same way, at the top of the file. Check
+a change in both themes: the switch is the sun and moon button in the header.
 
 The site sets no cookies and loads nothing from third parties; `legal.html` says so publicly, and the tests hold it to
 that. Credits for the footage, map data, typefaces and three.js are on `legal.html`.
