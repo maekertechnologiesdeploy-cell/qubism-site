@@ -1,0 +1,511 @@
+/*
+ * The home page, top to bottom. The voxel canvas sits fixed behind all of
+ * it (chrome.css); sections leave room on the right for the shape where the
+ * stage needs it.
+ */
+
+/* ---------- 1. Hero ---------- */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding-top: var(--header-height);
+}
+
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-5);
+  padding-block: var(--space-8) var(--space-6);
+}
+
+.hero__title {
+  max-width: 11.5ch;
+  font-size: var(--fs-hero);
+  font-weight: 500;
+  line-height: 0.98;
+}
+
+.hero__lead {
+  max-width: 38ch;
+}
+
+.hero__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-5);
+  padding-bottom: var(--space-6);
+}
+
+.hero__cipher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  max-width: min(60ch, 70vw);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
+}
+
+.hero__cipher-label {
+  color: var(--amber);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.hero__scroll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hero__scroll i {
+  position: relative;
+  width: 1px;
+  height: 56px;
+  background: var(--line-strong);
+  overflow: hidden;
+}
+
+.hero__scroll i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--amber);
+  animation: scroll-drip 2.2s var(--ease-in-out) infinite;
+}
+
+@keyframes scroll-drip {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(100%); }
+}
+
+@media (max-width: 760px) {
+  /*
+   * The Q floats above the words on a phone (the "hero" narrow layout in
+   * voxel-layouts.js puts it in the top third); keep the words below it.
+   */
+  .hero__inner {
+    justify-content: flex-end;
+    padding-top: 30svh;
+  }
+
+  .hero__cipher {
+    display: none;
+  }
+}
+
+/* ---------- Marquee band ---------- */
+
+.marquee-band {
+  padding: var(--space-5) 0;
+  border-block: 1px solid var(--line);
+  background: rgba(7, 12, 24, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* ---------- 2. Manifesto ---------- */
+
+.manifesto {
+  position: relative;
+  height: 190vh;
+}
+
+.manifesto__sticky {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.manifesto__text {
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4.6vw, 4.6rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+
+.manifesto__text strong {
+  font-weight: 500;
+}
+
+/* ---------- 3. Journey ---------- */
+
+.journey {
+  position: relative;
+}
+
+.journey__head {
+  padding-top: var(--space-10);
+  padding-bottom: var(--space-6);
+  text-align: center;
+}
+
+.journey__head .eyebrow {
+  justify-content: center;
+}
+
+.journey__title {
+  font-size: var(--fs-mega);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+}
+
+.chapter {
+  min-height: 110vh;
+  display: flex;
+  align-items: center;
+}
+
+.chapter__inner {
+  display: grid;
+}
+
+.chapter__text {
+  max-width: 560px;
+  padding: var(--space-7) var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(11, 19, 36, 0.78), rgba(7, 12, 24, 0.55));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.chapter__number {
+  margin-bottom: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.chapter__title {
+  margin-bottom: var(--space-5);
+  font-size: var(--fs-h2);
+}
+
+.chapter__body {
+  margin-bottom: var(--space-5);
+  color: var(--text-soft);
+}
+
+@media (max-width: 760px) {
+  /* On a phone the shape sits in the top half; the card in the lower half. */
+  .chapter {
+    align-items: flex-end;
+    padding-bottom: 8vh;
+  }
+
+  .chapter__text {
+    padding: var(--space-6) var(--space-5);
+  }
+}
+
+/* ---------- 4. The mathematics ---------- */
+
+.mathematics {
+  background: linear-gradient(180deg, transparent, rgba(4, 7, 15, 0.7) 15%, rgba(4, 7, 15, 0.7) 85%, transparent);
+}
+
+/* ---------- 5. The continent (scroll-driven globe) ---------- */
+
+.continent {
+  position: relative;
+  height: 320vh;
+}
+
+.continent__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 55%, rgba(47, 91, 255, 0.12), transparent 60%), var(--ground-0);
+}
+
+.continent__globe {
+  position: absolute;
+  width: min(92vh, 92vw);
+  height: min(92vh, 92vw);
+  /* The footage is square with a black surround; blend it into the page. */
+  mask-image: radial-gradient(circle, #000 58%, transparent 71%);
+}
+
+.continent__captions {
+  position: relative;
+  height: 100%;
+  pointer-events: none;
+}
+
+.continent__caption {
+  position: absolute;
+  left: 0;
+  bottom: 14vh;
+  display: grid;
+  gap: var(--space-2);
+  max-width: 16ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out), filter 0.8s var(--ease-out);
+}
+
+.continent__caption .eyebrow {
+  margin: 0;
+}
+
+/* With scripts, captions take turns as the globe turns (globe-scrub.js). */
+.js .continent__caption:not(.is-active) {
+  opacity: 0;
+  transform: translateY(30px);
+  filter: blur(10px);
+}
+
+/* Without scripts: the last caption over a still of Africa. */
+html:not(.js) .continent__caption:not(:last-child) {
+  display: none;
+}
+
+html:not(.js) .continent__globe {
+  background: url('/assets/media/globe/f066.webp') center / contain no-repeat;
+}
+
+.continent__credit {
+  position: absolute;
+  right: var(--gutter);
+  bottom: var(--space-5);
+  max-width: 34ch;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  text-align: right;
+}
+
+/* ---------- 6. Nigeria ---------- */
+
+.nigeria {
+  min-height: 110vh;
+  display: flex;
+  align-items: center;
+}
+
+.nigeria__text {
+  max-width: 600px;
+  padding: var(--space-7) var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(11, 19, 36, 0.82), rgba(7, 12, 24, 0.6));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.nigeria__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-6);
+  margin: var(--space-6) 0 var(--space-4);
+}
+
+.nigeria__facts dt {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.9rem);
+  white-space: nowrap;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  color: var(--amber);
+}
+
+.nigeria__facts dd {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.nigeria__source {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+@media (max-width: 760px) {
+  .nigeria {
+    align-items: flex-end;
+    padding-bottom: 6vh;
+  }
+
+  .nigeria__text {
+    padding: var(--space-6) var(--space-5);
+  }
+}
+
+/* ---------- 7. Showcase: its styles are in demos.css (the apps page shows it too). ---------- */
+
+/* ---------- 8. Figures ---------- */
+
+.figures {
+  padding-block: var(--space-8);
+}
+
+/* ---------- 9. Night band ---------- */
+
+.night-band {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.night-band__video {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+}
+
+.night-band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, var(--ground-1) 0%, transparent 25%, transparent 70%, var(--ground-1) 100%),
+    linear-gradient(90deg, rgba(4, 7, 15, 0.85), transparent 70%);
+}
+
+.night-band__title {
+  max-width: 12ch;
+  margin-bottom: var(--space-5);
+  font-size: var(--fs-mega);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+}
+
+.night-band__credit {
+  position: absolute;
+  right: var(--gutter);
+  bottom: var(--space-5);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
+/* ---------- 10. Status ---------- */
+
+.status {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.status__text {
+  max-width: 680px;
+}
+
+.status__columns {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-7);
+}
+
+@media (min-width: 700px) {
+  .status__columns {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.status__columns > div {
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: rgba(7, 12, 24, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.status__columns h3 {
+  margin-bottom: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.status__columns ul {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-soft);
+}
+
+.status__columns li {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.status__columns li::before {
+  content: '';
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  margin-top: 0.6em;
+  background: var(--blue-top);
+}
+
+/* ---------- 11. Final call ---------- */
+
+.final-call {
+  text-align: center;
+}
+
+.final-call__inner {
+  display: grid;
+  justify-items: center;
+}
+
+.final-call__inner .eyebrow {
+  justify-content: center;
+}
+
+.final-call__title {
+  max-width: 14ch;
+  margin-bottom: var(--space-5);
+  font-size: var(--fs-mega);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+}
+
+.final-call .lead {
+  margin-bottom: var(--space-6);
+}
+
+.final-call__buttons {
+  justify-content: center;
+}

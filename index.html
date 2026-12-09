@@ -1,25 +1,470 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Qubism</title>
-  <style>
-    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; min-height: 100vh;
-           display: grid; place-items: center; background: #0f1720; color: #e8eef5; }
-    main { max-width: 34rem; padding: 2rem; line-height: 1.6; }
-    h1 { font-size: 2rem; margin: 0 0 .5rem; }
-    p { color: #b7c3d0; }
-    a { color: #7cc4ff; }
-  </style>
+<!-- partial:head-common -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070c18">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/unbounded-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/chrome.css">
+<link rel="stylesheet" href="/assets/css/components.css">
+<link rel="stylesheet" href="/assets/css/motion.css">
+<script src="/assets/js/boot.js"></script>
+<script type="module" src="/assets/js/site.js"></script>
+<!-- /partial:head-common -->
+<title>Qubism: every vote, sealed in mathematics</title>
+<meta name="description" content="Qubism is an election system in development at Maeker Technologies, Abuja. Ballots are encrypted on the voter's phone, added up while still encrypted, and the count can be checked by anyone.">
+<link rel="canonical" href="https://qubism.maekertechnologies.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Qubism">
+<meta property="og:title" content="Qubism: every vote, sealed in mathematics">
+<meta property="og:description" content="Ballots encrypted on the voter's phone, counted without opening a single one, and a count anyone can check. In development at Maeker Technologies, Abuja.">
+<meta property="og:url" content="https://qubism.maekertechnologies.com/">
+<meta property="og:image" content="https://qubism.maekertechnologies.com/assets/media/og/qubism-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/css/pages/home.css">
+<link rel="stylesheet" href="/assets/css/demos.css">
+<script type="module" src="/assets/js/home/home.js"></script>
 </head>
-<body>
-  <main>
-    <h1>Qubism</h1>
-    <p>Secure, verifiable elections. A project of <a href="https://maekertechnologies.com">Maeker Technologies</a>.</p>
-    <p>This address links the Qubism app to its web pages, so links can open the app and voters can sign in with
-       passkeys on their phones.</p>
-    <p><a href="/privacy">Privacy policy</a> · <a href="/delete-account">Delete your account</a></p>
-  </main>
+<body class="page-home">
+<!-- partial:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand-link" href="/" aria-current="page" aria-label="Qubism, home">
+      <img src="/assets/brand/qubism-q-dark.svg" alt="" width="34" height="34">
+      <span>Qubism</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/technology">Technology</a>
+      <a href="/apps">Apps</a>
+      <a href="/verify">Verify</a>
+      <a href="/legal">Legal</a>
+    </nav>
+    <div class="header-actions">
+      <a class="button button--ghost" href="mailto:maekertechnologies@gmail.com?subject=Qubism" data-magnetic>Talk to us <span class="button__arrow" aria-hidden="true">&rarr;</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
+        Menu
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu">
+  <nav aria-label="Main, small screens">
+    <ol>
+      <li><a href="/" aria-current="page">Home</a></li>
+      <li><a href="/technology">Technology</a></li>
+      <li><a href="/apps">Apps</a></li>
+      <li><a href="/verify">Verify</a></li>
+      <li><a href="/legal">Legal</a></li>
+    </ol>
+  </nav>
+  <p class="mobile-menu__note">Qubism is in development at Maeker Technologies, Abuja. <a href="mailto:maekertechnologies@gmail.com?subject=Qubism">maekertechnologies@gmail.com</a></p>
+</div>
+<div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+<div class="grain" aria-hidden="true"></div>
+<!-- /partial:header -->
+
+<div class="loader" data-loader aria-hidden="true">
+  <div class="loader__inner">
+    <div class="loader__cubes"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <p class="loader__label">Assembling the count</p>
+  </div>
+</div>
+
+<canvas class="voxel-canvas" data-voxel-canvas aria-hidden="true"></canvas>
+
+<main id="main">
+
+  <!-- 1. Hero: the Q assembles out of scattered cubes. -->
+  <section class="hero" data-voxel-shape="q-mark" data-voxel-layout="hero" aria-labelledby="hero-title">
+    <div class="container hero__inner">
+      <p class="status-pill" data-reveal><span class="status-pill__dot" aria-hidden="true"></span>In development &middot; Abuja, Nigeria</p>
+      <h1 id="hero-title" class="hero__title" data-split>Every vote, sealed in <span class="accent accent--amber">mathematics.</span></h1>
+      <p class="lead hero__lead" data-reveal data-delay="0.45">Qubism encrypts each ballot on the voter's own phone, adds the ballots up without opening a single one, and lets anyone check the count.</p>
+      <div class="button-row" data-reveal data-delay="0.6">
+        <a class="button" href="#journey" data-magnetic>Follow a vote <span class="button__arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="button button--ghost" href="/technology" data-magnetic>The cryptography</a>
+      </div>
+    </div>
+    <div class="container hero__footer" aria-hidden="true">
+      <p class="hero__cipher"><span class="hero__cipher-label">a ballot, sealed</span> <span data-cipher-ticker>4f9a&hellip;e21b</span></p>
+      <p class="hero__scroll"><span>Scroll</span><i></i></p>
+    </div>
+    <img class="voxel-fallback" src="/assets/brand/qubism-q-dark.svg" alt="" width="520" height="520">
+  </section>
+
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee">
+      <div class="marquee__track">
+        <span>Exponential ElGamal</span><span>Zero-knowledge proofs</span><span>3-of-5 guardians</span><span>BBS+ credentials</span><span>Passkeys</span><span>Merkle receipts</span><span>Signed bulletin</span><span>Append-only ledger</span><span>Verifier in WebAssembly</span>
+      </div>
+      <div class="marquee__track">
+        <span>Exponential ElGamal</span><span>Zero-knowledge proofs</span><span>3-of-5 guardians</span><span>BBS+ credentials</span><span>Passkeys</span><span>Merkle receipts</span><span>Signed bulletin</span><span>Append-only ledger</span><span>Verifier in WebAssembly</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Manifesto: the words light as the page scrolls; the cubes become a spiral. -->
+  <section class="manifesto" data-voxel-shape="spiral" data-voxel-layout="center" data-voxel-dim data-word-light-area aria-label="What Qubism is for">
+    <div class="manifesto__sticky">
+      <div class="container">
+        <p class="eyebrow">Why it exists</p>
+        <p class="manifesto__text" data-word-light>Paper goes missing. Servers get broken into. Officials get leaned on. <strong>Qubism is built so that no one has to be taken at their word.</strong> Your choice is encrypted before it leaves your hand. <strong>No single ballot is ever opened,</strong> only the total. And the count arrives with <strong>the proof to check it.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Journey: five chapters; the cubes rebuild themselves for each. -->
+  <section id="journey" class="journey" aria-labelledby="journey-title">
+    <div class="container journey__head" data-voxel-shape="spiral" data-voxel-layout="center" data-voxel-dim>
+      <p class="eyebrow" data-reveal>How a vote travels</p>
+      <h2 id="journey-title" class="journey__title" data-split>Five steps. <span class="accent accent--blue">No blind trust.</span></h2>
+    </div>
+
+    <article class="chapter" data-voxel-shape="fingerprint" data-voxel-layout="right" aria-labelledby="chapter-1">
+      <div class="container chapter__inner">
+        <div class="chapter__text">
+          <p class="chapter__number" data-scramble>01 / Register</p>
+          <h3 id="chapter-1" class="chapter__title" data-split>Register once, <span class="accent">in person.</span></h3>
+          <p class="chapter__body" data-reveal>At a registration desk your face and fingerprints are taken, and checked against everyone already on the roll. A face search finds look-alikes, fingerprints decide, and a registrar rules on anything flagged. One person, one registration.</p>
+          <ul class="chip-list" data-reveal data-delay="0.1"><li class="chip">Fingerprint matching</li><li class="chip">Face search</li><li class="chip">Registrar review</li></ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter" data-voxel-shape="passkey" data-voxel-layout="right" aria-labelledby="chapter-2">
+      <div class="container chapter__inner">
+        <div class="chapter__text">
+          <p class="chapter__number" data-scramble>02 / Sign in</p>
+          <h3 id="chapter-2" class="chapter__title" data-split>Your phone <span class="accent">is the key.</span></h3>
+          <p class="chapter__body" data-reveal>Voters sign in with a passkey: there is no password to steal or phish. The app makes its keys in the phone's secure storage, and their private halves never leave it. Android key attestation and Google Play Integrity tell the server it is talking to the genuine, unmodified app.</p>
+          <ul class="chip-list" data-reveal data-delay="0.1"><li class="chip">Passkeys (WebAuthn)</li><li class="chip">Key attestation</li><li class="chip">Play Integrity</li></ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter" data-voxel-shape="padlock" data-voxel-layout="right" aria-labelledby="chapter-3">
+      <div class="container chapter__inner">
+        <div class="chapter__text">
+          <p class="chapter__number" data-scramble>03 / Seal</p>
+          <h3 id="chapter-3" class="chapter__title" data-split>Sealed before it <span class="accent">leaves your hand.</span></h3>
+          <p class="chapter__body" data-reveal>A face check confirms it is you. Then the phone encrypts every choice with exponential ElGamal and attaches zero-knowledge proofs that each choice is a 0 or a 1 and that no contest gets too many. A per-election marker stops a second ballot from the same person, on any phone. The sealed ballot waits in an encrypted outbox until it is delivered.</p>
+          <ul class="chip-list" data-reveal data-delay="0.1"><li class="chip">Exponential ElGamal</li><li class="chip">Chaum-Pedersen proofs</li><li class="chip">BBS+ credential</li><li class="chip">Encrypted outbox</li></ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter" data-voxel-shape="council" data-voxel-layout="right" aria-labelledby="chapter-4">
+      <div class="container chapter__inner">
+        <div class="chapter__text">
+          <p class="chapter__number" data-scramble>04 / Count</p>
+          <h3 id="chapter-4" class="chapter__title" data-split>Opened only <span class="accent">together.</span></h3>
+          <p class="chapter__body" data-reveal>The election key is generated jointly by five guardians, so the whole private key never exists anywhere. The encrypted ballots are multiplied together, which adds the votes inside them. Any three guardians can then open the total, each with a proof of their part. The only thing decrypted is the result.</p>
+          <ul class="chip-list" data-reveal data-delay="0.1"><li class="chip">Pedersen key generation</li><li class="chip">Any 3 of 5</li><li class="chip">Homomorphic tally</li></ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter" data-voxel-shape="ledger" data-voxel-layout="right" aria-labelledby="chapter-5">
+      <div class="container chapter__inner">
+        <div class="chapter__text">
+          <p class="chapter__number" data-scramble>05 / Check</p>
+          <h3 id="chapter-5" class="chapter__title" data-split>Don't trust us. <span class="accent accent--amber">Check.</span></h3>
+          <p class="chapter__body" data-reveal>Every accepted ballot is listed on a signed public bulletin, in a Merkle tree a voter can check their receipt against. Privileged actions are written to an append-only ledger. And the public portal re-runs eight checks on the result in your own browser: the signatures, the guardians' proofs, and the re-addition of every ballot.</p>
+          <ul class="chip-list" data-reveal data-delay="0.1"><li class="chip">Signed bulletin</li><li class="chip">Merkle receipts</li><li class="chip">Verifier in WebAssembly</li></ul>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 4. The mathematics, live: real cryptography running in the visitor's browser. -->
+  <section class="section mathematics" data-voxel-shape="none" aria-labelledby="mathematics-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>The mathematics, live</p>
+        <h2 id="mathematics-title" class="section-title" data-split>Don't take our word for it. <span class="accent accent--blue">Try it.</span></h2>
+        <p class="lead" data-reveal>These run real cryptography in your browser, on your device. Nothing is sent anywhere.</p>
+      </div>
+<!-- partial:demos -->
+      <div class="bento">
+        <article class="card card--lit bento__wide demo" aria-labelledby="tally-demo-title">
+          <span class="card__index">Demo 01 &middot; Homomorphic tally</span>
+          <h3 id="tally-demo-title">Count the votes without opening them.</h3>
+          <p>Cast a few votes. Each is encrypted with exponential ElGamal the moment you press. The sealed ballots are multiplied together, which adds the votes inside, and only the totals are ever decrypted.</p>
+          <div class="tally-demo" data-tally-demo>
+            <div class="tally-demo__candidates">
+              <button class="tally-demo__vote" type="button" data-candidate="0"><span class="tally-demo__swatch tally-demo__swatch--blue" aria-hidden="true"></span>Vote for A. Okafor</button>
+              <button class="tally-demo__vote" type="button" data-candidate="1"><span class="tally-demo__swatch tally-demo__swatch--amber" aria-hidden="true"></span>Vote for B. Musa</button>
+            </div>
+            <ol class="tally-demo__ballots" data-tally-ballots aria-label="Sealed ballots"></ol>
+            <div class="tally-demo__running">
+              <p class="tally-demo__label">Running encrypted totals</p>
+              <p class="tally-demo__cipher" data-tally-cipher="0"><b>A. Okafor</b> <span>no ballots yet</span></p>
+              <p class="tally-demo__cipher" data-tally-cipher="1"><b>B. Musa</b> <span>no ballots yet</span></p>
+            </div>
+            <div class="tally-demo__actions">
+              <button class="button" type="button" data-tally-open disabled>Open the totals</button>
+              <button class="button button--ghost" type="button" data-tally-reset>Start again</button>
+            </div>
+            <p class="tally-demo__result" data-tally-result aria-live="polite"></p>
+          </div>
+          <p class="demo__note">A teaching demo: a 1536-bit prime group, and one key held by your browser. Qubism uses the same construction over the Ed25519 group, with proofs on every ballot and the key shared between guardians.</p>
+        </article>
+
+        <article class="card demo" aria-labelledby="council-demo-title">
+          <span class="card__index">Demo 02 &middot; Threshold</span>
+          <h3 id="council-demo-title">Five guardians. Any three.</h3>
+          <p>A message is split into five shares. Choose which guardians turn their key: two learn nothing, three rebuild it.</p>
+          <div class="council-demo" data-council-demo>
+            <div class="council-demo__guardians" data-council-guardians role="group" aria-label="Guardians"></div>
+            <p class="council-demo__readout" data-council-readout aria-live="polite">Choose guardians</p>
+          </div>
+          <p class="demo__note">Shamir's secret sharing, the textbook form. Qubism's guardians go further: their key is generated jointly, so it never exists whole.</p>
+        </article>
+
+        <article class="card demo" aria-labelledby="ledger-demo-title">
+          <span class="card__index">Demo 03 &middot; Tamper evidence</span>
+          <h3 id="ledger-demo-title">Change one record. Watch it break.</h3>
+          <p>Each entry carries the SHA-256 digest of the one before. Edit any entry and the chain shows exactly where it broke.</p>
+          <div class="ledger-demo" data-ledger-demo>
+            <ol class="ledger-demo__entries" data-ledger-entries></ol>
+            <p class="ledger-demo__status" data-ledger-status aria-live="polite">Building the record&hellip;</p>
+          </div>
+        </article>
+
+        <article class="card bento__wide demo" aria-labelledby="avalanche-demo-title">
+          <span class="card__index">Demo 04 &middot; Hashing</span>
+          <h3 id="avalanche-demo-title">One letter changes everything.</h3>
+          <p>Type. Changing a single letter flips about half of the 256 bits of the SHA-256 digest.</p>
+          <div class="avalanche-demo" data-avalanche-demo>
+            <label class="visually-hidden" for="avalanche-input">Text to hash</label>
+            <input id="avalanche-input" class="avalanche-demo__input" type="text" value="Ballot sealed" maxlength="64" spellcheck="false" autocomplete="off" data-avalanche-input>
+            <div class="avalanche-demo__bits" data-avalanche-bits aria-hidden="true"></div>
+            <p class="avalanche-demo__digest" data-avalanche-digest></p>
+            <p class="avalanche-demo__changed" data-avalanche-changed aria-live="polite"></p>
+          </div>
+        </article>
+      </div>
+<!-- /partial:demos -->
+    </div>
+  </section>
+
+  <!-- 5. The continent: NASA's Earth at night turns to Africa as the page scrolls. -->
+  <section class="continent" data-voxel-shape="none" data-globe-area aria-labelledby="continent-title">
+    <div class="continent__sticky">
+      <canvas class="continent__globe" data-globe-canvas width="720" height="720" aria-hidden="true"></canvas>
+      <div class="container continent__captions">
+        <p class="continent__caption" data-globe-caption data-from="0" data-to="0.34"><span class="eyebrow">Seen from orbit</span><span class="continent__line">A planet at night.</span></p>
+        <p class="continent__caption" data-globe-caption data-from="0.34" data-to="0.7"><span class="eyebrow">Turning west</span><span class="continent__line">Every light, a town that votes.</span></p>
+        <h2 id="continent-title" class="continent__caption" data-globe-caption data-from="0.7" data-to="1.01"><span class="eyebrow">Built in Abuja</span><span class="continent__line">For a continent that <span class="accent accent--amber">counts.</span></span></h2>
+      </div>
+      <p class="continent__credit">Footage: NASA Goddard Space Flight Center, Earth at night (Black Marble). Public domain.</p>
+    </div>
+  </section>
+
+  <!-- 6. Nigeria first: the cubes become Africa, with Nigeria raised in amber. -->
+  <section class="section nigeria" data-voxel-shape="africa" data-voxel-layout="map" aria-labelledby="nigeria-title">
+    <div class="container nigeria__inner">
+      <div class="nigeria__text">
+        <p class="eyebrow" data-reveal>Nigeria first</p>
+        <h2 id="nigeria-title" class="section-title" data-split>Designed for the way <span class="accent accent--amber">Nigeria votes.</span></h2>
+        <p class="lead" data-reveal>Nigeria has 176,846 polling units and more than 93 million registered voters. Qubism is being built around how they actually vote: everyday Android phones, networks that come and go, registration desks with fingerprint readers, and tablets at the polling unit.</p>
+        <dl class="nigeria__facts" data-reveal data-delay="0.15">
+          <div><dt><span data-count-to="176846">176,846</span></dt><dd>polling units</dd></div>
+          <div><dt><span data-count-to="93">93</span>M+</dt><dd>registered voters</dd></div>
+          <div><dt>Android 12+</dt><dd>for the voter app</dd></div>
+        </dl>
+        <p class="nigeria__source">Polling units and registered voters: INEC figures for the 2023 general election. Map: Natural Earth.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. The voter app: a phone walks through a vote by itself. -->
+  <section class="section showcase" data-voxel-shape="none" aria-labelledby="showcase-title">
+    <div class="container showcase__inner">
+      <div class="showcase__text">
+        <p class="eyebrow" data-reveal>The voter app</p>
+        <h2 id="showcase-title" class="section-title" data-split>Five screens <span class="accent">to a sealed vote.</span></h2>
+<!-- partial:voter-steps -->
+        <ol class="showcase__steps">
+          <li><button type="button" data-walkthrough-step="0" aria-pressed="true"><span>01</span>Make your selections</button></li>
+          <li><button type="button" data-walkthrough-step="1" aria-pressed="false"><span>02</span>Review your ballot</button></li>
+          <li><button type="button" data-walkthrough-step="2" aria-pressed="false"><span>03</span>Confirm it is you</button></li>
+          <li><button type="button" data-walkthrough-step="3" aria-pressed="false"><span>04</span>Seal your ballot</button></li>
+          <li><button type="button" data-walkthrough-step="4" aria-pressed="false"><span>05</span>Keep your receipt</button></li>
+        </ol>
+<!-- /partial:voter-steps -->
+        <div class="button-row" data-reveal>
+          <a class="button" href="/apps" data-magnetic>Every Qubism app <span class="button__arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+<!-- partial:voter-phone -->
+      <div class="showcase__device" data-tilt>
+        <div class="phone device" role="img" aria-label="A mock-up of the Qubism voter app stepping through a vote: choose, review, face check, seal, receipt">
+          <div class="phone__screen app-screen" data-walkthrough>
+            <div class="app-screen__page is-active" data-walkthrough-page="0">
+              <div class="app-bar"><span class="app-bar__title">Make your selections</span><span class="app-bar__meta">Demo election</span></div>
+              <p class="app-label">Governor &middot; choose one</p>
+              <ul class="app-options">
+                <li class="app-option"><span class="app-avatar">AO</span><span class="app-option__name">A. Okafor<small>Demo party A</small></span><span class="app-radio"></span></li>
+                <li class="app-option is-chosen"><span class="app-avatar app-avatar--amber">BM</span><span class="app-option__name">B. Musa<small>Demo party B</small></span><span class="app-radio"></span></li>
+                <li class="app-option"><span class="app-avatar">CA</span><span class="app-option__name">C. Adeyemi<small>Demo party C</small></span><span class="app-radio"></span></li>
+              </ul>
+              <span class="app-button">Continue to review</span>
+            </div>
+            <div class="app-screen__page" data-walkthrough-page="1">
+              <div class="app-bar"><span class="app-bar__title">Review your ballot</span><span class="app-bar__meta">Check this carefully</span></div>
+              <div class="app-review"><p class="app-label">Governor</p><p class="app-review__choice">B. Musa</p><p class="app-review__party">Demo party B</p></div>
+              <p class="app-note">Once sealed, your ballot is never opened on its own: only the totals are decrypted.</p>
+              <span class="app-button">Confirm and seal</span>
+              <span class="app-button app-button--quiet">Back to edit</span>
+            </div>
+            <div class="app-screen__page" data-walkthrough-page="2">
+              <div class="app-bar"><span class="app-bar__title">Confirm it is you</span><span class="app-bar__meta">Face check</span></div>
+              <div class="app-face"><div class="app-face__oval"><span class="app-face__scan"></span></div></div>
+              <p class="app-note app-note--centre">Hold still. The pictures are compared with the face recorded when you registered, then discarded.</p>
+            </div>
+            <div class="app-screen__page" data-walkthrough-page="3">
+              <div class="app-bar"><span class="app-bar__title">Seal your ballot</span><span class="app-bar__meta">Encrypting on this phone</span></div>
+              <div class="app-seal"><div class="app-seal__lock"></div><p class="app-seal__cipher" data-walkthrough-cipher></p></div>
+              <p class="app-note app-note--centre">Saved on this phone until it is delivered.</p>
+            </div>
+            <div class="app-screen__page" data-walkthrough-page="4">
+              <div class="app-bar"><span class="app-bar__title">Receipt</span><span class="app-bar__meta">Keep this code</span></div>
+              <div class="app-receipt"><p class="app-label">Receipt code</p><p class="app-receipt__code">QB7F-3A91-C2E4</p><p class="app-receipt__status"><span></span>Received &mdash; waiting for confirmation</p></div>
+              <p class="app-note">Your receipt shows that your ballot was recorded. It never shows how you voted.</p>
+              <span class="app-button">Check it on the public portal</span>
+            </div>
+          </div>
+        </div>
+        <p class="showcase__caption">An illustration of the voter app's screens, using the app's own wording. Candidates and parties are invented.</p>
+      </div>
+<!-- /partial:voter-phone -->
+    </div>
+  </section>
+
+  <!-- 8. Four numbers. -->
+  <section class="section figures" data-voxel-shape="none" aria-labelledby="figures-title">
+    <div class="container">
+      <h2 id="figures-title" class="visually-hidden">Qubism in four numbers</h2>
+      <div class="figure-row" data-reveal>
+        <div class="figure"><span class="figure__value" data-count-to="0">0</span><span class="figure__label">ballots decrypted one by one. Only the totals are opened.</span></div>
+        <div class="figure"><span class="figure__value figure__value--amber"><span data-count-to="3">3</span>/5</span><span class="figure__label">guardians needed to open the count. Two can do nothing.</span></div>
+        <div class="figure"><span class="figure__value" data-count-to="8">8</span><span class="figure__label">checks anyone can run on a result, in their own browser.</span></div>
+        <div class="figure"><span class="figure__value" data-count-to="1">1</span><span class="figure__label">marker per person, per election, on any phone.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Night band: North and West Africa from orbit, looping. -->
+  <section class="night-band" data-voxel-shape="none" aria-labelledby="night-title">
+    <video class="night-band__video" autoplay muted loop playsinline preload="metadata" poster="/assets/media/video/west-africa-night-poster.webp" aria-hidden="true">
+      <source src="/assets/media/video/west-africa-night.webm" type="video/webm">
+      <source src="/assets/media/video/west-africa-night.mp4" type="video/mp4">
+    </video>
+    <div class="container night-band__inner">
+      <h2 id="night-title" class="night-band__title" data-split>Behind every light, <span class="accent accent--amber">a voter.</span></h2>
+      <p class="lead" data-reveal>Qubism is built for the long night between the close of the polls and the result, so that when the result comes, nobody has to take it on faith.</p>
+    </div>
+    <p class="night-band__credit">North and West Africa at night, from orbit. NASA, public domain.</p>
+  </section>
+
+  <!-- 10. Where Qubism is today, honestly. -->
+  <section class="section status" data-voxel-shape="q-mark" data-voxel-layout="aside" aria-labelledby="status-title">
+    <div class="container status__inner">
+      <div class="status__text">
+        <p class="eyebrow" data-reveal>Where it is today</p>
+        <h2 id="status-title" class="section-title" data-split>In development, <span class="accent">in the open.</span></h2>
+        <p class="lead" data-reveal>A demonstration build runs today, from registration desk to public count. It is not an official election system, and we say plainly what is still to come.</p>
+        <div class="status__columns" data-reveal data-delay="0.1">
+          <div>
+            <h3>Running in the demonstration</h3>
+            <ul>
+              <li>Ballots sealed on the phone, counted while encrypted</li>
+              <li>Five guardians, any three to open the count</li>
+              <li>Passkey sign-in, face check, phone attestation</li>
+              <li>Signed bulletin, receipts and an in-browser count check</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Still to come</h3>
+            <ul>
+              <li>An independent review of the cryptography</li>
+              <li>Hardware security modules in place of their software stand-in</li>
+              <li>Field trials on real devices and networks</li>
+              <li>Hausa, Igbo, Yoruba and Pidgin</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. The way in. -->
+  <section class="section final-call" data-voxel-shape="none" aria-labelledby="final-title">
+    <div class="container final-call__inner">
+      <p class="eyebrow" data-reveal>Talk to us</p>
+      <h2 id="final-title" class="final-call__title" data-split>Let's make the count <span class="accent accent--amber">provable.</span></h2>
+      <p class="lead" data-reveal>Electoral bodies, observers, researchers and partners: we would like to hear from you, and to show you the system running.</p>
+      <div class="button-row final-call__buttons" data-reveal>
+        <a class="button" href="mailto:maekertechnologies@gmail.com?subject=Qubism" data-magnetic>maekertechnologies@gmail.com <span class="button__arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="button button--ghost" href="https://www.maekertechnologies.com/contact" data-magnetic>Contact Maeker Technologies</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- partial:footer -->
+<footer class="site-footer">
+  <div class="container">
+    <img class="footer-wordmark" src="/assets/brand/qubism-wordmark-dark.svg" alt="Qubism" width="1100" height="313" loading="lazy" data-reveal>
+    <div class="footer-grid">
+      <p class="footer-about">Qubism is an election system in development at Maeker Technologies in Abuja. Ballots are sealed on the voter's phone, added up while still encrypted, and the count can be checked by anyone.</p>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/technology">Technology</a></li>
+          <li><a href="/apps">Apps</a></li>
+          <li><a href="/verify">Verify the count</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="/privacy">Privacy policy</a></li>
+          <li><a href="/delete-account">Delete your account</a></li>
+          <li><a href="/legal">Legal, notices and credits</a></li>
+          <li><a href="/.well-known/qubism-signing-keys.json">Signing-key fingerprint</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Maeker Technologies</h2>
+        <ul>
+          <li><a href="https://www.maekertechnologies.com">maekertechnologies.com</a></li>
+          <li><a href="https://www.maekertechnologies.com/work">Our work</a></li>
+          <li><a href="https://www.maekertechnologies.com/contact">Contact</a></li>
+          <li><a href="mailto:maekertechnologies@gmail.com?subject=Qubism">maekertechnologies@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>&copy; 2026 Maeker Technologies. Qubism and the Q mark are brands of Maeker Technologies.</span>
+      <span>In development: a demonstration build, not an official election system.</span>
+    </div>
+  </div>
+</footer>
+<!-- /partial:footer -->
 </body>
 </html>

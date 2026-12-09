@@ -1,0 +1,59 @@
+      <div class="bento">
+        <article class="card card--lit bento__wide demo" aria-labelledby="tally-demo-title">
+          <span class="card__index">Demo 01 &middot; Homomorphic tally</span>
+          <h3 id="tally-demo-title">Count the votes without opening them.</h3>
+          <p>Cast a few votes. Each is encrypted with exponential ElGamal the moment you press. The sealed ballots are multiplied together, which adds the votes inside, and only the totals are ever decrypted.</p>
+          <div class="tally-demo" data-tally-demo>
+            <div class="tally-demo__candidates">
+              <button class="tally-demo__vote" type="button" data-candidate="0"><span class="tally-demo__swatch tally-demo__swatch--blue" aria-hidden="true"></span>Vote for A. Okafor</button>
+              <button class="tally-demo__vote" type="button" data-candidate="1"><span class="tally-demo__swatch tally-demo__swatch--amber" aria-hidden="true"></span>Vote for B. Musa</button>
+            </div>
+            <ol class="tally-demo__ballots" data-tally-ballots aria-label="Sealed ballots"></ol>
+            <div class="tally-demo__running">
+              <p class="tally-demo__label">Running encrypted totals</p>
+              <p class="tally-demo__cipher" data-tally-cipher="0"><b>A. Okafor</b> <span>no ballots yet</span></p>
+              <p class="tally-demo__cipher" data-tally-cipher="1"><b>B. Musa</b> <span>no ballots yet</span></p>
+            </div>
+            <div class="tally-demo__actions">
+              <button class="button" type="button" data-tally-open disabled>Open the totals</button>
+              <button class="button button--ghost" type="button" data-tally-reset>Start again</button>
+            </div>
+            <p class="tally-demo__result" data-tally-result aria-live="polite"></p>
+          </div>
+          <p class="demo__note">A teaching demo: a 1536-bit prime group, and one key held by your browser. Qubism uses the same construction over the Ed25519 group, with proofs on every ballot and the key shared between guardians.</p>
+        </article>
+
+        <article class="card demo" aria-labelledby="council-demo-title">
+          <span class="card__index">Demo 02 &middot; Threshold</span>
+          <h3 id="council-demo-title">Five guardians. Any three.</h3>
+          <p>A message is split into five shares. Choose which guardians turn their key: two learn nothing, three rebuild it.</p>
+          <div class="council-demo" data-council-demo>
+            <div class="council-demo__guardians" data-council-guardians role="group" aria-label="Guardians"></div>
+            <p class="council-demo__readout" data-council-readout aria-live="polite">Choose guardians</p>
+          </div>
+          <p class="demo__note">Shamir's secret sharing, the textbook form. Qubism's guardians go further: their key is generated jointly, so it never exists whole.</p>
+        </article>
+
+        <article class="card demo" aria-labelledby="ledger-demo-title">
+          <span class="card__index">Demo 03 &middot; Tamper evidence</span>
+          <h3 id="ledger-demo-title">Change one record. Watch it break.</h3>
+          <p>Each entry carries the SHA-256 digest of the one before. Edit any entry and the chain shows exactly where it broke.</p>
+          <div class="ledger-demo" data-ledger-demo>
+            <ol class="ledger-demo__entries" data-ledger-entries></ol>
+            <p class="ledger-demo__status" data-ledger-status aria-live="polite">Building the record&hellip;</p>
+          </div>
+        </article>
+
+        <article class="card bento__wide demo" aria-labelledby="avalanche-demo-title">
+          <span class="card__index">Demo 04 &middot; Hashing</span>
+          <h3 id="avalanche-demo-title">One letter changes everything.</h3>
+          <p>Type. Changing a single letter flips about half of the 256 bits of the SHA-256 digest.</p>
+          <div class="avalanche-demo" data-avalanche-demo>
+            <label class="visually-hidden" for="avalanche-input">Text to hash</label>
+            <input id="avalanche-input" class="avalanche-demo__input" type="text" value="Ballot sealed" maxlength="64" spellcheck="false" autocomplete="off" data-avalanche-input>
+            <div class="avalanche-demo__bits" data-avalanche-bits aria-hidden="true"></div>
+            <p class="avalanche-demo__digest" data-avalanche-digest></p>
+            <p class="avalanche-demo__changed" data-avalanche-changed aria-live="polite"></p>
+          </div>
+        </article>
+      </div>
