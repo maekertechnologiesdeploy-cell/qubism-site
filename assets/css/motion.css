@@ -1,0 +1,91 @@
+/*
+ * Entrances. JavaScript only sets attributes (data-in, is-split); the
+ * motion itself is here. Without JavaScript nothing is hidden: the hiding
+ * rules apply only under html.js, which site.js adds.
+ */
+
+/* Elements that rise into place when they enter the screen. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 1s var(--ease-out),
+    transform 1.1s var(--ease-out);
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+.js [data-reveal='scale'] {
+  transform: scale(0.92);
+}
+
+.js [data-reveal='left'] {
+  transform: translateX(-48px);
+}
+
+.js [data-reveal='right'] {
+  transform: translateX(48px);
+}
+
+.js [data-reveal][data-in] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Headings split into words, each rising from behind a mask. */
+.split-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.split-word__inner {
+  display: inline-block;
+  transform: translateY(105%) rotate(4deg);
+  transform-origin: left bottom;
+  transition: transform 1.1s var(--ease-out);
+  transition-delay: calc(var(--word-index, 0) * 0.055s + var(--reveal-delay, 0s));
+}
+
+[data-in] .split-word__inner,
+.split-word__inner.is-in {
+  transform: none;
+}
+
+/* Text that resolves out of random characters (scramble-text.js). */
+.scramble-char {
+  color: var(--blue-top);
+  opacity: 0.7;
+}
+
+/* A paragraph whose words light up as it scrolls past (word-light.js). */
+.word-light__word {
+  color: var(--text-dim);
+  transition: color 0.35s;
+}
+
+.word-light__word.is-lit {
+  color: var(--text);
+}
+
+.word-light__word.is-lit.is-key {
+  color: var(--amber);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal],
+  .split-word__inner {
+    opacity: 1;
+    transform: none;
+  }
+
+  .word-light__word {
+    color: var(--text);
+  }
+
+  .grain,
+  .marquee__track {
+    animation: none;
+  }
+}

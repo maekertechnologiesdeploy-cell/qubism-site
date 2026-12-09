@@ -1,0 +1,121 @@
+/*
+ * Design tokens for qubism.maekertechnologies.com.
+ *
+ * The colours come from the Qubism brand pack ("Cubist Blocks v2", see
+ * docs/brand/README.md in the Qubism repository): signal blue for the cubes'
+ * fronts, amber for the Q's tail cube, ink for the dark ground. Every other
+ * colour here is a tint or shade of those three, so nothing on the site is
+ * off-brand. Component stylesheets use these names, never raw values.
+ */
+
+@font-face {
+  font-family: 'Unbounded';
+  src: url('/assets/fonts/unbounded-latin-variable.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('/assets/fonts/manrope-latin-variable.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/assets/fonts/jetbrains-mono-latin-variable.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/assets/fonts/instrument-serif-latin-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Brand */
+  --blue: #2f5bff;
+  --blue-top: #8da5ff;
+  --blue-pale: #dce3ff;
+  --blue-deep: #1a3bd1;
+  --amber: #e8a33d;
+  --amber-top: #f2cc94;
+  --amber-deep: #9a6514;
+  --ink: #0f1b2d;
+
+  /* Grounds, darkest first */
+  --ground-0: #04070f;
+  --ground-1: #070c18;
+  --ground-2: #0b1324;
+  --ground-3: #111c33;
+  --ground-4: #18264a;
+
+  /* Text */
+  --text: #e9eef8;
+  --text-soft: #b8c3d9;
+  --text-muted: #8392b0;
+  --text-dim: #56637f;
+
+  /* Lines and glass */
+  --line: rgba(141, 165, 255, 0.12);
+  --line-strong: rgba(141, 165, 255, 0.26);
+  --glass: rgba(15, 27, 45, 0.55);
+  --glass-strong: rgba(11, 19, 36, 0.82);
+
+  /* States used by the live demos */
+  --state-good: #5ef2c0;
+  --state-bad: #ff5a6a;
+
+  /* Type */
+  --font-display: 'Unbounded', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
+  --font-accent: 'Instrument Serif', Georgia, serif;
+
+  --fs-mega: clamp(3.2rem, 10.5vw, 11rem);
+  --fs-hero: clamp(2.6rem, 7.2vw, 7.4rem);
+  --fs-h1: clamp(2.2rem, 5.4vw, 5.2rem);
+  --fs-h2: clamp(1.8rem, 3.8vw, 3.6rem);
+  --fs-h3: clamp(1.2rem, 1.9vw, 1.7rem);
+  --fs-lead: clamp(1.08rem, 1.35vw, 1.35rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.9rem;
+  --fs-mono: 0.74rem;
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+  --space-10: 10rem;
+
+  --container: 1320px;
+  --gutter: clamp(1.15rem, 4vw, 3rem);
+  --header-height: 76px;
+
+  /* Shape */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 0.25s;
+  --duration-medium: 0.6s;
+  --duration-slow: 1.1s;
+}

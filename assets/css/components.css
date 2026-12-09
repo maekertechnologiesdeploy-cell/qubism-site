@@ -1,0 +1,452 @@
+/*
+ * Reusable pieces: buttons, chips, cards, the marquee, counters and the
+ * device frames the mock-up screens sit in.
+ */
+
+/* ---------- Buttons ---------- */
+
+.button {
+  --button-ground: var(--text);
+  --button-ink: var(--ground-0);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 24px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--button-ground);
+  color: var(--button-ink);
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+}
+
+.button::before {
+  /* The fill that sweeps in from the left on hover. */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--amber);
+  transform: translateX(-101%);
+  transition: transform 0.55s var(--ease-out);
+}
+
+.button:hover::before {
+  transform: translateX(0);
+}
+
+.button:hover {
+  box-shadow: 0 14px 40px -12px rgba(232, 163, 61, 0.55);
+}
+
+.button__arrow {
+  display: inline-block;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.button:hover .button__arrow {
+  transform: translateX(4px) rotate(-45deg);
+}
+
+.button--ghost {
+  --button-ground: transparent;
+  --button-ink: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.button--ghost:hover {
+  --button-ink: var(--ground-0);
+}
+
+.button--blue {
+  --button-ground: var(--blue);
+  --button-ink: #fff;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* ---------- Chips and status ---------- */
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: rgba(15, 27, 45, 0.6);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.chip::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--blue-top);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 10px;
+  border: 1px solid rgba(232, 163, 61, 0.35);
+  border-radius: var(--radius-pill);
+  background: rgba(232, 163, 61, 0.08);
+  color: var(--amber-top);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.status-pill__dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+
+.status-pill__dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--amber);
+  animation: status-ping 2s var(--ease-out) infinite;
+}
+
+@keyframes status-ping {
+  from { transform: scale(0.6); opacity: 1; }
+  to { transform: scale(2.2); opacity: 0; }
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  --spot-x: 50%;
+  --spot-y: 50%;
+  position: relative;
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(600px circle at var(--spot-x) var(--spot-y), rgba(47, 91, 255, 0.13), transparent 45%),
+    linear-gradient(180deg, rgba(17, 28, 51, 0.75), rgba(9, 15, 29, 0.85));
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.card::after {
+  /* A border that lights up near the pointer. */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background: radial-gradient(380px circle at var(--spot-x) var(--spot-y), rgba(141, 165, 255, 0.55), transparent 50%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.card:hover::after {
+  opacity: 1;
+}
+
+.card__index {
+  display: block;
+  margin-bottom: var(--space-5);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.18em;
+  color: var(--amber);
+}
+
+.card h3 {
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-h3);
+}
+
+.card p {
+  color: var(--text-soft);
+}
+
+/* An animated conic border for the one card that leads a grid. */
+@property --border-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.card--lit {
+  border-color: transparent;
+  background:
+    linear-gradient(180deg, rgba(17, 28, 51, 0.96), rgba(9, 15, 29, 0.98)) padding-box,
+    conic-gradient(from var(--border-angle), transparent 0 60%, var(--blue) 75%, var(--amber) 85%, transparent 95%) border-box;
+  animation: border-turn 6s linear infinite;
+}
+
+@keyframes border-turn {
+  to { --border-angle: 360deg; }
+}
+
+/* ---------- Marquee ---------- */
+
+.marquee {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-7);
+  padding-right: var(--space-7);
+  animation: marquee-slide 38s linear infinite;
+}
+
+.marquee__track > * {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.marquee__track > *::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: var(--blue);
+  box-shadow: 2px -2px 0 var(--blue-top);
+}
+
+@keyframes marquee-slide {
+  to { transform: translateX(-100%); }
+}
+
+/* ---------- Big numbers ---------- */
+
+.figure-row {
+  display: grid;
+  gap: 1px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--line);
+  overflow: hidden;
+}
+
+.figure {
+  padding: var(--space-7) var(--space-6);
+  background: var(--ground-1);
+}
+
+.figure__value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 7vw, 6rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  background: linear-gradient(180deg, #fff, var(--blue-top));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.figure__value--amber {
+  background: linear-gradient(180deg, var(--amber-top), var(--amber));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.figure__label {
+  display: block;
+  margin-top: var(--space-4);
+  max-width: 24ch;
+  color: var(--text-soft);
+}
+
+/* ---------- Device frames ---------- */
+
+.device {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s var(--ease-out);
+}
+
+.phone {
+  position: relative;
+  width: 280px;
+  aspect-ratio: 9 / 19.2;
+  padding: 11px;
+  border-radius: 46px;
+  background: linear-gradient(145deg, #2a3550, #0b1120 40%, #1c2640);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.12),
+    inset 0 0 0 7px #05080f,
+    0 50px 90px -30px rgba(0, 0, 0, 0.8),
+    0 30px 60px -40px rgba(47, 91, 255, 0.6);
+}
+
+.phone::before {
+  /* The camera island. */
+  content: '';
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  z-index: 3;
+  width: 84px;
+  height: 24px;
+  border-radius: 20px;
+  background: #02040a;
+  transform: translateX(-50%);
+}
+
+.phone::after {
+  /* Glass glare that slides with the tilt. */
+  content: '';
+  position: absolute;
+  inset: 11px;
+  z-index: 4;
+  border-radius: 36px;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.14) 0%, transparent 32%, transparent 70%, rgba(255, 255, 255, 0.05));
+  pointer-events: none;
+}
+
+.phone__screen {
+  position: relative;
+  height: 100%;
+  border-radius: 36px;
+  overflow: hidden;
+  background: #f6f8fc;
+  color: #0f1b2d;
+}
+
+.laptop {
+  position: relative;
+  width: min(100%, 760px);
+}
+
+.laptop__lid {
+  padding: 14px 14px 18px;
+  border-radius: 18px 18px 6px 6px;
+  background: linear-gradient(180deg, #232d45, #0c1222);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.1), 0 40px 80px -30px rgba(0, 0, 0, 0.85);
+}
+
+.laptop__screen {
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--ground-0);
+}
+
+.laptop__base {
+  height: 16px;
+  margin: 0 -6%;
+  border-radius: 0 0 16px 16px;
+  background: linear-gradient(180deg, #3a4560, #151c2e);
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.9);
+}
+
+.browser {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--ground-2);
+  overflow: hidden;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.85);
+}
+
+.browser__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--ground-3);
+}
+
+.browser__bar span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ground-4);
+}
+
+.browser__address {
+  flex: 1;
+  margin-left: 10px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--ground-1);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.tablet {
+  width: min(100%, 520px);
+  aspect-ratio: 4 / 3;
+  padding: 16px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #2a3550, #0b1120 40%, #1c2640);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.12), inset 0 0 0 9px #05080f, 0 40px 80px -30px rgba(0, 0, 0, 0.85);
+}
+
+.tablet__screen {
+  height: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f6f8fc;
+  color: #0f1b2d;
+}
+
+/* ---------- Section heads (every page) ---------- */
+
+.section-head {
+  max-width: 820px;
+  margin-bottom: var(--space-8);
+}
+
+.section-title {
+  font-size: var(--fs-h1);
+  margin-bottom: var(--space-5);
+}

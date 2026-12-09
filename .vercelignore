@@ -1,0 +1,5 @@
+# Development-only files: not served.
+tests/
+tools/
+partials/
+README.md
