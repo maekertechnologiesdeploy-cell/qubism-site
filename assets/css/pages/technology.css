@@ -1,0 +1,204 @@
+/*
+ * The technology page: the six layers, the live demos' backdrop, the
+ * glossary and the "not done yet" list. The hero is in inner.css.
+ */
+
+/* ---------- The six layers ---------- */
+
+.layer-list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: layer;
+}
+
+.layer {
+  position: relative;
+  display: grid;
+  gap: var(--space-4) var(--space-6);
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(17, 28, 51, 0.85), rgba(7, 12, 24, 0.85));
+  overflow: hidden;
+  scroll-margin-top: calc(var(--header-height) + var(--space-5));
+  transition: border-color 0.4s, transform 0.6s var(--ease-out);
+}
+
+/* A beam of light sweeps along the top edge when the layer is hovered or jumped to. */
+.layer::before {
+  content: '';
+  position: absolute;
+  left: -40%;
+  top: 0;
+  width: 40%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--blue-top), var(--amber), transparent);
+  opacity: 0;
+}
+
+.layer:hover,
+.layer:target {
+  border-color: var(--line-strong);
+}
+
+.layer:hover::before,
+.layer:target::before {
+  opacity: 1;
+  animation: layer-beam 1.6s var(--ease-out);
+}
+
+@keyframes layer-beam {
+  from { left: -40%; }
+  to { left: 100%; }
+}
+
+@media (min-width: 980px) {
+  .layer {
+    grid-template-columns: 6rem minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.layer__number {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--blue-top);
+}
+
+.layer:hover .layer__number,
+.layer:target .layer__number {
+  color: var(--blue);
+  -webkit-text-stroke-color: var(--blue);
+}
+
+.layer__title {
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-h3);
+}
+
+.layer__body p {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.layer__terms {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--ground-0);
+}
+
+.layer__terms dt {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.layer__terms dd {
+  margin: 2px 0 0;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+/* ---------- Live demos ---------- */
+
+.mathematics {
+  background: linear-gradient(180deg, transparent, rgba(4, 7, 15, 0.8) 12%, rgba(4, 7, 15, 0.8) 88%, transparent);
+  scroll-margin-top: var(--header-height);
+}
+
+/* ---------- Glossary ---------- */
+
+.glossary__grid {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+@media (min-width: 760px) {
+  .glossary__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .glossary__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.glossary__item {
+  padding: var(--space-5);
+  border-left: 2px solid var(--blue);
+  background: linear-gradient(90deg, rgba(47, 91, 255, 0.1), transparent 80%);
+  transition: border-color 0.3s, background-color 0.3s;
+}
+
+.glossary__item:hover {
+  border-left-color: var(--amber);
+}
+
+.glossary__item dt {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.glossary__item dd {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+/* ---------- Not done yet ---------- */
+
+.still-to-come__inner {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+@media (min-width: 980px) {
+  .still-to-come__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.still-to-come__list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.still-to-come__list li {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-4) var(--space-5);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  color: var(--text-soft);
+}
+
+/* The dashed square: the empty place in the Q, a cube still to come. */
+.still-to-come__list li::before {
+  content: '';
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border: 1.5px dashed var(--amber);
+}

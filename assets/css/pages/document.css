@@ -1,0 +1,190 @@
+/*
+ * Reading pages: the privacy policy, account deletion, legal notices, and
+ * the 404 page. The privacy and deletion pages' text is hand-edited and
+ * must stay exactly as written, so everything here styles plain elements
+ * (h1, h2, p, ul, footer) inside .document rather than adding classes.
+ */
+
+/* ---------- The reading column ---------- */
+
+.document-shell {
+  position: relative;
+  padding: calc(var(--header-height) + var(--space-8)) var(--space-5) var(--space-9);
+  background:
+    radial-gradient(ellipse 50% 40% at 85% 0%, rgba(47, 91, 255, 0.18), transparent 70%),
+    radial-gradient(ellipse 30% 30% at 0% 30%, rgba(232, 163, 61, 0.06), transparent 70%);
+}
+
+.document {
+  max-width: 46rem;
+  margin: 0 auto;
+  color: var(--text-soft);
+}
+
+.document h1 {
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-h2);
+  color: var(--text);
+}
+
+.document h2 {
+  margin: var(--space-7) 0 var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-h3);
+  color: var(--text);
+}
+
+.document p,
+.document li {
+  line-height: 1.7;
+}
+
+.document ul,
+.document ol {
+  display: grid;
+  gap: var(--space-3);
+  padding-left: 1.25rem;
+}
+
+.document li::marker {
+  color: var(--amber);
+}
+
+.document strong {
+  color: var(--text);
+}
+
+.document a {
+  color: var(--blue-top);
+  text-underline-offset: 3px;
+}
+
+.document a:hover {
+  color: var(--text);
+}
+
+.document .meta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+/* The privacy and deletion pages end with their own short footer line. */
+.document > footer {
+  margin-top: var(--space-8);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+/* ---------- Big links (legal page) ---------- */
+
+.document__links {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-6) 0;
+}
+
+@media (min-width: 620px) {
+  .document__links {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.document .document__link {
+  position: relative;
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-5);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--ground-2);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.3s, transform 0.4s var(--ease-out);
+}
+
+.document .document__link:hover {
+  border-color: var(--blue-top);
+  transform: translateY(-3px);
+}
+
+.document__link span {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.document__link b {
+  position: absolute;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  font-weight: 400;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.document__link:hover b {
+  transform: translateX(4px);
+}
+
+/* ---------- 404: one cube is missing ---------- */
+
+.missing {
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: calc(var(--header-height) + var(--space-7)) 0 var(--space-8);
+  background: radial-gradient(ellipse 50% 50% at 50% 40%, rgba(47, 91, 255, 0.16), transparent 70%);
+}
+
+.missing__inner {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  text-align: center;
+}
+
+.missing__title {
+  max-width: 16ch;
+  font-size: var(--fs-h1);
+}
+
+/* A 3 x 3 of cubes with the middle one gone: an empty dashed place that blinks. */
+.missing__cube {
+  display: grid;
+  grid-template-columns: repeat(3, 34px);
+  gap: 6px;
+  margin-bottom: var(--space-4);
+}
+
+.missing__cube span {
+  width: 34px;
+  height: 34px;
+  background: var(--blue);
+  box-shadow: 4px -4px 0 var(--blue-top);
+}
+
+.missing__cube .is-empty {
+  background: transparent;
+  box-shadow: none;
+  border: 2px dashed var(--amber);
+  animation: missing-blink 1.6s steps(2, jump-none) infinite;
+}
+
+@keyframes missing-blink {
+  50% { border-color: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .missing__cube .is-empty {
+    animation: none;
+  }
+}

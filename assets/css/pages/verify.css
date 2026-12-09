@@ -1,0 +1,244 @@
+/*
+ * The verify page: the Merkle-tree drawing in the hero, the three checks,
+ * and the live signing-key panel (filled in by assets/js/pages/verify.js).
+ */
+
+/* ---------- Hero: a Merkle inclusion proof, drawn ---------- */
+
+.merkle-art {
+  margin: 0;
+  justify-self: center;
+  width: min(540px, 100%);
+}
+
+.merkle-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.merkle-art__lines path {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 2;
+}
+
+.merkle-art__nodes rect {
+  fill: var(--ground-3);
+  stroke: var(--blue);
+  stroke-width: 2;
+}
+
+/* The proof's siblings: the hashes you are handed. Dashed, like the Q's empty place. */
+.merkle-art__nodes .is-sibling {
+  stroke: var(--amber);
+  stroke-dasharray: 5 4;
+  fill: rgba(232, 163, 61, 0.08);
+}
+
+.merkle-art__nodes .is-yours {
+  fill: var(--amber);
+  stroke: var(--amber-top);
+}
+
+.merkle-art__nodes .is-root {
+  fill: var(--blue);
+  stroke: var(--blue-top);
+}
+
+.merkle-art__label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  fill: var(--text-muted);
+}
+
+.merkle-art__caption {
+  margin-top: var(--space-4);
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/*
+ * The path from your receipt to the root lights up one level at a time,
+ * then fades and starts again. Each step's delay comes from its class.
+ */
+.merkle-art .is-path {
+  animation: merkle-climb 5s var(--ease-out) infinite;
+}
+
+.merkle-art__lines .is-path {
+  stroke-dasharray: 80;
+  stroke-dashoffset: 80;
+  stroke: var(--amber);
+  animation-name: merkle-draw;
+}
+
+.merkle-art .is-root {
+  animation: merkle-root 5s var(--ease-out) infinite;
+}
+
+.merkle-art .step-1 { animation-delay: 0.2s; }
+.merkle-art .step-2 { animation-delay: 0.8s; }
+.merkle-art .step-3 { animation-delay: 1.4s; }
+
+@keyframes merkle-draw {
+  0% { stroke-dashoffset: 80; }
+  15%, 75% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes merkle-climb {
+  0% { fill: var(--ground-3); }
+  15%, 75% { fill: var(--amber); }
+  100% { fill: var(--ground-3); }
+}
+
+@keyframes merkle-root {
+  0%, 10% { fill: var(--blue); filter: none; }
+  25%, 70% { fill: var(--amber); filter: drop-shadow(0 0 14px rgba(232, 163, 61, 0.9)); }
+  100% { fill: var(--blue); filter: none; }
+}
+
+/* ---------- The three checks ---------- */
+
+.check-list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 980px) {
+  .check-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.check {
+  scroll-margin-top: calc(var(--header-height) + var(--space-5));
+}
+
+.check h3 {
+  margin: var(--space-3) 0;
+  font-size: var(--fs-h3);
+}
+
+.check p {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+/* ---------- The live signing-key panel ---------- */
+
+.key-panel__inner {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+@media (min-width: 980px) {
+  .key-panel__inner {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+}
+
+.key-panel__text {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.key-panel__status {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  color: var(--text-muted);
+}
+
+.key-set {
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+@media (min-width: 620px) {
+  .key-set {
+    grid-template-columns: 160px minmax(0, 1fr);
+  }
+}
+
+.key-set__terms {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.key-set__terms dt {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.key-set__terms dd {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.key-set__terms dd.mono {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  word-spacing: 0.2em;
+  color: var(--blue-top);
+}
+
+/* The digest as a picture: 64 cells, brightness from each hex digit (--level, 0..1). */
+.key-picture {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+  width: 160px;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  background: var(--ground-0);
+}
+
+.key-picture__cell {
+  aspect-ratio: 1;
+  background: var(--blue-top);
+  opacity: calc(0.1 + var(--level, 0) * 0.9);
+  animation: key-cell-in 0.6s var(--ease-out) both;
+  animation-delay: var(--cell-delay, 0ms);
+}
+
+.key-picture__cell.is-peak {
+  background: var(--amber);
+}
+
+@keyframes key-cell-in {
+  from { opacity: 0; transform: scale(0.2); }
+}
+
+/* ---------- Closing ---------- */
+
+.closing__note {
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .merkle-art .is-path,
+  .merkle-art .is-root,
+  .key-picture__cell {
+    animation: none;
+  }
+
+  .merkle-art__lines .is-path {
+    stroke-dashoffset: 0;
+  }
+}

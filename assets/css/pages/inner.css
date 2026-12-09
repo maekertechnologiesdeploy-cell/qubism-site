@@ -1,0 +1,229 @@
+/*
+ * What the inner pages (technology, apps, verify) share: the page hero,
+ * the CSS-only 3D cube that stands in it, the in-page jump links, and the
+ * closing call to action. Page-specific sections live in each page's own
+ * stylesheet.
+ */
+
+/* ---------- Page hero ---------- */
+
+.page-hero {
+  position: relative;
+  min-height: min(92svh, 860px);
+  display: grid;
+  align-items: center;
+  padding: calc(var(--header-height) + var(--space-7)) 0 var(--space-8);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 70% at 78% 45%, rgba(47, 91, 255, 0.22), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 10% 90%, rgba(232, 163, 61, 0.08), transparent 70%);
+}
+
+.page-hero__inner {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+@media (min-width: 980px) {
+  .page-hero__inner {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
+
+.page-hero__text {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
+}
+
+.page-hero__title {
+  font-size: var(--fs-hero);
+  line-height: 0.98;
+}
+
+.page-hero__code {
+  max-width: 100%;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue-top);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- The CSS cube ---------- */
+
+.cube-art {
+  position: relative;
+  justify-self: center;
+  width: min(380px, 70vw);
+  aspect-ratio: 1;
+  perspective: 1100px;
+}
+
+.cube-art__cube {
+  --cube-size: min(220px, 40vw);
+  --half: calc(var(--cube-size) / 2);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--cube-size);
+  height: var(--cube-size);
+  margin: calc(var(--half) * -1) 0 0 calc(var(--half) * -1);
+  transform-style: preserve-3d;
+  transform: rotateX(-24deg) rotateY(38deg);
+  animation: cube-turn 18s linear infinite;
+}
+
+@keyframes cube-turn {
+  to { transform: rotateX(-24deg) rotateY(398deg); }
+}
+
+/* Each face is a 3 x 3 grid of tiles, drawn with gradients: two sets of gaps over a blue fill. */
+.cube-art__face {
+  --gap: rgba(7, 12, 24, 0.9);
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--gap);
+  background:
+    linear-gradient(90deg, transparent 32%, var(--gap) 32% 34.5%, transparent 34.5% 65.5%, var(--gap) 65.5% 68%, transparent 68%),
+    linear-gradient(0deg, transparent 32%, var(--gap) 32% 34.5%, transparent 34.5% 65.5%, var(--gap) 65.5% 68%, transparent 68%),
+    linear-gradient(135deg, var(--blue-top), var(--blue) 70%);
+  box-shadow: inset 0 0 40px rgba(7, 12, 24, 0.35);
+  animation: face-breathe 6s var(--ease-in-out) infinite;
+}
+
+/* The faces drift out from the centre and back, so the cube opens and closes. */
+@keyframes face-breathe {
+  0%, 100% { --spread: 0px; }
+  50% { --spread: 18px; }
+}
+
+@property --spread {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.cube-art__face--front { transform: translateZ(calc(var(--half) + var(--spread))); }
+.cube-art__face--back { transform: rotateY(180deg) translateZ(calc(var(--half) + var(--spread))); }
+.cube-art__face--right { transform: rotateY(90deg) translateZ(calc(var(--half) + var(--spread))); }
+.cube-art__face--left { transform: rotateY(-90deg) translateZ(calc(var(--half) + var(--spread))); }
+.cube-art__face--top {
+  transform: rotateX(90deg) translateZ(calc(var(--half) + var(--spread)));
+  filter: brightness(1.25);
+}
+.cube-art__face--bottom {
+  transform: rotateX(-90deg) translateZ(calc(var(--half) + var(--spread)));
+  filter: brightness(0.6);
+}
+
+/* The amber cube: the Q's tail, orbiting. */
+.cube-art__tail {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  background: var(--amber);
+  box-shadow: 6px -6px 0 var(--amber-top), 0 0 40px rgba(232, 163, 61, 0.65);
+  animation: tail-orbit 9s linear infinite;
+}
+
+@keyframes tail-orbit {
+  from { transform: rotate(0deg) translateX(min(170px, 31vw)) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(min(170px, 31vw)) rotate(-360deg); }
+}
+
+/* The dashed empty place: the cube that is not there yet. */
+.cube-art__empty {
+  position: absolute;
+  right: 6%;
+  top: 8%;
+  width: 46px;
+  height: 46px;
+  border: 2px dashed var(--line-strong);
+  animation: empty-blink 3.2s steps(2, jump-none) infinite;
+}
+
+@keyframes empty-blink {
+  50% { border-color: var(--blue-top); }
+}
+
+.cube-art__shadow {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 4%;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(47, 91, 255, 0.45), transparent);
+  filter: blur(6px);
+}
+
+/* ---------- Jump links under a hero ---------- */
+
+.jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jump-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.08em;
+  color: var(--text-soft);
+  text-decoration: none;
+  transition: border-color 0.25s, color 0.25s, background-color 0.25s;
+}
+
+.jump-links a:hover,
+.jump-links a:focus-visible {
+  border-color: var(--blue-top);
+  background: rgba(47, 91, 255, 0.12);
+  color: var(--text);
+}
+
+.jump-links a span {
+  color: var(--amber);
+}
+
+/* ---------- Closing call to action ---------- */
+
+.closing {
+  padding-block: var(--space-9);
+  text-align: center;
+  background: radial-gradient(ellipse 50% 60% at 50% 100%, rgba(47, 91, 255, 0.2), transparent 70%);
+}
+
+.closing__inner {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+}
+
+.closing__title {
+  max-width: 18ch;
+  font-size: var(--fs-h1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cube-art__cube,
+  .cube-art__face,
+  .cube-art__tail,
+  .cube-art__empty {
+    animation: none;
+  }
+}

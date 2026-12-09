@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- partial:head-common -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070c18">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/unbounded-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/chrome.css">
+<link rel="stylesheet" href="/assets/css/components.css">
+<link rel="stylesheet" href="/assets/css/motion.css">
+<script src="/assets/js/boot.js"></script>
+<script type="module" src="/assets/js/site.js"></script>
+<!-- /partial:head-common -->
+<title>The apps · Qubism</title>
+<meta name="description" content="The Qubism apps: a voter app for Android, an in-person registration desk, an operations console for election officials, and a public portal where anyone can check the count.">
+<link rel="canonical" href="https://qubism.maekertechnologies.com/apps">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Qubism">
+<meta property="og:title" content="The Qubism apps">
+<meta property="og:description" content="Four apps, one sealed count: the voter app, the registration desk, the operations console and the public portal.">
+<meta property="og:url" content="https://qubism.maekertechnologies.com/apps">
+<meta property="og:image" content="https://qubism.maekertechnologies.com/assets/media/og/qubism-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/css/pages/inner.css">
+<link rel="stylesheet" href="/assets/css/pages/apps.css">
+<link rel="stylesheet" href="/assets/css/demos.css">
+<script type="module" src="/assets/js/pages/apps.js"></script>
+</head>
+<body class="page-apps">
+<!-- partial:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand-link" href="/" aria-label="Qubism, home">
+      <img src="/assets/brand/qubism-q-dark.svg" alt="" width="34" height="34">
+      <span>Qubism</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/technology">Technology</a>
+      <a href="/apps" aria-current="page">Apps</a>
+      <a href="/verify">Verify</a>
+      <a href="/legal">Legal</a>
+    </nav>
+    <div class="header-actions">
+      <a class="button button--ghost" href="mailto:maekertechnologies@gmail.com?subject=Qubism" data-magnetic>Talk to us <span class="button__arrow" aria-hidden="true">&rarr;</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
+        Menu
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu">
+  <nav aria-label="Main, small screens">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li><a href="/technology">Technology</a></li>
+      <li><a href="/apps" aria-current="page">Apps</a></li>
+      <li><a href="/verify">Verify</a></li>
+      <li><a href="/legal">Legal</a></li>
+    </ol>
+  </nav>
+  <p class="mobile-menu__note">Qubism is in development at Maeker Technologies, Abuja. <a href="mailto:maekertechnologies@gmail.com?subject=Qubism">maekertechnologies@gmail.com</a></p>
+</div>
+<div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+<div class="grain" aria-hidden="true"></div>
+<!-- /partial:header -->
+<main id="main">
+
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="container page-hero__inner">
+      <div class="page-hero__text">
+        <p class="eyebrow" data-reveal>The apps</p>
+        <h1 id="page-title" class="page-hero__title" data-split>Four apps. <span class="accent accent--amber">One sealed count.</span></h1>
+        <p class="lead" data-reveal data-delay="0.1">A voter app on the phone, a registration desk, an operations console for election officials, and a public portal for everyone else. Each does one job, and none of them ever opens a ballot.</p>
+        <ul class="jump-links" data-reveal data-delay="0.2" aria-label="On this page">
+          <li><a href="#voter-app"><span>01</span> Voter app</a></li>
+          <li><a href="#desk"><span>02</span> Registration desk</a></li>
+          <li><a href="#console"><span>03</span> Console</a></li>
+          <li><a href="#portal"><span>04</span> Public portal</a></li>
+        </ul>
+      </div>
+      <figure class="hero-screen" data-reveal data-delay="0.15">
+        <div class="hero-screen__device">
+          <div class="browser">
+            <div class="browser__bar"><span></span><span></span><span></span><p class="browser__address">portal.qubism.maekertechnologies.com</p></div>
+            <img src="/assets/media/screens/portal-live.webp" alt="The Qubism public transparency portal: a green 'Signature verified' banner, the bulletin signing key (ES256, P-256), and a box to find an election by its code." width="1280" height="800">
+          </div>
+        </div>
+        <figcaption class="hero-screen__caption"><span class="hero-screen__live" aria-hidden="true"></span> Live today: the public portal's home page.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section app-section showcase" id="voter-app" aria-labelledby="voter-app-title">
+    <div class="container showcase__inner">
+      <div class="showcase__text">
+        <p class="eyebrow" data-reveal>01 &middot; The voter app</p>
+        <h2 id="voter-app-title" class="section-title" data-split>The ballot box <span class="accent">in your hand.</span></h2>
+        <p class="lead" data-reveal>For Android 12 and newer. Sign in with a passkey, make your choices, confirm it is you with a face check, and the app seals your ballot before it leaves the phone. You keep a receipt code to find it on the public bulletin.</p>
+<!-- partial:voter-steps -->
+        <ol class="showcase__steps">
+          <li><button type="button" data-walkthrough-step="0" aria-pressed="true"><span>01</span>Make your selections</button></li>
+          <li><button type="button" data-walkthrough-step="1" aria-pressed="false"><span>02</span>Review your ballot</button></li>
+          <li><button type="button" data-walkthrough-step="2" aria-pressed="false"><span>03</span>Confirm it is you</button></li>
+          <li><button type="button" data-walkthrough-step="3" aria-pressed="false"><span>04</span>Seal your ballot</button></li>
+          <li><button type="button" data-walkthrough-step="4" aria-pressed="false"><span>05</span>Keep your receipt</button></li>
+        </ol>
+<!-- /partial:voter-steps -->
+        <p class="app-section__note" data-reveal>In testing. A demonstration app, not an official election app.</p>
+      </div>
+<!-- partial:voter-phone -->
+      <div class="showcase__device" data-tilt>
+        <div class="phone device" role="img" aria-label="A mock-up of the Qubism voter app stepping through a vote: choose, review, face check, seal, receipt">
+          <div class="phone__screen app-screen" data-walkthrough>
+            <div class="app-screen__page is-active" data-walkthrough-page="0">
+              <div class="app-bar"><span class="app-bar__title">Make your selections</span><span class="app-bar__meta">Demo election</span></div>
+              <p class="app-label">Governor &middot; choose one</p>
+              <ul class="app-options">
+                <li class="app-option"><span class="app-avatar">AO</span><span class="app-option__name">A. Okafor<small>Demo party A</small></span><span class="app-radio"></span></li>
+                <li class="app-option is-chosen"><span class="app-avatar app-avatar--amber">BM</span><span class="app-option__name">B. Musa<small>Demo party B</small></span><span class="app-radio"></span></li>
+                <li class="app-option"><span class="app-avatar">CA</span><span class="app-option__name">C. Adeyemi<small>Demo party C</small></span><span class="app-radio"></span></li>
+              </ul>
+              <span class="app-button">Continue to review</span>
+            </div>
+            <div class="app-screen__page" data-walkthrough-page="1">
+              <div class="app-bar"><span class="app-bar__title">Review your ballot</span><span class="app-bar__meta">Check this carefully</span></div>
+              <div class="app-review"><p class="app-label">Governor</p><p class="app-review__choice">B. Musa</p><p class="app-review__party">Demo party B</p></div>
+              <p class="app-note">Once sealed, your ballot is never opened on its own: only the totals are decrypted.</p>
+              <span class="app-button">Confirm and seal</span>
+              <span class="app-button app-button--quiet">Back to edit</span>
+            </div>
+            <div class="app-screen__page" data-walkthrough-page="2">
+              <div class="app-bar"><span class="app-bar__title">Confirm it is you</span><span class="app-bar__meta">Face check</span></div>
+              <div class="app-face"><div class="app-face__oval"><span class="app-face__scan"></span></div></div>
+              <p class="app-note app-note--centre">Hold still. The pictures are compared with the face recorded when you registered, then discarded.</p>
+            </div>
+            <div class="app-screen__page" data-walkthrough-page="3">
+              <div class="app-bar"><span class="app-bar__title">Seal your ballot</span><span class="app-bar__meta">Encrypting on this phone</span></div>
+              <div class="app-seal"><div class="app-seal__lock"></div><p class="app-seal__cipher" data-walkthrough-cipher></p></div>
+              <p class="app-note app-note--centre">Saved on this phone until it is delivered.</p>
+            </div>
+            <div class="app-screen__page" data-walkthrough-page="4">
+              <div class="app-bar"><span class="app-bar__title">Receipt</span><span class="app-bar__meta">Keep this code</span></div>
+              <div class="app-receipt"><p class="app-label">Receipt code</p><p class="app-receipt__code">QB7F-3A91-C2E4</p><p class="app-receipt__status"><span></span>Received &mdash; waiting for confirmation</p></div>
+              <p class="app-note">Your receipt shows that your ballot was recorded. It never shows how you voted.</p>
+              <span class="app-button">Check it on the public portal</span>
+            </div>
+          </div>
+        </div>
+        <p class="showcase__caption">An illustration of the voter app's screens, using the app's own wording. Candidates and parties are invented.</p>
+      </div>
+<!-- /partial:voter-phone -->
+    </div>
+  </section>
+
+  <section class="section app-section" id="desk" aria-labelledby="desk-title">
+    <div class="container app-section__inner app-section__inner--flip">
+      <div class="app-section__text">
+        <p class="eyebrow" data-reveal>02 &middot; The registration desk</p>
+        <h2 id="desk-title" class="section-title" data-split>One person, <span class="accent">one registration.</span></h2>
+        <p class="lead" data-reveal>Registration happens in person, at a desk with a camera and fingerprint readers. The registrar records the voter's identity number, face and fingerprints, and the system searches everyone already on the roll before anyone is added.</p>
+        <ul class="chip-list" data-reveal data-delay="0.1">
+          <li class="chip">Face search for look-alikes</li>
+          <li class="chip">Fingerprints decide</li>
+          <li class="chip">A registrar rules on every flag</li>
+        </ul>
+      </div>
+      <figure class="app-section__visual" data-reveal data-delay="0.1">
+        <div class="desk-screen" aria-hidden="true">
+          <div class="desk-screen__bar">
+            <span class="desk-screen__brand">Qubism desk</span>
+            <span class="desk-screen__step">New registration &middot; step 3 of 4</span>
+          </div>
+          <div class="desk-screen__body">
+            <div class="desk-screen__person">
+              <div class="desk-screen__photo"><span></span></div>
+              <p class="desk-screen__check desk-screen__check--done">Identity number</p>
+              <p class="desk-screen__check desk-screen__check--done">Face captured</p>
+              <p class="desk-screen__check">Fingerprints</p>
+              <p class="desk-screen__check">Search the roll</p>
+            </div>
+            <div class="desk-screen__hands">
+              <p class="desk-screen__label">Fingerprints &middot; place each finger on the reader</p>
+              <div class="desk-screen__fingers">
+                <span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span>
+                <span class="is-done"></span><span class="is-done"></span><span class="is-scanning"></span><span></span><span></span>
+              </div>
+              <div class="desk-screen__print">
+                <svg viewBox="0 0 100 120" role="presentation">
+                  <path d="M50 10c-22 0-38 17-38 40v22"/>
+                  <path d="M50 22c-15 0-26 12-26 28v34"/>
+                  <path d="M50 34c-8 0-14 7-14 16v40"/>
+                  <path d="M50 46c-2 0-3 2-3 4v52"/>
+                  <path d="M50 10c22 0 38 17 38 40v12"/>
+                  <path d="M50 22c15 0 26 12 26 28v40"/>
+                  <path d="M50 34c8 0 14 7 14 16v46"/>
+                  <path d="M58 50v58"/>
+                </svg>
+                <span class="desk-screen__scanline"></span>
+              </div>
+              <p class="desk-screen__quality">Right ring finger &middot; quality <b>good</b></p>
+            </div>
+          </div>
+        </div>
+        <figcaption class="app-section__caption">An illustration of the desk's steps, drawn for this site. Not a screenshot.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section app-section" id="console" aria-labelledby="console-title">
+    <div class="container app-section__inner">
+      <div class="app-section__text">
+        <p class="eyebrow" data-reveal>03 &middot; The operations console</p>
+        <h2 id="console-title" class="section-title" data-split>For the people <span class="accent">who run an election.</span></h2>
+        <p class="lead" data-reveal>Election officials sign in with a passkey: one device, one proof, no passwords. New officials join by a one-time invitation, and every privileged action they take is written to an append-only ledger.</p>
+        <ul class="chip-list" data-reveal data-delay="0.1">
+          <li class="chip">Passkey sign-in</li>
+          <li class="chip">One-time invitations</li>
+          <li class="chip">Append-only ledger</li>
+        </ul>
+      </div>
+      <figure class="app-section__visual" data-reveal data-delay="0.1">
+        <div class="browser screen-frame">
+          <div class="browser__bar"><span></span><span></span><span></span><p class="browser__address">console.qubism.maekertechnologies.com</p></div>
+          <img src="/assets/media/screens/console-sign-in.webp" alt="The Qubism operations console's sign-in page: 'One device. One proof. No passwords.' beside a 'Sign in with a passkey' button." width="1280" height="800" loading="lazy">
+        </div>
+        <figcaption class="app-section__caption">The console's sign-in page, as it is live today.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section app-section" id="portal" aria-labelledby="portal-title">
+    <div class="container app-section__inner app-section__inner--flip">
+      <div class="app-section__text">
+        <p class="eyebrow" data-reveal>04 &middot; The public portal</p>
+        <h2 id="portal-title" class="section-title" data-split>For everyone <span class="accent accent--amber">else.</span></h2>
+        <p class="lead" data-reveal>No account and no login. Anyone can see that the bulletin's signature checks out, look up an election by its code, and run "Check the count" in their own browser, which also compares the server's signing keys with the fingerprint published on this site.</p>
+        <div class="button-row" data-reveal data-delay="0.1">
+          <a class="button" href="https://portal.qubism.maekertechnologies.com/" rel="noopener" data-magnetic>Open the portal <span class="button__arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="button button--ghost" href="/verify">How checking works</a>
+        </div>
+      </div>
+      <figure class="app-section__visual" data-reveal data-delay="0.1">
+        <div class="laptop">
+          <div class="laptop__lid">
+            <div class="laptop__screen">
+              <img src="/assets/media/screens/portal-live.webp" alt="The public portal's home page, showing 'Signature verified' and the bulletin signing key." width="1280" height="800" loading="lazy">
+            </div>
+          </div>
+          <div class="laptop__base"></div>
+        </div>
+        <figcaption class="app-section__caption">The portal's home page, as it is live today.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="closing" aria-labelledby="closing-title">
+    <div class="container closing__inner">
+      <h2 id="closing-title" class="closing__title" data-split>How do the apps <span class="accent">keep a vote safe?</span></h2>
+      <div class="button-row" data-reveal>
+        <a class="button" href="/technology" data-magnetic>The technology <span class="button__arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="button button--ghost" href="/verify">Verify a count</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!-- partial:footer -->
+<footer class="site-footer">
+  <div class="container">
+    <img class="footer-wordmark" src="/assets/brand/qubism-wordmark-dark.svg" alt="Qubism" width="1100" height="313" loading="lazy" data-reveal>
+    <div class="footer-grid">
+      <p class="footer-about">Qubism is an election system in development at Maeker Technologies in Abuja. Ballots are sealed on the voter's phone, added up while still encrypted, and the count can be checked by anyone.</p>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/technology">Technology</a></li>
+          <li><a href="/apps">Apps</a></li>
+          <li><a href="/verify">Verify the count</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="/privacy">Privacy policy</a></li>
+          <li><a href="/delete-account">Delete your account</a></li>
+          <li><a href="/legal">Legal, notices and credits</a></li>
+          <li><a href="/.well-known/qubism-signing-keys.json">Signing-key fingerprint</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Maeker Technologies</h2>
+        <ul>
+          <li><a href="https://www.maekertechnologies.com">maekertechnologies.com</a></li>
+          <li><a href="https://www.maekertechnologies.com/work">Our work</a></li>
+          <li><a href="https://www.maekertechnologies.com/contact">Contact</a></li>
+          <li><a href="mailto:maekertechnologies@gmail.com?subject=Qubism">maekertechnologies@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>&copy; 2026 Maeker Technologies. Qubism and the Q mark are brands of Maeker Technologies.</span>
+      <span>In development: a demonstration build, not an official election system.</span>
+    </div>
+  </div>
+</footer>
+<!-- /partial:footer -->
+</body>
+</html>
