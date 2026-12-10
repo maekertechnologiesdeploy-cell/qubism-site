@@ -401,15 +401,21 @@ body::before {
 
 .site-footer {
   position: relative;
-  padding: var(--space-9) 0 var(--space-6);
+  padding: var(--space-7) 0 var(--space-6);
   border-top: 1px solid var(--line);
   background: linear-gradient(180deg, transparent, rgba(var(--scrim-rgb), 0.9) 30%);
   overflow: hidden;
 }
 
+/*
+ * height: auto keeps the picture's own proportions as it narrows; without it
+ * the height attribute (313) holds, and a phone shows the word in the middle
+ * of a tall empty box.
+ */
 .footer-wordmark {
   width: min(100%, 1100px);
-  margin: 0 auto var(--space-8);
+  height: auto;
+  margin: 0 auto var(--space-7);
   opacity: 0.95;
 }
 
@@ -470,7 +476,7 @@ body::before {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--space-4);
-  margin-top: var(--space-8);
+  margin-top: var(--space-7);
   padding-top: var(--space-5);
   border-top: 1px solid var(--line);
   color: var(--text-dim);

@@ -9,7 +9,7 @@
  * screen shows a stream of hexadecimal "ciphertext".
  */
 
-import { hasFinePointer } from '../chrome/pointer-effects.js';
+import { hasFinePointer } from '../chrome/fine-pointer.js';
 
 const SCREEN_DURATION_MS = 3400;
 

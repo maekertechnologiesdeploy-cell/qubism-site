@@ -77,6 +77,12 @@
   --space-9: 7rem;
   --space-10: 10rem;
 
+  /*
+   * The space above and below every section. Kept modest so a page reads as
+   * one story rather than a row of separate screens.
+   */
+  --section-space: clamp(2.5rem, 5vw, 4rem);
+
   --container: 1320px;
   --gutter: clamp(1.15rem, 4vw, 3rem);
   --header-height: 76px;

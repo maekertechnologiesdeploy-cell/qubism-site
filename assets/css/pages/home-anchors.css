@@ -169,8 +169,8 @@
 @media (min-width: 900px) {
   /* Room to scroll, so each anchor holds the middle of the screen for a while. */
   .anchors__list {
-    gap: 22vh;
-    padding-block: 14vh;
+    gap: 12vh;
+    padding-block: 6vh;
   }
 
   .js .anchor {

@@ -1,7 +1,7 @@
 /**
  * A paragraph whose words light up one by one as it scrolls up the screen,
  * as if being read aloud. Marked with [data-word-light]; the paragraph's
- * parent should be tall (the home page gives it 160vh) so there is scroll to
+ * parent should be tall (the home page gives it 140vh) so there is scroll to
  * read it with.
  */
 

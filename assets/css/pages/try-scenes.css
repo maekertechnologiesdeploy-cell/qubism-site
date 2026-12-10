@@ -1,8 +1,9 @@
 /*
- * The animated scenes on the try-it page ("How it works"): a row of buttons
- * picks one of seven use cases, and its scene plays as a short animation
- * with a caption of a few words (assets/js/scenes/). Under each scene,
- * "See the maths" opens the steps in words and numbers.
+ * The animated scenes that make up the try-it page ("How it works"): a row
+ * of buttons picks one of eleven, and its scene plays as a short animation
+ * with a caption of a few words (assets/js/scenes/). Under the first seven,
+ * "See the maths" opens the steps in words and numbers; the last four can
+ * switch to a live demo (styled in demos.css).
  *
  * The pictures are drawn in script, so every part of them is styled here
  * by class: sp-* for the parts (phone, server, padlock, ...) and tone-0 to
@@ -60,12 +61,9 @@
   --tone-7: #7d8aa8;
 }
 
+/* The page has no hero: this section comes first, so it starts below the fixed header. */
 .scenes-section {
-  padding-block: var(--space-8);
-}
-
-.scenes-section .section-head {
-  margin-bottom: var(--space-6);
+  padding-block: calc(var(--header-height) + var(--space-6)) var(--section-space);
 }
 
 /* ---------- The row of choices ---------- */

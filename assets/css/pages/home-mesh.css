@@ -1,14 +1,23 @@
 /*
- * Home page, "Watch a vote find its way": the mesh demo. mesh-map.js draws
+ * Home page, the mesh section: the mesh demo. mesh-map.js draws
  * the map into the <svg>; mesh-demo.js marks phones and links with the
  * state classes styled here (.is-origin, .is-witness, .is-carrier,
  * .is-uploader, .is-route, .is-delivered). Every colour is a theme token,
  * so the map follows the light/dark switch.
  */
 
-/* The demo needs its script; without it the section keeps its heading and explanation. */
+/* The demo needs its script; without it the section keeps its heading, which says what the mesh does. */
 html:not(.js) .mesh-demo {
   display: none;
+}
+
+/* The heading is a whole sentence, so it is set a size down and wider, to fit in two or three lines. */
+.mesh__head {
+  max-width: 1040px;
+}
+
+.mesh__head .section-title {
+  font-size: var(--fs-h2);
 }
 
 .mesh-demo {

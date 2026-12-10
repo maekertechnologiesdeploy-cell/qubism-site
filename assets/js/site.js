@@ -7,7 +7,6 @@
 
 import { startHeader } from './chrome/header.js';
 import { startMobileMenu } from './chrome/mobile-menu.js';
-import { startCardSpotlights } from './chrome/pointer-effects.js';
 import { startThemeSwitch } from './chrome/theme-switch.js';
 import { prefersReducedMotion } from './motion/reduced-motion.js';
 import { startReveals } from './motion/reveal.js';
@@ -23,10 +22,6 @@ function startSite() {
     isReducedMotion: prefersReducedMotion(),
   });
   startReveals();
-
-  if (!prefersReducedMotion()) {
-    startCardSpotlights();
-  }
 }
 
 startSite();
