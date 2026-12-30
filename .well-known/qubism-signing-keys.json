@@ -4,8 +4,8 @@
   "key_sets": [
     {
       "api_base_url": "https://api.qubism.maekertechnologies.com",
-      "key_set_sha256": "7f0055e11cf16b04612f6f9d32302cd612121d98162fbbb642ee788993468b68",
-      "published_on": "2026-12-01"
+      "key_set_sha256": "ea35b521f00ce462a87042658732951a014ad7eb4b7b8c331d463d9b15f07332",
+      "published_on": "2026-12-30"
     }
   ]
 }
